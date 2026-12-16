@@ -93,3 +93,15 @@ it('closes only the topmost of two open modals', async () => {
   expect(upper.emitted('close')).toHaveLength(1);
   expect(lower.emitted('close')).toBeUndefined();
 });
+
+it('stops the page scrolling until the last modal closes', async () => {
+  document.body.style.overflow = 'auto';
+  const lower = await openModal('Lower');
+  const upper = await openModal('Upper');
+  expect(document.body.style.overflow).toBe('hidden');
+
+  await lower.setProps({ open: false });
+  expect(document.body.style.overflow).toBe('hidden');
+  await upper.setProps({ open: false });
+  expect(document.body.style.overflow).toBe('auto');
+});

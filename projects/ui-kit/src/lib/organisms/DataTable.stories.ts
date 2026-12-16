@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import DataTable from './DataTable.vue';
+import Badge from '../atoms/Badge.vue';
 
 const meta: Meta<typeof DataTable> = {
   title: 'Organisms/DataTable',
@@ -38,5 +39,24 @@ export const Empty: Story = {
     components: { DataTable },
     setup: () => ({ args }),
     template: '<DataTable v-bind="args" />',
+  }),
+};
+
+export const SortableWithCustomCells: Story = {
+  args: {
+    ...Default.args,
+    columns: columns.map((column) => ({ ...column, sortable: true })),
+    rowKey: 'name',
+  },
+  render: (args) => ({
+    components: { DataTable, Badge },
+    setup: () => ({ args }),
+    template: `
+      <DataTable v-bind="args">
+        <template #cell-status="{ value }">
+          <Badge :variant="value === 'Active' ? 'success' : 'neutral'">{{ value }}</Badge>
+        </template>
+      </DataTable>
+    `,
   }),
 };

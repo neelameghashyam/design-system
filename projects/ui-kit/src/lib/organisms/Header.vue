@@ -15,7 +15,9 @@ withDefaults(defineProps<{ productName?: string; userName?: string }>(), {
       <slot name="nav" />
     </nav>
     <div class="cu-header__actions">
-      <Avatar :name="userName" size="sm" />
+      <slot name="actions">
+        <Avatar v-if="userName" :name="userName" size="sm" />
+      </slot>
     </div>
   </header>
 </template>
@@ -33,4 +35,5 @@ withDefaults(defineProps<{ productName?: string; userName?: string }>(), {
 
 .cu-header__brand { font-size: var(--font-size-lg); color: var(--color-primary-dark); }
 .cu-header__nav { display: flex; gap: var(--space-4); }
+.cu-header__actions { display: flex; align-items: center; gap: var(--space-3); }
 </style>

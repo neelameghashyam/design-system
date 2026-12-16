@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { Button, DataTable, EmptyState, Footer, Header, Sidebar } from '@neelameghashyam/ui-kit';
+import { Badge, Button, DataTable, EmptyState, Footer, Header, Sidebar } from '@neelameghashyam/ui-kit';
 
 const columns = [
-  { key: 'name', label: 'Name' },
-  { key: 'role', label: 'Role' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
 ];
 const rows = [
-  { name: 'Ada Lovelace', role: 'Engineer' },
-  { name: 'Grace Hopper', role: 'Admiral' },
+  { name: 'Ada Lovelace', role: 'Engineer', status: 'Active' },
+  { name: 'Grace Hopper', role: 'Admiral', status: 'Invited' },
 ];
 </script>
 
@@ -33,7 +34,11 @@ const rows = [
     </div>
 
     <h3 style="margin-top:24px;">DataTable</h3>
-    <DataTable :columns="columns" :rows="rows" />
+    <DataTable :columns="columns" :rows="rows" row-key="name">
+      <template #cell-status="{ value }">
+        <Badge :variant="value === 'Active' ? 'success' : 'warning'">{{ value }}</Badge>
+      </template>
+    </DataTable>
 
     <h3 style="margin-top:24px;">EmptyState</h3>
     <EmptyState title="No projects yet" description="Create your first project to get started.">

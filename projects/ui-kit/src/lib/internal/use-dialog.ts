@@ -13,11 +13,33 @@ const FOCUSABLE = [
 // Open dialogs, oldest first. Only the topmost one reacts to the keyboard.
 const openDialogs: symbol[] = [];
 
+let unlockScroll: (() => void) | null = null;
+
+/** Stops the page scrolling, without it shifting as the scrollbar disappears. */
+function lockScroll() {
+  const { style } = document.body;
+  const { overflow, paddingRight } = style;
+  const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+
+  if (scrollbar > 0) {
+    const padding = parseFloat(getComputedStyle(document.body).paddingRight) || 0;
+    style.paddingRight = `${padding + scrollbar}px`;
+  }
+  style.overflow = 'hidden';
+
+  unlockScroll = () => {
+    style.overflow = overflow;
+    style.paddingRight = paddingRight;
+    unlockScroll = null;
+  };
+}
+
 /**
- * While open: moves focus into the dialog, keeps Tab inside it and calls
- * `onEscape` on Escape. On close: returns focus to where it was before.
+ * While open: moves focus into the dialog, keeps Tab inside it, calls `onEscape`
+ * on Escape and stops the page behind from scrolling. On close: returns focus to
+ * where it was before.
  */
-export function useModalFocus(
+export function useDialog(
   dialog: Ref<HTMLElement | null>,
   isOpen: () => boolean,
   onEscape: () => void
@@ -61,6 +83,7 @@ export function useModalFocus(
     await nextTick();
     if (!dialog.value || openDialogs.includes(id)) return;
 
+    if (openDialogs.length === 0) lockScroll();
     openDialogs.push(id);
     document.addEventListener('keydown', onKeydown);
     // Leave focus alone if the dialog's content already claimed it.
@@ -72,6 +95,7 @@ export function useModalFocus(
     if (index === -1) return;
 
     openDialogs.splice(index, 1);
+    if (openDialogs.length === 0) unlockScroll?.();
     document.removeEventListener('keydown', onKeydown);
     previouslyFocused?.focus();
     previouslyFocused = null;

@@ -19,6 +19,10 @@
   --color-warning-light: #fbf1de;
   --color-success-light: #e5f6ec;
 
+  // Colors — status text on those tints, dark enough to read
+  --color-warning-dark: #7d5a12;
+  --color-success-dark: #1f7042;
+
   // Colors — content on top of primary/secondary/danger fills
   --color-on-solid: #ffffff;
 
@@ -28,6 +32,7 @@
   --color-bg: var(--color-bg-light); // the current theme's background
   --color-surface: #f6f7f8;
   --color-border: #dfe3e6;
+  --color-border-strong: #868f98; // outlines of form controls
   --color-text: #1a1e21;
   --color-text-muted: #667085;
   --color-switch-thumb: #ffffff;
@@ -80,11 +85,15 @@
   --color-warning-light: #3a2f17;
   --color-success-light: #173526;
 
+  --color-warning-dark: var(--color-warning);
+  --color-success-dark: var(--color-success);
+
   --color-on-solid: #14181a;
 
   --color-bg: var(--color-bg-dark);
   --color-surface: #1e2427;
   --color-border: #3a4349;
+  --color-border-strong: #747f88;
   --color-text: #eef1f3;
   --color-text-muted: #9aa5b1;
   --color-focus-ring: rgba(111, 191, 149, 0.45);

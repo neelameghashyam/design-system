@@ -3,3 +3,9 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
 }
+
+/* Story previews on docs pages are white by default, whatever the theme. */
+.docs-story {
+  background: var(--color-bg);
+  color: var(--color-text);
+}

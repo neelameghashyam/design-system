@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
-import { useModalFocus } from '../internal/use-modal-focus';
+import { useDialog } from '../internal/use-dialog';
 
 defineOptions({ inheritAttrs: false });
 
@@ -10,7 +10,7 @@ const emit = defineEmits<{ (e: 'close'): void }>();
 const dialog = ref<HTMLElement | null>(null);
 const titleId = useId();
 
-useModalFocus(dialog, () => props.open, () => emit('close'));
+useDialog(dialog, () => props.open, () => emit('close'));
 </script>
 
 <template>

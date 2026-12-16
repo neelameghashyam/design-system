@@ -24,10 +24,12 @@ core-ds/
 │   └── playground/       # a small Vue app that imports ui-kit and renders pages
 ├── tools/
 │   └── generate.mjs      # scaffolds new components (see below)
-└── .github/workflows/    # CI: publish to GitHub Packages, deploy Storybook
+└── .github/workflows/    # CI: test pull requests, publish, deploy Storybook
 ```
 
 ## Getting started
+
+Requires Node 22.12 or later.
 
 ```bash
 npm install
@@ -76,27 +78,32 @@ and adds the export to that layer's `index.ts` automatically. Then:
    # password: the token you just created
    ```
 
-### Publish manually
-
-```bash
-npm run build
-cd projects/ui-kit
-npm version patch   # bumps version, creates a git tag
-npm publish
-```
-
 ### Publish automatically (recommended)
 
-`.github/workflows/publish.yml` is already set up to publish whenever you push
-a git tag starting with `v` (e.g. `v0.1.1`):
+`.github/workflows/publish.yml` tests, builds and publishes whenever you push a
+git tag starting with `v`. npm doesn't create the tag when the package is in a
+subfolder, so commit the new version and tag it yourself:
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+cd projects/ui-kit
+npm version minor          # or patch / major; prints the new version
+cd ../..
+git commit -am "Bump ui-kit to 0.3.0"
+git tag v0.3.0
+git push origin main v0.3.0
 ```
 
-GitHub Actions handles the rest — no local token needed, it uses the
-automatically provided `GITHUB_TOKEN`.
+No local token is needed: the workflow uses the `GITHUB_TOKEN` that GitHub provides.
+
+### Publish manually
+
+After bumping the version as above:
+
+```bash
+npm test
+npm run build
+npm run publish:package
+```
 
 ### Installing it in another project
 

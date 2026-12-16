@@ -49,7 +49,7 @@ const errorId = useId();
   font-family: var(--font-family-base);
   font-size: var(--font-size-sm);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   outline: none;
   color: var(--color-text);

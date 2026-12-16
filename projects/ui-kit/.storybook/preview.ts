@@ -17,6 +17,26 @@ setup((app) => {
 });
 
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Colour theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  decorators: [
+    (story, { globals }) => {
+      document.documentElement.dataset.theme = globals.theme;
+      return story();
+    },
+  ],
   parameters: {
     options: {
       storySort: {
@@ -24,18 +44,12 @@ const preview: Preview = {
         order: ['Getting Started', 'Design System', 'Atoms', 'Molecules', 'Organisms'],
       },
     },
-    backgrounds: {
-      options: {
-        light: { name: 'Light', value: 'var(--color-bg-light)' },
-        dark: { name: 'Dark', value: 'var(--color-bg-dark)' },
-      },
-    },
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
   },
   initialGlobals: {
-    backgrounds: { value: 'light' },
+    theme: 'light',
   },
 };
 

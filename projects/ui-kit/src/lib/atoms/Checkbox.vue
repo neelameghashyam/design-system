@@ -71,7 +71,7 @@ const errorId = useId();
 .cu-checkbox__box {
   width: 18px;
   height: 18px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;

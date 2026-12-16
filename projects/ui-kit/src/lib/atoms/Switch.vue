@@ -52,7 +52,7 @@ defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
   width: 36px;
   height: 20px;
   border-radius: var(--radius-pill);
-  background: var(--color-border);
+  background: var(--color-border-strong);
   position: relative;
   transition: background-color 0.15s ease;
   flex-shrink: 0;
