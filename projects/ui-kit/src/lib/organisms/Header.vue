@@ -27,7 +27,8 @@ withDefaults(defineProps<{ productName?: string; userName?: string }>(), {
   justify-content: space-between;
   padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg-light);
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .cu-header__brand { font-size: var(--font-size-lg); color: var(--color-primary-dark); }

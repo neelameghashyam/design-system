@@ -10,6 +10,7 @@ export default defineConfig({
       tsconfigPath: resolve(__dirname, '../../tsconfig.json'),
       outDir: resolve(__dirname, 'dist'),
       cleanVueFileName: true,
+      exclude: ['**/*.stories.ts', '**/*.spec.ts'],
     }),
   ],
   css: {

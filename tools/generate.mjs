@@ -84,7 +84,8 @@ const exportLine = `export { default as ${name} } from './${name}.vue';\n`;
 if (existsSync(indexPath)) {
   const current = readFileSync(indexPath, 'utf-8');
   if (!current.includes(exportLine)) {
-    writeFileSync(indexPath, current + exportLine);
+    const separator = current === '' || current.endsWith('\n') ? '' : '\n';
+    writeFileSync(indexPath, current + separator + exportLine);
   }
 } else {
   writeFileSync(indexPath, exportLine);

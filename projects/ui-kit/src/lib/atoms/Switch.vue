@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { controlAttrs, rootAttrs } from '../internal/attrs';
+
+defineOptions({ inheritAttrs: false });
+
 withDefaults(
   defineProps<{ modelValue?: boolean; disabled?: boolean; label?: string }>(),
   { modelValue: false, disabled: false }
@@ -8,8 +12,9 @@ defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
 </script>
 
 <template>
-  <label class="cu-switch" :class="{ 'cu-switch--disabled': disabled }">
+  <label class="cu-switch" :class="{ 'cu-switch--disabled': disabled }" v-bind="rootAttrs($attrs)">
     <input
+      v-bind="controlAttrs($attrs)"
       type="checkbox"
       :checked="modelValue"
       :disabled="disabled"
@@ -23,12 +28,15 @@ defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
 </template>
 
 <style scoped lang="scss">
+@use '../../styles/mixins' as *;
+
 .cu-switch {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   cursor: pointer;
   font-size: var(--font-size-sm);
+  color: var(--color-text);
 
   input {
     position: absolute;
@@ -57,7 +65,7 @@ defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-switch-thumb);
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease;
 }
@@ -68,5 +76,10 @@ defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
 
 .cu-switch input:checked + .cu-switch__track .cu-switch__thumb {
   transform: translateX(16px);
+  background: var(--color-on-solid);
+}
+
+.cu-switch input:focus-visible + .cu-switch__track {
+  @include focus-ring;
 }
 </style>

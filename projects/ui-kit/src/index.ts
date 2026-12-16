@@ -4,7 +4,7 @@
  * via `import { X } from '@neelameghashyam/ui-kit'`
  */
 
-// Base styles (bundled into dist/ui-kit.css)
+// Base styles (bundled into dist/index.css)
 import './styles/main.scss';
 
 // Plugin

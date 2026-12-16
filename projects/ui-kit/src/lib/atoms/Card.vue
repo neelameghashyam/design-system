@@ -10,7 +10,8 @@ withDefaults(defineProps<{ padded?: boolean }>(), { padded: true });
 
 <style scoped lang="scss">
 .cu-card {
-  background: var(--color-bg-light);
+  background: var(--color-bg);
+  color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);

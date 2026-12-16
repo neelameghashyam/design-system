@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useId } from 'vue';
+import { controlAttrs, joinIds, rootAttrs } from '../internal/attrs';
+
+defineOptions({ inheritAttrs: false });
+
 withDefaults(
   defineProps<{
     modelValue?: boolean;
@@ -10,21 +15,26 @@ withDefaults(
 );
 
 defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
+
+const errorId = useId();
 </script>
 
 <template>
-  <div class="cu-checkbox-wrap">
+  <div class="cu-checkbox-wrap" v-bind="rootAttrs($attrs)">
     <label class="cu-checkbox" :class="{ 'cu-checkbox--disabled': disabled }">
       <input
+        :aria-invalid="error ? true : undefined"
+        v-bind="controlAttrs($attrs)"
         type="checkbox"
         :checked="modelValue"
         :disabled="disabled"
+        :aria-describedby="joinIds($attrs['aria-describedby'], error && errorId)"
         @change="$emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
       />
       <span class="cu-checkbox__box" :class="{ 'cu-checkbox__box--error': !!error }"></span>
       <span v-if="label" class="cu-checkbox__label">{{ label }}</span>
     </label>
-    <span v-if="error" class="cu-checkbox__error">{{ error }}</span>
+    <span v-if="error" :id="errorId" class="cu-checkbox__error">{{ error }}</span>
   </div>
 </template>
 
@@ -82,7 +92,7 @@ defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();
     content: '';
     width: 5px;
     height: 9px;
-    border: solid #fff;
+    border: solid var(--color-on-solid);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg) translate(-1px, -1px);
   }

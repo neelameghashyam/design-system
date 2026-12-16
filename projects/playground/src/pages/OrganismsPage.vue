@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { Header, Footer } from '@neelameghashyam/ui-kit';
+import { Button, DataTable, EmptyState, Footer, Header, Sidebar } from '@neelameghashyam/ui-kit';
+
+const columns = [
+  { key: 'name', label: 'Name' },
+  { key: 'role', label: 'Role' },
+];
+const rows = [
+  { name: 'Ada Lovelace', role: 'Engineer' },
+  { name: 'Grace Hopper', role: 'Admiral' },
+];
 </script>
 
 <template>
@@ -13,6 +22,25 @@ import { Header, Footer } from '@neelameghashyam/ui-kit';
         <a href="#">Components</a>
       </template>
     </Header>
+
+    <h3 style="margin-top:24px;">Sidebar</h3>
+    <div style="height:240px;">
+      <Sidebar title="Navigation">
+        <a href="#">Dashboard</a>
+        <a href="#">Projects</a>
+        <a href="#">Settings</a>
+      </Sidebar>
+    </div>
+
+    <h3 style="margin-top:24px;">DataTable</h3>
+    <DataTable :columns="columns" :rows="rows" />
+
+    <h3 style="margin-top:24px;">EmptyState</h3>
+    <EmptyState title="No projects yet" description="Create your first project to get started.">
+      <template #action>
+        <Button>Create project</Button>
+      </template>
+    </EmptyState>
 
     <h3 style="margin-top:24px;">Footer</h3>
     <Footer company-name="Your Company">

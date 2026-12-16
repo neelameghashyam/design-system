@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useId } from 'vue';
+import { controlAttrs, joinIds, rootAttrs } from '../internal/attrs';
+
+defineOptions({ inheritAttrs: false });
+
 withDefaults(
   defineProps<{
     modelValue?: string;
@@ -11,20 +16,25 @@ withDefaults(
 );
 
 defineEmits<{ (e: 'update:modelValue', value: string): void }>();
+
+const errorId = useId();
 </script>
 
 <template>
-  <div class="cu-textarea-wrap">
+  <div class="cu-textarea-wrap" v-bind="rootAttrs($attrs)">
     <textarea
+      :aria-invalid="error ? true : undefined"
+      v-bind="controlAttrs($attrs)"
       class="cu-textarea"
       :class="{ 'cu-textarea--error': !!error }"
       :rows="rows"
       :placeholder="placeholder"
       :disabled="disabled"
       :value="modelValue"
+      :aria-describedby="joinIds($attrs['aria-describedby'], error && errorId)"
       @input="$emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
     />
-    <span v-if="error" class="cu-textarea__error">{{ error }}</span>
+    <span v-if="error" :id="errorId" class="cu-textarea__error">{{ error }}</span>
   </div>
 </template>
 
@@ -42,6 +52,8 @@ defineEmits<{ (e: 'update:modelValue', value: string): void }>();
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   outline: none;
+  color: var(--color-text);
+  background: var(--color-bg);
   resize: vertical;
   transition: border-color 0.15s ease;
 

@@ -40,6 +40,7 @@ withDefaults(
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
+  color: var(--color-text);
 
   th, td {
     text-align: left;

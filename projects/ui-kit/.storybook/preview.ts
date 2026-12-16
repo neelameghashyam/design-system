@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 import { createCoreUi } from '../src/plugin';
 
 import '../src/styles/main.scss';
+import './preview.css';
 
 const router = createRouter({
   history: createMemoryHistory(),
