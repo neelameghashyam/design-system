@@ -41,7 +41,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: 'alphabetical',
-        order: ['Getting Started', 'Design System', 'Atoms', 'Molecules', 'Organisms', 'Templates'],
+        order: ['Getting Started', ['Introduction', 'Theming', 'Forms'], 'Design System', 'Atoms', 'Molecules', 'Organisms', 'Templates'],
       },
     },
     controls: {

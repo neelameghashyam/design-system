@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Getting Started/Forms" />
+
+# Forms
+
+## One field
+
+FormField adds the label, hint and error, and connects them to the control inside
+for screen readers. Without anything inside, it shows an Input.
+
+```vue
+<FormField label="Country" hint="Where you pay tax" required>
+  <Select v-model="country" :items="countries" />
+</FormField>
+```
+
+Every control works with `v-model`, and with a plain HTML form when it has a `name`.
+
+| Control | `v-model` |
+|---|---|
+| Input, Textarea, InputPassword, PinInput | `string` |
+| InputNumber | `number`, or `null` when empty |
+| Checkbox, Switch | `boolean` |
+| RadioGroup, Select, Combobox | The `value` of the chosen option |
+| CheckboxGroup, and Select or Combobox with `multiple` | An array of values |
+| InputTags | `string[]` |
+| DatePicker, Calendar | `'2026-03-12'`, or `{ start, end }` with `range` |
+| FileUpload | `File[]` |
+
+## A whole form
+
+Form checks everything on submit, shows the errors and moves to the first one. An
+error goes away as soon as it is fixed.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { z } from 'zod';
+import { Button, Form, FormField, Input } from '@neelameghashyam/ui-kit';
+
+const state = ref({ email: '', address: { city: '' } });
+
+const schema = z.object({
+  email: z.email('Enter an email address'),
+  address: z.object({ city: z.string().min(1, 'Enter a city') }),
+});
+
+async function save(value: z.infer<typeof schema>) {
+  await api.save(value);
+}
+</script>
+
+<template>
+  <Form v-model="state" :schema="schema" @submit="save" v-slot="{ submitting }">
+    <FormField name="email" label="Email"><Input v-model="state.email" /></FormField>
+    <FormField name="address.city" label="City"><Input v-model="state.address.city" /></FormField>
+    <Button type="submit" :loading="submitting">Save</Button>
+  </Form>
+</template>
+```
+
+- `name` connects a field to its error. Use dots for nested values.
+- `schema` takes any validator that supports [Standard Schema](https://standardschema.dev),
+  such as Zod, Valibot or ArkType. The kit doesn't include one.
+- `validate` takes a plain function that returns messages by name, instead of a schema
+  or next to it.
+- `@submit` gets the checked value. While its promise is running, the form can't be
+  submitted again.
+- A button with `type="reset"` brings back the first state.
+
+Use `ref`, not `reactive`, for the state: `v-model` has to be able to replace it.
+
+## Errors from a server
+
+```ts
+const form = useTemplateRef('form');
+
+async function save(value) {
+  const response = await api.save(value);
+  if (response.errors) form.value.setErrors(response.errors); // { email: 'Already taken' }
+}
+```
+
+After saving, `form.value.reset(saved)` makes the saved values the new starting point.
