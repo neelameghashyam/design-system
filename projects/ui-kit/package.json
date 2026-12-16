@@ -1,6 +1,6 @@
 {
   "name": "@neelameghashyam/ui-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Company design system — Vue 3 component library",
   "type": "module",
   "main": "./dist/index.mjs",
@@ -8,6 +8,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "CHANGELOG.md",
     "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
