@@ -61,7 +61,7 @@ export default tseslint.config(
   {
     // Labels reach these controls through attributes the rule can't see. The
     // browser tests check the rendered result of every story instead.
-    files: ['projects/ui-kit/src/lib/**/*.vue'],
+    files: ['projects/ui-kit/src/lib/**/*.vue', 'projects/ui-kit/test/*.vue', 'projects/playground/**/*.vue'],
     rules: {
       'vuejs-accessibility/form-control-has-label': 'off',
       // Takes our Link component for the HTML element <link>.

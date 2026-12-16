@@ -7,6 +7,9 @@
       "@neelameghashyam/ui-kit": ["./projects/ui-kit/src/index.ts"]
     }
   },
+  "vueCompilerOptions": {
+    "checkUnknownComponents": true
+  },
   "include": [
     "projects/ui-kit/src/**/*",
     "projects/ui-kit/test/**/*",
