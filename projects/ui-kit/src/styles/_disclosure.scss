@@ -1,0 +1,31 @@
+@use './mixins' as *;
+
+// The button that shows and hides a part of the page: Collapsible, Accordion.
+.cu-disclosure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--control-height-md);
+  padding: var(--space-2) 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { color: var(--color-primary); }
+  &:focus-visible { @include focus-ring; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.cu-disclosure__icon {
+  margin-inline-start: auto;
+  transition: transform var(--duration-base) var(--ease-standard);
+
+  [data-state='open'] > & { transform: rotate(180deg); }
+}

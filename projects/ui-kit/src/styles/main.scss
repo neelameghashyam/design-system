@@ -1,6 +1,7 @@
 @use './tokens';
 @use './control';
 @use './menu';
+@use './disclosure';
 
 // Base styles apply to the library's own elements only, never to the host page.
 // `:where` keeps specificity at zero so any component rule overrides them.
