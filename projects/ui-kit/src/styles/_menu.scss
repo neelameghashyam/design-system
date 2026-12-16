@@ -52,6 +52,8 @@
   &[data-state='open'] {
     background: var(--color-primary-light);
     color: var(--color-primary-dark);
+
+    .cu-menu__description { color: inherit; }
   }
 
   &[data-disabled] { opacity: 0.5; cursor: not-allowed; }

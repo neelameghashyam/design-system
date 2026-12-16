@@ -16,6 +16,8 @@ export * from './lib/utils';
 
 // Shared types
 export type { IconName, IconSource, LinkTarget, Size } from './lib/internal/types';
+export type { DateRange } from './lib/internal/dates';
+export type { OptionGroup, OptionItem, OptionValue, Options } from './lib/internal/options';
 
 // Components — Atoms
 export * from './lib/atoms';

@@ -84,3 +84,44 @@
   font-size: var(--font-size-xs);
   color: var(--color-danger);
 }
+
+// Controls that hold several values as tags.
+.cu-control--tags {
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+
+  .cu-control__native { min-width: 80px; min-height: 24px; }
+}
+
+.cu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 24px;
+  padding-inline-start: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+
+  &[data-state='active'] { @include focus-ring; }
+}
+
+.cu-tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible { @include focus-ring; }
+}

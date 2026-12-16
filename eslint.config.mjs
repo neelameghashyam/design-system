@@ -62,7 +62,10 @@ export default tseslint.config(
     // Labels reach these controls through attributes the rule can't see. The
     // browser tests check the rendered result of every story instead.
     files: ['projects/ui-kit/src/lib/**/*.vue'],
-    rules: { 'vuejs-accessibility/form-control-has-label': 'off' },
+    rules: {
+      'vuejs-accessibility/form-control-has-label': 'off',
+      'vuejs-accessibility/label-has-for': 'off',
+    },
   },
   { files: ['**/*.spec.ts'], rules: { 'vue/one-component-per-file': 'off' } },
   ...layerRules

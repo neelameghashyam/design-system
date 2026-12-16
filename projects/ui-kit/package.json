@@ -28,6 +28,7 @@
     "*.scss"
   ],
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "reka-ui": "^2.12.0"
   }
 }

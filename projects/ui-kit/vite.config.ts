@@ -28,7 +28,7 @@ export default defineConfig({
     },
     outDir: resolve(__dirname, 'dist'),
     rollupOptions: {
-      external: [/^vue$/, /^reka-ui/],
+      external: [/^vue$/, /^reka-ui/, /^@internationalized\//],
       output: {
         // Vite emits the library's single CSS bundle as `index.css` by default —
         // package.json's "./styles" export points there. Rename this fn's output
