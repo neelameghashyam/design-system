@@ -1,98 +1,99 @@
 <script setup lang="ts">
-import { ref, useId } from 'vue';
-import { useDialog } from '../internal/use-dialog';
+import type { Size } from '../internal/types';
+import DialogBase from '../internal/DialogBase.vue';
 
-defineOptions({ inheritAttrs: false });
+withDefaults(
+  defineProps<{
+    /** Use with `v-model:open`, or leave out and use the `trigger` slot. */
+    open?: boolean;
+    title?: string;
+    description?: string;
+    size?: Size | 'full';
+    /** Allows closing with Escape, the backdrop and the close button. */
+    dismissible?: boolean;
+    closeLabel?: string;
+  }>(),
+  { open: undefined, size: 'md', dismissible: true, closeLabel: 'Close' }
+);
 
-const props = withDefaults(defineProps<{ open?: boolean; title?: string }>(), { open: false });
-const emit = defineEmits<{ (e: 'close'): void }>();
-
-const dialog = ref<HTMLElement | null>(null);
-const titleId = useId();
-
-useDialog(dialog, () => props.open, () => emit('close'));
+defineEmits<{
+  (e: 'update:open', value: boolean): void;
+  (e: 'close'): void;
+}>();
 </script>
 
 <template>
-  <Teleport to="body">
-    <!-- Clicking the backdrop is a mouse shortcut. Keyboard users have Escape and the close button. -->
-    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
-    <div v-if="open" class="cu-modal-overlay" @click.self="$emit('close')">
-      <div
-        ref="dialog"
-        class="cu-modal"
-        role="dialog"
-        aria-modal="true"
-        tabindex="-1"
-        :aria-labelledby="title ? titleId : undefined"
-        v-bind="$attrs"
-      >
-        <header class="cu-modal__header">
-          <h3 v-if="title" :id="titleId">{{ title }}</h3>
-          <button type="button" class="cu-modal__close" aria-label="Close" @click="$emit('close')">×</button>
-        </header>
-        <div class="cu-modal__body">
-          <slot />
-        </div>
-        <footer v-if="$slots.footer" class="cu-modal__footer">
-          <slot name="footer" />
-        </footer>
-      </div>
-    </div>
-  </Teleport>
+  <DialogBase
+    base="cu-modal"
+    :modifiers="[`cu-modal--${size}`]"
+    :open="open"
+    :title="title"
+    :description="description"
+    :dismissible="dismissible"
+    :close-label="closeLabel"
+    @update:open="$emit('update:open', $event)"
+    @close="$emit('close')"
+  >
+    <template v-for="(_, name) in $slots" :key="name" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </DialogBase>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
 .cu-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--color-overlay);
-  display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  padding: var(--space-4);
 }
 
 .cu-modal {
-  background: var(--color-bg);
-  color: var(--color-text);
-  outline: none;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 480px;
   max-height: 85vh;
-  display: flex;
-  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+
+  &--sm { max-width: 360px; }
+  &--lg { max-width: 720px; }
+  &--full { max-width: none; height: 100%; max-height: none; }
+
+  &[data-state='open'] { animation: cu-modal-in var(--duration-slow) var(--ease-standard); }
 }
+
+@keyframes cu-modal-in { from { transform: translateY(8px) scale(0.98); } }
 
 .cu-modal__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--color-border);
 
-  h3 { margin: 0; font-size: var(--font-size-lg); }
+  h3 { margin: 0; font-size: var(--font-size-lg); line-height: var(--line-height-tight); }
 }
 
-.cu-modal__close {
-  background: none;
-  border: none;
-  font-size: var(--font-size-lg);
-  line-height: 1;
-  cursor: pointer;
-  margin-left: auto;
+.cu-modal__description {
+  margin: var(--space-1) 0 0;
   color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
-.cu-modal__body { padding: var(--space-5); overflow-y: auto; }
+.cu-modal__close { margin-inline-start: auto; }
+.cu-modal__body { flex: 1; padding: var(--space-5); overflow-y: auto; }
 
 .cu-modal__footer {
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--color-border);
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
 }
 </style>

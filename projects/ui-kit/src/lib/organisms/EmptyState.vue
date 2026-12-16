@@ -1,14 +1,17 @@
 <script setup lang="ts">
+import Icon from '../atoms/Icon.vue';
+import type { IconSource, Size } from '../internal/types';
+
 withDefaults(
-  defineProps<{ title: string; description?: string }>(),
-  {}
+  defineProps<{ title: string; description?: string; icon?: IconSource; size?: Size }>(),
+  { icon: 'inbox', size: 'md' }
 );
 </script>
 
 <template>
-  <div class="cu-empty-state">
+  <div class="cu-empty-state" :class="`cu-empty-state--${size}`">
     <div class="cu-empty-state__icon">
-      <slot name="icon">📭</slot>
+      <slot name="icon"><Icon :name="icon" size="lg" /></slot>
     </div>
     <h3 class="cu-empty-state__title">{{ title }}</h3>
     <p v-if="description" class="cu-empty-state__description">{{ description }}</p>
@@ -26,11 +29,21 @@ withDefaults(
   text-align: center;
   padding: var(--space-7) var(--space-5);
   color: var(--color-text-muted);
+
+  &--sm { padding: var(--space-4); }
+  &--lg { padding: calc(var(--space-7) * 2) var(--space-5); }
 }
 
 .cu-empty-state__icon {
-  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
   margin-bottom: var(--space-3);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 32px;
 }
 
 .cu-empty-state__title {

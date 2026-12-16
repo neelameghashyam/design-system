@@ -11,3 +11,4 @@ export { default as Divider } from './Divider.vue';
 export { default as Icon } from './Icon.vue';
 export { default as Link } from './Link.vue';
 export { default as VisuallyHidden } from './VisuallyHidden.vue';
+export { default as Label } from './Label.vue';

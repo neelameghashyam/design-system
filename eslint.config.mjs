@@ -59,8 +59,8 @@ export default tseslint.config(
   { files: ['**/*.vue'], languageOptions: { parserOptions: { parser: tseslint.parser } } },
   { files: ['tools/**', '*.mjs', '**/*.config.ts', '**/.storybook/main.ts'], languageOptions: { globals: globals.node } },
   {
-    // These render a bare control. The app, or FormField, supplies the label.
-    files: ['projects/ui-kit/src/lib/atoms/{Input,Textarea}.vue'],
+    // The label is in another component: FormField, or the app.
+    files: ['projects/ui-kit/src/lib/atoms/{Input,Textarea}.vue', 'projects/ui-kit/src/lib/molecules/FormField.vue'],
     rules: { 'vuejs-accessibility/form-control-has-label': 'off' },
   },
   { files: ['**/*.spec.ts'], rules: { 'vue/one-component-per-file': 'off' } },

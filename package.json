@@ -52,5 +52,8 @@
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.2"
-  }
+  },
+  "workspaces": [
+    "projects/ui-kit"
+  ]
 }

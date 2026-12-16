@@ -1,45 +1,75 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { computed, useAttrs, useId } from 'vue';
 import Input from '../atoms/Input.vue';
+import Label from '../atoms/Label.vue';
 import { controlAttrs, joinIds, rootAttrs } from '../internal/attrs';
+import { provideField } from '../internal/field';
 
 defineOptions({ inheritAttrs: false });
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue?: string;
     label: string;
+    /** Identifies the field in a Form, and is passed to the control. */
+    name?: string;
     required?: boolean;
+    description?: string;
     hint?: string;
     error?: string;
     type?: string;
+    orientation?: 'vertical' | 'horizontal';
   }>(),
-  { modelValue: '', required: false, type: 'text' }
+  { modelValue: '', required: false, type: 'text', orientation: 'vertical' }
 );
 
 defineEmits<{ (e: 'update:modelValue', value: string): void }>();
 
-const fallbackId = useId();
-const hintId = useId();
+const attrs = useAttrs();
+const baseId = useId();
+const controlId = computed(() => (attrs.id as string) || baseId);
+const ids = {
+  label: `${baseId}-label`,
+  description: `${baseId}-description`,
+  hint: `${baseId}-hint`,
+  error: `${baseId}-error`,
+};
+
+const message = computed(() => props.error);
+
+// The control in the slot reads its id, state and descriptions from here.
+provideField({
+  id: controlId,
+  labelId: ids.label,
+  name: computed(() => props.name),
+  required: computed(() => props.required),
+  invalid: computed(() => !!message.value),
+  describedBy: computed(() =>
+    joinIds(props.description && ids.description, message.value ? ids.error : props.hint && ids.hint)
+  ),
+});
 </script>
 
 <template>
-  <div class="cu-form-field" v-bind="rootAttrs($attrs)">
-    <label class="cu-form-field__label" :for="($attrs.id as string) || fallbackId">
-      {{ label }}
-      <span v-if="required" class="cu-form-field__required" aria-hidden="true">*</span>
-    </label>
-    <Input
-      :aria-required="required || undefined"
-      v-bind="controlAttrs($attrs)"
-      :id="($attrs.id as string) || fallbackId"
-      :type="type"
-      :model-value="modelValue"
-      :error="error"
-      :aria-describedby="joinIds($attrs['aria-describedby'], hint && !error && hintId)"
-      @update:model-value="(v) => $emit('update:modelValue', v)"
-    />
-    <span v-if="hint && !error" :id="hintId" class="cu-form-field__hint">{{ hint }}</span>
+  <div class="cu-form-field" :class="`cu-form-field--${orientation}`" v-bind="rootAttrs($attrs)">
+    <div class="cu-form-field__heading">
+      <Label :id="ids.label" class="cu-form-field__label" :for="controlId" :required="required">
+        {{ label }}
+      </Label>
+      <span v-if="description" :id="ids.description" class="cu-form-field__hint">{{ description }}</span>
+    </div>
+    <div class="cu-form-field__control">
+      <slot>
+        <Input
+          v-bind="controlAttrs($attrs)"
+          :type="type"
+          :model-value="modelValue"
+          @update:model-value="(v) => $emit('update:modelValue', v)"
+        />
+      </slot>
+      <span v-if="message" :id="ids.error" class="cu-control-error">{{ message }}</span>
+      <span v-else-if="hint" :id="ids.hint" class="cu-form-field__hint">{{ hint }}</span>
+    </div>
   </div>
 </template>
 
@@ -48,16 +78,27 @@ const hintId = useId();
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  max-width: 360px;
+  max-width: var(--form-field-max-width);
+
+  &--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    max-width: none;
+
+    .cu-form-field__heading,
+    .cu-form-field__control { flex: 1; }
+  }
 }
 
-.cu-form-field__label {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--color-text);
+.cu-form-field__heading,
+.cu-form-field__control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
 }
-
-.cu-form-field__required { color: var(--color-danger); }
 
 .cu-form-field__hint {
   font-size: var(--font-size-xs);
