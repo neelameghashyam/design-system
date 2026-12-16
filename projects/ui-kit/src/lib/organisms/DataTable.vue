@@ -370,6 +370,7 @@ watch(
   .cu-table__cell--end { text-align: end; }
   .cu-table__control { width: 1px; padding-inline-end: 0; white-space: nowrap; user-select: none; }
   .cu-table__control:last-child { padding-inline-end: var(--space-4); }
+  .cu-table__control :deep(.cu-checkbox) { min-height: 0; } // level with the text next to it
   .cu-table__empty { padding: var(--space-6); color: var(--color-text-muted); text-align: center; }
   .cu-table__row--selected { background: var(--color-primary-light); }
   .cu-table__details { background: var(--color-surface); }

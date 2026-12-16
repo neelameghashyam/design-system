@@ -1,7 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import type { Component } from 'vue';
+import { nextTick, type Component } from 'vue';
 import * as kit from '../src';
 import { render } from './mount';
 
@@ -127,8 +127,11 @@ it('keeps the heading in view while the rows scroll', async () => {
 it('sorts 1,000 rows quickly', async () => {
   const many = Array.from({ length: 1000 }, (_, i) => ({ id: i, name: `P${(i * 7) % 1000}`, age: i }));
   render(components, '<DataTable :columns="columns" :rows="many" row-key="id" :selected="[]" />', { columns, many });
+  expect(names()).toHaveLength(1000);
   const start = performance.now();
-  await button('Name').click();
-  expect(names).toBeDefined();
-  expect(performance.now() - start).toBeLessThan(2000);
+  (button('Name').element() as HTMLElement).click();
+  await nextTick();
+  const took = performance.now() - start;
+  expect(document.querySelector('tbody td:nth-child(2)')!.textContent?.trim()).toBe('P0');
+  expect(took).toBeLessThan(1000);
 });

@@ -177,6 +177,6 @@ defineExpose({ submit, validate: validateAll, reset, setErrors, submitting, erro
   border: none;
 
   > :deep(*) { width: 100%; }
-  > :deep(.cu-button) { width: auto; }
+  > :deep(.cu-button:not(.cu-button--block)) { width: auto; }
 }
 </style>

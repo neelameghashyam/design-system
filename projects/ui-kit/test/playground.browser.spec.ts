@@ -1,0 +1,111 @@
+import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { afterEach, beforeEach, expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { createRouter, createWebHashHistory } from 'vue-router';
+import App from '../../playground/src/App.vue';
+import { routes } from '../../playground/src/routes';
+import { createCoreUi } from '../src';
+import { expectAccessible } from './accessibility';
+
+enableAutoUnmount(afterEach);
+
+const button = (name: string | RegExp) => page.getByRole('button', { name });
+const field = (name: string) => page.getByRole('textbox', { name });
+const names = () => [...document.querySelectorAll('tbody tr td:nth-child(2)')].map((cell) => cell.textContent?.trim());
+
+async function open(path: string) {
+  const router = createRouter({ history: createWebHashHistory(), routes });
+  await router.push(path);
+  mount(App, { attachTo: document.body, global: { plugins: [router, createCoreUi()] } });
+  return router;
+}
+
+beforeEach(() => page.viewport(1200, 900));
+afterEach(() => {
+  location.hash = '';
+});
+
+it('manages people from start to finish', async () => {
+  await open('/people');
+  await expect.poll(() => names().length).toBe(8);
+
+  // The server refuses the first address.
+  await button('Invite').click();
+  await button('Save').click();
+  await expect.element(field('Name')).toHaveFocus();
+  await field('Name').fill('Ada Byron');
+  await field('Email').fill('ada.lovelace@example.com');
+  await page.getByRole('spinbutton').first().click();
+  await userEvent.keyboard('03122026');
+  await button('Save').click();
+  await expect.element(field('Email')).toHaveAccessibleDescription('Someone already uses this email address');
+  await field('Email').fill('ada.byron@example.com');
+  await button('Save').click();
+  await expect.element(page.getByText('Ada Byron was invited').first()).toBeInTheDocument();
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+  await expect.poll(names).toContain('Ada Byron');
+
+  // Edit, then remove.
+  await button('Actions for Ada Byron').click();
+  await page.getByRole('menuitem', { name: 'Edit' }).click();
+  await field('Name').fill('Ada King');
+  await button('Save').click();
+  await expect.poll(names).toContain('Ada King');
+
+  await button('Actions for Ada King').click();
+  await page.getByRole('menuitem', { name: 'Remove' }).click();
+  await expect.element(page.getByRole('alertdialog', { name: 'Remove this person?' })).toBeVisible();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
+  await expect.poll(names).not.toContain('Ada King');
+});
+
+it('keeps filters, pages and details in the address, so Back works', async () => {
+  const router = await open('/people');
+  await expect.poll(() => names().length).toBe(8);
+  const first = names()[0]!;
+
+  await button('Page 2').click();
+  await expect.poll(() => names()[0]).not.toBe(first);
+  await page.getByRole('tab', { name: 'Invited' }).click();
+  await expect.poll(() => router.currentRoute.value.fullPath).toBe('/people?tab=invited');
+  await page.getByRole('textbox', { name: 'Search people' }).fill('grace');
+  await expect.poll(() => router.currentRoute.value.query.search).toBe('grace');
+
+  router.back();
+  await expect.poll(() => router.currentRoute.value.query.search).toBeUndefined();
+  await expect.element(page.getByRole('textbox', { name: 'Search people' })).toHaveValue('');
+  router.back();
+  await expect.poll(() => router.currentRoute.value.fullPath).toBe('/people?page=2');
+  await expect.element(page.getByRole('tab', { name: 'Everyone' })).toHaveAttribute('aria-selected', 'true');
+});
+
+it('opens a person, with a breadcrumb back', async () => {
+  const router = await open('/people/1');
+  await expect.element(page.getByRole('heading', { level: 1, name: 'Ada Lovelace' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'People' }).click();
+  await expect.poll(() => router.currentRoute.value.path).toBe('/people');
+});
+
+it('skips the navigation with the first Tab', async () => {
+  await open('/');
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('link', { name: 'Skip to content' })).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(page.getByRole('main')).toHaveFocus();
+});
+
+it('moves the sidebar into a menu on small screens', async () => {
+  await page.viewport(400, 800);
+  const router = await open('/');
+  await button('Menu').click();
+  await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'People' }).click();
+  await expect.poll(() => router.currentRoute.value.path).toBe('/people');
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+});
+
+it.each(routes.map(({ path }) => path.replace(':id', '1')))('%s is accessible', async (path) => {
+  await open(path);
+  await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expectAccessible();
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+});

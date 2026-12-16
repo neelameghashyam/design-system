@@ -12,6 +12,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
+      // For the playground, which is tested as a whole app.
+      '@neelameghashyam/ui-kit': resolve(__dirname, 'src/index.ts'),
       // Stories use template strings, which need Vue's runtime compiler.
       vue: 'vue/dist/vue.esm-bundler.js',
     },

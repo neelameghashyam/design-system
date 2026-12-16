@@ -27,7 +27,6 @@ const sizes = [
   <!-- @vue-expect-error not a field of a person -->
   <DataTable :columns="[]" :rows="people" row-key="nope" />
 
-  <!-- eslint-disable vuejs-accessibility/form-control-has-label -->
   <Form v-model="state" @submit="(value) => value.email.trim()" />
   <Select v-model="size" :items="sizes" />
   <!-- @vue-expect-error a value the options don't have -->

@@ -28,7 +28,7 @@ const titleId = useId();
 </script>
 
 <template>
-  <aside class="cu-sidebar" :class="{ 'cu-sidebar--collapsed': collapsed }">
+  <aside class="cu-sidebar" :class="{ 'cu-sidebar--collapsed': collapsed }" :aria-labelledby="titleId">
     <div v-if="$slots.header" class="cu-sidebar__header"><slot name="header" :collapsed="!!collapsed" /></div>
     <h4 v-show="!collapsed" :id="titleId" class="cu-sidebar__title">{{ title }}</h4>
     <div class="cu-sidebar__content">

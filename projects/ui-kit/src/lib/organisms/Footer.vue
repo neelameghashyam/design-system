@@ -27,5 +27,11 @@ withDefaults(defineProps<{ companyName?: string; year?: number }>(), {
   font-size: var(--font-size-sm);
 }
 
-.cu-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.cu-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  :deep(a:not(.cu-link)) { color: inherit; }
+}
 </style>

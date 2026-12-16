@@ -19,10 +19,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 
 const [, , layerArg, nameArg] = process.argv;
-const validLayers = ['atoms', 'molecules', 'organisms'];
+const validLayers = ['atoms', 'molecules', 'organisms', 'templates'];
 
 if (!layerArg || !nameArg || !validLayers.includes(layerArg)) {
-  console.error('Usage: node tools/generate.mjs <atoms|molecules|organisms> <ComponentName>');
+  console.error('Usage: node tools/generate.mjs <atoms|molecules|organisms|templates> <ComponentName>');
   process.exit(1);
 }
 

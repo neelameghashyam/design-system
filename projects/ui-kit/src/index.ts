@@ -33,3 +33,7 @@ export * from './lib/molecules';
 
 // Components — Organisms
 export * from './lib/organisms';
+
+
+// Components — Templates
+export * from './lib/templates';
