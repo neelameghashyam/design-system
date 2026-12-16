@@ -1,6 +1,7 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string }>(), {
+withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: string }>(), {
   size: 'md',
+  label: 'Loading',
 });
 </script>
 
@@ -10,7 +11,7 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string }>(), {
     :class="`cu-spinner--${size}`"
     :style="color ? { borderTopColor: color, borderRightColor: color } : {}"
     role="status"
-    aria-label="Loading"
+    :aria-label="label"
   />
 </template>
 

@@ -8,3 +8,6 @@ export { default as Textarea } from './Textarea.vue';
 export { default as Spinner } from './Spinner.vue';
 export { default as Switch } from './Switch.vue';
 export { default as Divider } from './Divider.vue';
+export { default as Icon } from './Icon.vue';
+export { default as Link } from './Link.vue';
+export { default as VisuallyHidden } from './VisuallyHidden.vue';

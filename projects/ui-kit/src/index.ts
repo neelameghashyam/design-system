@@ -14,6 +14,9 @@ export type { CoreUiConfig } from './plugin';
 // Utilities
 export * from './lib/utils';
 
+// Shared types
+export type { IconName, IconSource, LinkTarget, Size } from './lib/internal/types';
+
 // Components — Atoms
 export * from './lib/atoms';
 
