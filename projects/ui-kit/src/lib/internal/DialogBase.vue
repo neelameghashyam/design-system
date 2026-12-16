@@ -37,6 +37,19 @@ function setOpen(value: boolean) {
   if (!value) emit('close');
 }
 
+// A press that starts inside and ends on the backdrop, such as selecting text,
+// also counts as a click on the backdrop. Only close when it started there.
+let pressedInside = false;
+
+function onPress(event: PointerEvent) {
+  pressedInside = event.target !== event.currentTarget;
+}
+
+function onBackdropClick() {
+  if (!pressedInside && props.dismissible) setOpen(false);
+  pressedInside = false;
+}
+
 /** Starts on the dialog itself, so screen readers announce its title first. */
 function focusDialog(event: Event) {
   event.preventDefault();
@@ -52,7 +65,8 @@ function focusDialog(event: Event) {
     <DialogPortal>
       <DialogOverlay
         :class="[`${base}-overlay`, 'cu-dialog-overlay']"
-        @click.self="dismissible && setOpen(false)"
+        @pointerdown="onPress"
+        @click.self="onBackdropClick"
       >
         <DialogContent
           :class="[base, modifiers]"

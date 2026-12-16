@@ -64,3 +64,17 @@ it('stops the page scrolling only while open', async () => {
   await userEvent.keyboard('{Escape}');
   await expect.poll(overflow).toBe('visible');
 });
+
+it('stays open when a press starts inside and ends on the backdrop', async () => {
+  const dialog = document.querySelector('[role=dialog]')!;
+  const overlay = document.querySelector('.cu-modal-overlay')!;
+  const press = (type: string, target: Element) => target.dispatchEvent(new PointerEvent(type, { bubbles: true }));
+
+  press('pointerdown', dialog);
+  press('click', overlay);
+  await expect.element(page.getByRole('dialog')).toBeVisible();
+
+  press('pointerdown', overlay);
+  press('click', overlay);
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+});
