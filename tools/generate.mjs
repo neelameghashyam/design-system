@@ -6,8 +6,8 @@
  *   node tools/generate.mjs <layer> <ComponentName>
  *
  * Example:
- *   node tools/generate.mjs atoms Tooltip
- *   node tools/generate.mjs molecules DateRangePicker
+ *   node tools/generate.mjs atoms Rating
+ *   node tools/generate.mjs molecules ColorPicker
  *
  * Creates:
  *   - src/lib/<layer>/<Name>.vue

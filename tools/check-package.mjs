@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Installs the packed library in a throwaway Vue app, then type-checks and
- * builds that app. Catches missing files, exports, types and dependencies that
+ * builds that app, and renders it the way a server would. Catches missing files, exports, types and dependencies that
  * this repo would hide, because here the source is always available.
  *
  * Run `npm run build` first.
@@ -75,6 +75,32 @@ const files = {
     // @ts-expect-error unknown variant
     h(Button, { variant: 'no-such-variant' });
   `,
+  // Fails if a component touches the browser before it is mounted.
+  'server.mjs': `
+    import { createSSRApp, h } from 'vue';
+    import { renderToString } from 'vue/server-renderer';
+    import * as kit from '${name}';
+
+    const items = [{ value: 'a', label: 'One', title: 'One' }, { value: 'b', label: 'Two', title: 'Two' }];
+    const field = (control, props) => h(kit.FormField, { label: 'Field', name: 'field' }, () => h(control, { items, ...props }));
+    const page = () =>
+      h(kit.DashboardLayout, null, {
+        header: () => h(kit.Header, { items, sticky: true }),
+        sidebar: () => h(kit.Sidebar, { items, collapsed: false }),
+        default: () => [
+          h(kit.Form, { modelValue: {} }, () => [
+            field(kit.Select), field(kit.Combobox), field(kit.RadioGroup, { modelValue: 'a' }), field(kit.CheckboxGroup),
+            field(kit.DatePicker), field(kit.FileUpload), field(kit.PinInput), field(kit.InputTags), field(kit.Slider),
+          ]),
+          h(kit.Tabs, { items }), h(kit.Accordion, { items }), h(kit.Stepper, { items }), h(kit.Calendar),
+          h(kit.DataTable, { columns: [{ key: 'label', label: 'Label' }], rows: items, rowKey: 'value', selected: [], pageSize: 1 }),
+          h(kit.Tree, { items }), h(kit.CommandPalette), h(kit.Toaster), h(kit.Modal, { open: true, title: 'Open' }),
+        ],
+      });
+
+    const html = await renderToString(createSSRApp({ render: page }).use(kit.createCoreUi({ theme: 'dark' })));
+    if (!html.includes('cu-table') || !html.includes('cu-tabs')) throw new Error('Parts of the page are missing: ' + html);
+  `,
 };
 
 try {
@@ -87,7 +113,8 @@ try {
 
   run('npx vue-tsc -p tsconfig.json');
   run('npx vite build');
-  console.log(`${filename} installs, type-checks and builds in a new app (${components.length} components).`);
+  run('node server.mjs');
+  console.log(`${filename} installs, type-checks, builds and renders on a server in a new app (${components.length} components).`);
 } catch (error) {
   console.error(error.stdout?.toString() || error.message);
   process.exitCode = 1;

@@ -37,7 +37,13 @@ jobs:
         run: npm run check
 
       - name: Publish to GitHub Packages
-        run: npm publish
+        # A version with a hyphen, such as 1.0.0-rc.1, must not become the default install.
+        run: |
+          version=$(node -p "require('./package.json').version")
+          case "$version" in
+            *-*) npm publish --tag next ;;
+            *) npm publish ;;
+          esac
         working-directory: projects/ui-kit
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
