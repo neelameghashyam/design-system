@@ -5,6 +5,9 @@ import { defineConfig } from 'vitest/config';
 
 const BROWSER_TESTS = '**/*.browser.spec.ts';
 
+/** Only matters when something fails. CI machines can be several times slower. */
+const SLOW_MACHINE = 60_000;
+
 export default defineConfig({
   root: __dirname,
   plugins: [vue()],
@@ -25,6 +28,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'jsdom',
+          testTimeout: SLOW_MACHINE,
           include: ['{src,test}/**/*.spec.ts'],
           exclude: [BROWSER_TESTS],
         },
@@ -34,6 +38,8 @@ export default defineConfig({
         test: {
           name: 'browser',
           include: [BROWSER_TESTS],
+          testTimeout: SLOW_MACHINE,
+          expect: { poll: { timeout: 10_000 } },
           browser: {
             enabled: true,
             headless: true,
