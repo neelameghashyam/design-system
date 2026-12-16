@@ -4,6 +4,7 @@ import Input from '../atoms/Input.vue';
 import Label from '../atoms/Label.vue';
 import { controlAttrs, joinIds, rootAttrs } from '../internal/attrs';
 import { provideField } from '../internal/field';
+import { useFormError } from '../internal/form';
 
 defineOptions({ inheritAttrs: false });
 
@@ -35,7 +36,8 @@ const ids = {
   error: `${baseId}-error`,
 };
 
-const message = computed(() => props.error);
+const formError = useFormError(() => props.name);
+const message = computed(() => props.error || formError());
 
 // The control in the slot reads its id, state and descriptions from here.
 provideField({
@@ -51,7 +53,12 @@ provideField({
 </script>
 
 <template>
-  <div class="cu-form-field" :class="`cu-form-field--${orientation}`" v-bind="rootAttrs($attrs)">
+  <div
+    class="cu-form-field"
+    :class="`cu-form-field--${orientation}`"
+    v-bind="rootAttrs($attrs)"
+    :data-invalid="message ? '' : undefined"
+  >
     <div class="cu-form-field__heading">
       <Label :id="ids.label" class="cu-form-field__label" :for="controlId" :required="required">
         {{ label }}

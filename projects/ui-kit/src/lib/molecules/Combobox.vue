@@ -13,12 +13,13 @@ import {
   ComboboxViewport,
   ComboboxVirtualizer,
 } from 'reka-ui';
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import Spinner from '../atoms/Spinner.vue';
 import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
 import { flatten, toGroups, type OptionItem, type Options, type OptionValue } from '../internal/options';
+import { useRemote, type Loader } from '../internal/remote';
 import type { IconSource, Size } from '../internal/types';
 
 /** Longer lists only render the options on screen. */
@@ -37,7 +38,7 @@ const props = withDefaults(
      * Fetches options for what was typed, instead of filtering `items`. Calls
      * wait until typing pauses, and a newer one aborts the one before it.
      */
-    loadItems?: (search: string, context: { signal: AbortSignal }) => Promise<Options<T>>;
+    loadItems?: Loader<Options<T>>;
     /** Offers to add what was typed when nothing matches it exactly. See `create`. */
     creatable?: boolean;
     loading?: boolean;
@@ -80,42 +81,7 @@ const open = ref(false);
 /** What was typed since the list opened. The input itself also shows labels. */
 const search = ref('');
 
-// Remote options --------------------------------------------------------------
-
-const loaded = shallowRef<Options<T>>([]);
-const fetching = ref(false);
-const failed = ref(false);
-let request: AbortController | undefined;
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-function cancel() {
-  clearTimeout(timer);
-  request?.abort();
-  fetching.value = false;
-}
-
-async function load() {
-  request?.abort();
-  const current = (request = new AbortController());
-  try {
-    const result = await props.loadItems!(search.value, { signal: current.signal });
-    if (!current.signal.aborted) loaded.value = result;
-  } catch {
-    if (!current.signal.aborted) failed.value = true;
-  } finally {
-    if (!current.signal.aborted) fetching.value = false;
-  }
-}
-
-watch([open, search], ([isOpen], [wasOpen]) => {
-  if (!props.loadItems) return;
-  cancel();
-  if (!isOpen) return;
-  fetching.value = true;
-  failed.value = false;
-  timer = setTimeout(load, wasOpen ? 250 : 0);
-});
-onBeforeUnmount(cancel);
+const { results: loaded, loading: fetching, failed } = useRemote(() => props.loadItems, open, search, [] as Options<T>);
 
 // Options ---------------------------------------------------------------------
 
