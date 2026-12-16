@@ -58,7 +58,7 @@ const { control, errorId, invalid } = useField(props);
 .cu-checkbox {
   --box: 18px;
 
-  position: relative; // keeps the hidden input next to its box when it is focused
+  position: relative;
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-2);
@@ -71,12 +71,17 @@ const { control, errorId, invalid } = useField(props);
   &--sm { --box: 16px; font-size: var(--font-size-xs); }
   &--lg { --box: 22px; font-size: var(--font-size-md); }
 
+  // Invisible, but on top of the box, so touch readers and tests find it there.
   input {
     position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
+    z-index: 1;
+    top: 1px;
+    inset-inline-start: 0;
+    width: var(--box);
+    height: var(--box);
     margin: 0;
+    opacity: 0;
+    cursor: inherit;
   }
 
   &--disabled {

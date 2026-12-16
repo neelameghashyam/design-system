@@ -70,12 +70,17 @@ const { control } = useField({});
   &--sm { --thumb: 12px; font-size: var(--font-size-xs); }
   &--lg { --thumb: 20px; font-size: var(--font-size-md); }
 
+  // Invisible, but on top of the track, so touch readers and tests find it there.
   input {
     position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
+    z-index: 1;
+    top: 0;
+    inset-inline-start: 0;
+    width: calc(var(--thumb) * 2 + 4px);
+    height: calc(var(--thumb) + 4px);
     margin: 0;
+    opacity: 0;
+    cursor: inherit;
   }
 
   &--disabled { cursor: not-allowed; opacity: 0.5; }

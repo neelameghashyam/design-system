@@ -1,60 +1,93 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
+import { ref } from 'vue';
 import DataTable from './DataTable.vue';
 import Badge from '../atoms/Badge.vue';
+import Button from '../atoms/Button.vue';
+import DropdownMenu from '../molecules/DropdownMenu.vue';
 
-const meta: Meta<typeof DataTable> = {
+const meta: Meta = {
   title: 'Organisms/DataTable',
-  component: DataTable,
+  component: DataTable as object,
   tags: ['autodocs'],
 };
 
 export default meta;
-type Story = StoryObj<typeof DataTable>;
+type Story = StoryObj;
 
 const columns = [
-  { key: 'name', label: 'Name' },
-  { key: 'role', label: 'Role' },
-  { key: 'status', label: 'Status' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'projects', label: 'Projects', sortable: true, align: 'end' },
+  { key: 'status', label: 'Status', width: '120px' },
 ];
 
+const rows = [
+  { id: 1, name: 'Ada Lovelace', role: 'Engineer', projects: 12, status: 'Active' },
+  { id: 2, name: 'Grace Hopper', role: 'Admiral', projects: 8, status: 'Active' },
+  { id: 3, name: 'Alan Turing', role: 'Researcher', projects: 21, status: 'Invited' },
+  { id: 4, name: 'Joan Clarke', role: 'Analyst', projects: 5, status: 'Active' },
+  { id: 5, name: 'Mary Jackson', role: 'Engineer', projects: 9, status: 'Invited' },
+];
+
+const actions = [{ label: 'Edit' }, { label: 'Remove', danger: true }];
+
 export const Default: Story = {
-  args: {
-    columns,
-    rows: [
-      { name: 'Ada Lovelace', role: 'Engineer', status: 'Active' },
-      { name: 'Grace Hopper', role: 'Admiral', status: 'Active' },
-      { name: 'Alan Turing', role: 'Researcher', status: 'Inactive' },
-    ],
-  },
   render: (args) => ({
-    components: { DataTable },
-    setup: () => ({ args }),
-    template: '<DataTable v-bind="args" />',
+    components: { DataTable, Badge, Button, DropdownMenu },
+    setup: () => ({ args, columns, rows, selected: ref([2]), actions }),
+    template: '<DataTable v-bind="args" :columns="columns" :rows="rows" row-key="id" />',
   }),
 };
 
 export const Empty: Story = {
-  args: { columns, rows: [] },
-  render: (args) => ({
-    components: { DataTable },
-    setup: () => ({ args }),
-    template: '<DataTable v-bind="args" />',
+  render: () => ({
+    components: { DataTable, Badge, Button, DropdownMenu },
+    setup: () => ({ columns, rows, selected: ref([2]), actions }),
+    template: '<DataTable :columns="columns" :rows="[]" />',
   }),
 };
 
-export const SortableWithCustomCells: Story = {
-  args: {
-    ...Default.args,
-    columns: columns.map((column) => ({ ...column, sortable: true })),
-    rowKey: 'name',
-  },
-  render: (args) => ({
-    components: { DataTable, Badge },
-    setup: () => ({ args }),
+export const Loading: Story = {
+  render: () => ({
+    components: { DataTable, Badge, Button, DropdownMenu },
+    setup: () => ({ columns, rows, selected: ref([2]), actions }),
+    template: '<DataTable :columns="columns" :rows="[]" loading />',
+  }),
+};
+
+export const CustomCells: Story = {
+  render: () => ({
+    components: { DataTable, Badge, Button, DropdownMenu },
+    setup: () => ({ columns, rows, selected: ref([2]), actions }),
     template: `
-      <DataTable v-bind="args">
+      <DataTable :columns="columns" :rows="rows" row-key="id">
         <template #cell-status="{ value }">
           <Badge :variant="value === 'Active' ? 'success' : 'neutral'">{{ value }}</Badge>
+        </template>
+      </DataTable>
+    `,
+  }),
+};
+
+export const Everything: Story = {
+  render: () => ({
+    components: { DataTable, Badge, Button, DropdownMenu },
+    setup: () => ({ columns, rows, selected: ref([2]), actions }),
+    template: `
+      <DataTable
+        v-model:selected="selected"
+        :columns="columns"
+        :rows="rows"
+        row-key="id"
+        caption="People"
+        :page-size="3"
+        max-height="320px"
+      >
+        <template #expanded="{ row }">{{ row.name }} works on {{ row.projects }} projects.</template>
+        <template #actions="{ row }">
+          <DropdownMenu :items="actions" align="end">
+            <Button icon="more" variant="ghost" size="sm" square :aria-label="'Actions for ' + row.name" />
+          </DropdownMenu>
         </template>
       </DataTable>
     `,
