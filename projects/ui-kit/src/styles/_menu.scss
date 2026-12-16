@@ -1,0 +1,84 @@
+// Floating panels and the options inside them: Select, Combobox, menus…
+// Global rather than scoped, because they render at the end of <body>.
+.cu-menu {
+  z-index: var(--z-dropdown);
+  min-width: 160px;
+  max-width: calc(100vw - var(--space-5));
+  max-height: min(320px, var(--reka-popper-available-height, 320px));
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  outline: none;
+
+  &--match-trigger { width: var(--reka-popper-anchor-width); }
+
+  &[data-state='open'] { animation: cu-menu-in var(--duration-fast) var(--ease-standard); }
+}
+
+.cu-menu__label {
+  padding: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.cu-menu__separator {
+  height: 1px;
+  margin: var(--space-1) 0;
+  background: var(--color-border);
+}
+
+.cu-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+
+  &[data-highlighted],
+  &[data-state='open'] {
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+
+    .cu-menu__description { color: inherit; }
+  }
+
+  &[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+  &--danger { color: var(--color-danger); }
+  &--danger[data-highlighted] { background: var(--color-danger-light); color: var(--color-danger-dark); }
+}
+
+.cu-menu__text { flex: 1; min-width: 0; }
+
+.cu-menu__description {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+// Same width with or without a tick, so labels line up.
+.cu-menu__check { display: inline-flex; flex-shrink: 0; width: 16px; }
+
+.cu-menu__empty {
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@keyframes cu-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}

@@ -13,15 +13,19 @@
   --color-danger: #c0392b;
   --color-warning: #d9a441;
   --color-success: #2f9e5c;
+  --color-info: #2f6fb0;
 
   // Colors — tinted backgrounds for status messages
   --color-danger-light: #fbe9e7;
   --color-warning-light: #fbf1de;
   --color-success-light: #e5f6ec;
+  --color-info-light: #e6f0fa;
 
   // Colors — status text on those tints, dark enough to read
   --color-warning-dark: #7d5a12;
   --color-success-dark: #1f7042;
+  --color-info-dark: #245a91;
+  --color-danger-dark: #a93226;
 
   // Colors — content on top of primary/secondary/danger fills
   --color-on-solid: #ffffff;
@@ -61,13 +65,37 @@
   --font-size-md: 16px;
   --font-size-lg: 20px;
   --font-size-xl: 28px;
+  --font-weight-medium: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+
+  // Heights of buttons and form controls, so they line up in a row
+  --control-height-sm: 32px;
+  --control-height-md: 40px;
+  --control-height-lg: 48px;
+  --form-field-max-width: 360px;
+
+  // Layers, lowest first
+  --z-sticky: 10;
+  --z-modal: 1000;
+  --z-dropdown: 1100; // above dialogs, because menus open inside them
+  --z-toast: 1200;
+  --z-tooltip: 1300;
+
+  // Motion
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-slow: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   // Shadows
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
-// Dark theme — only colors change. `-dark` is the emphasis shade (hover, text on
+// Dark theme — only colors and shadows change. `-dark` is the emphasis shade (hover, text on
 // tints) and `-light` the tint, so here "dark" is the brighter of the two.
 [data-theme='dark'] {
   color-scheme: dark;
@@ -80,13 +108,17 @@
   --color-danger: #f08a7e;
   --color-warning: #e6b860;
   --color-success: #5fd08f;
+  --color-info: #7fb6ee;
 
   --color-danger-light: #3d1f1c;
   --color-warning-light: #3a2f17;
   --color-success-light: #173526;
+  --color-info-light: #1a2f45;
 
   --color-warning-dark: var(--color-warning);
   --color-success-dark: var(--color-success);
+  --color-info-dark: var(--color-info);
+  --color-danger-dark: var(--color-danger);
 
   --color-on-solid: #14181a;
 
@@ -97,4 +129,8 @@
   --color-text: #eef1f3;
   --color-text-muted: #9aa5b1;
   --color-focus-ring: rgba(111, 191, 149, 0.45);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
 }

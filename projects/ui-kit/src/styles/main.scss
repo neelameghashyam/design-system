@@ -1,4 +1,8 @@
 @use './tokens';
+@use './control';
+@use './menu';
+@use './disclosure';
+@use './nav';
 
 // Base styles apply to the library's own elements only, never to the host page.
 // `:where` keeps specificity at zero so any component rule overrides them.
@@ -10,4 +14,17 @@
   }
 
   font-family: var(--font-family-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([class^='cu-'], [class*=' cu-']) {
+    &,
+    &::before,
+    &::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

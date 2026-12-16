@@ -14,14 +14,17 @@ core-ds/
 │   │   ├── .storybook/   # Storybook config
 │   │   └── src/
 │   │       ├── lib/
-│   │       │   ├── atoms/       # Avatar, Badge, Button, Card, Checkbox, Divider,
-│   │       │   │                # Input, Spinner, Switch, Textarea
-│   │       │   ├── molecules/   # FormField, Modal, SearchInput
-│   │       │   └── organisms/   # DataTable, EmptyState, Footer, Header, Sidebar
+│   │       │   ├── atoms/       # the smallest parts: Button, Input, Badge…
+│   │       │   ├── molecules/   # atoms that work together: FormField, Select, Modal…
+│   │       │   ├── organisms/   # complete parts of a page: Form, DataTable, Header…
+│   │       │   ├── templates/   # page frames: DashboardLayout, PageLayout, AuthLayout
+│   │       │   ├── composables/ # useToast, useConfirm
+│   │       │   └── internal/    # shared code that isn't exported
+│   │       ├── docs/            # guides and the tokens page in Storybook
 │   │       ├── styles/          # design tokens (_tokens.scss) + base styles
 │   │       ├── plugin.ts        # Vue plugin: app.use(createCoreUi())
 │   │       └── index.ts         # public API — what gets exported to consumers
-│   └── playground/       # a small Vue app that imports ui-kit and renders pages
+│   └── playground/       # a sample app built with ui-kit, with a mock server
 ├── tools/
 │   └── generate.mjs      # scaffolds new components (see below)
 └── .github/workflows/    # CI: test pull requests, publish, deploy Storybook
@@ -44,24 +47,38 @@ npm run dev                # → http://localhost:5173
 npm run build
 
 # Run the tests
+npx playwright install chromium-headless-shell   # once, for the browser tests
 npm test
+
+# Run everything CI runs, except the Storybook build
+npm run check
 ```
+
+| Script | What it checks |
+|---|---|
+| `npm run lint` | Code problems, accessibility mistakes, and that no layer imports from a higher one |
+| `npm run typecheck` | Types, including inside templates |
+| `npm run test:unit` | Component behaviour, in jsdom (fast) |
+| `npm run test:browser` | Keyboard and focus behaviour, and the accessibility of every story in both themes, in Chromium. Tests are named `*.browser.spec.ts` |
+| `npm run size` | Bundle size, against the limits in `.size-limit.json` |
+| `npm run check:package` | That the built package installs, type-checks, builds and renders on a server in a new Vue app |
 
 ## Adding a new component
 
 Instead of hand-writing boilerplate every time, use the generator:
 
 ```bash
-npm run generate atoms Tooltip
-npm run generate molecules DateRangePicker
-npm run generate organisms PageLayout
+npm run generate atoms Rating
+npm run generate molecules ColorPicker
+npm run generate organisms PricingTable
+npm run generate templates SettingsLayout
 ```
 
-This creates `Component.vue` + `Component.stories.ts` in the right layer folder
-and adds the export to that layer's `index.ts` automatically. Then:
+This creates `Component.vue`, `Component.stories.ts` and `Component.spec.ts` in the
+right layer folder and adds the export to that layer's `index.ts`. Then:
 1. Fill in the template/props/styles in the `.vue` file
 2. Add real story variants in the `.stories.ts` file
-3. Add a `Component.spec.ts` next to it if it has behaviour worth testing
+3. Test its behaviour in the `.spec.ts` file
 4. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
    to see it alongside other components
 
@@ -88,10 +105,14 @@ subfolder, so commit the new version and tag it yourself:
 cd projects/ui-kit
 npm version minor          # or patch / major; prints the new version
 cd ../..
-git commit -am "Bump ui-kit to 0.3.0"
-git tag v0.3.0
-git push origin main v0.3.0
+git commit -am "Bump ui-kit to 0.4.0"
+git tag v0.4.0
+git push origin main v0.4.0
 ```
+
+Add what changed to `projects/ui-kit/CHANGELOG.md` in the same commit. A version with
+a hyphen, such as `1.0.0-rc.1`, is published as a prerelease: projects only get it when
+they ask for `@neelameghashyam/ui-kit@next`.
 
 No local token is needed: the workflow uses the `GITHUB_TOKEN` that GitHub provides.
 
@@ -122,7 +143,8 @@ import '@neelameghashyam/ui-kit/styles';
 app.use(createCoreUi());
 ```
 
-Requires Vue 3.5 or later.
+Requires Vue 3.5.22 or later. [The package's README](projects/ui-kit/README.md) lists all
+components, and [its changelog](projects/ui-kit/CHANGELOG.md) what changed.
 
 The library styles only its own components. If you want the page itself to match,
 add this to your app:

@@ -1,0 +1,97 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Getting Started/Introduction" />
+
+# Getting started
+
+A Vue 3 component library with light and dark themes. Every component works with
+the keyboard and is checked for accessibility in both themes.
+
+## Install
+
+Add this to your project's `.npmrc`. GitHub Packages also needs you to be logged
+in with a token that has the `read:packages` scope.
+
+```
+@neelameghashyam:registry=https://npm.pkg.github.com
+```
+
+```bash
+npm install @neelameghashyam/ui-kit
+```
+
+## Set up
+
+```ts
+import { createApp } from 'vue';
+import { createCoreUi } from '@neelameghashyam/ui-kit';
+import '@neelameghashyam/ui-kit/styles';
+import App from './App.vue';
+
+createApp(App).use(createCoreUi({ theme: 'light' })).mount('#app');
+```
+
+Then import what you need. Components you don't import stay out of your bundle.
+
+```vue
+<script setup lang="ts">
+import { Button } from '@neelameghashyam/ui-kit';
+</script>
+
+<template>
+  <Button icon="plus">New project</Button>
+</template>
+```
+
+## How it's organised
+
+| Layer | What it holds | Examples |
+|---|---|---|
+| Atoms | The smallest parts | Button, Input, Badge |
+| Molecules | Atoms that work together | FormField, Select, Modal, Tabs |
+| Organisms | Complete parts of a page | Form, DataTable, Header, Toaster |
+| Templates | The frame around a page | DashboardLayout, AuthLayout |
+
+## Links and vue-router
+
+Components that take `to`, such as Button, Link, Breadcrumb and NavigationMenu, use
+your router when the app has one, and plain links when it doesn't. Use `href` for an
+address outside your app.
+
+## Icons
+
+`icon` takes one of the built-in names or any Vue component, so you can use every
+icon set that has Vue components:
+
+```vue
+<script setup lang="ts">
+import { Button } from '@neelameghashyam/ui-kit';
+import { Rocket } from 'lucide-vue-next';
+</script>
+
+<template>
+  <Button :icon="Rocket">Launch</Button>
+</template>
+```
+
+## Messages and questions
+
+Put one `<Toaster />` in `App.vue`. After that, any component can show a message
+or ask for confirmation:
+
+```ts
+const toast = useToast();
+const confirm = useConfirm();
+
+async function remove() {
+  const yes = await confirm({ title: 'Delete this project?', danger: true, onConfirm: () => api.remove(id) });
+  if (yes) toast.add({ title: 'Project deleted', variant: 'success' });
+}
+```
+
+Call `useToast()` and `useConfirm()` in `setup`, like other composables.
+
+## Other languages
+
+Texts that people read or hear, such as `closeLabel` or `emptyText`, are props with
+an English default. Dates follow the `locale` prop. Layouts follow `dir="rtl"`.

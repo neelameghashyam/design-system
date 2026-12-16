@@ -1,69 +1,91 @@
 <script setup lang="ts">
-import { useId } from 'vue';
-import { controlAttrs, joinIds, rootAttrs } from '../internal/attrs';
+import { nextTick, onMounted, useTemplateRef, watch } from 'vue';
+import { rootAttrs } from '../internal/attrs';
+import { useField } from '../internal/field';
+import type { Size } from '../internal/types';
 
 defineOptions({ inheritAttrs: false });
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue?: string;
     placeholder?: string;
     rows?: number;
     disabled?: boolean;
     error?: string;
+    size?: Size;
+    /** Grows with its content, up to `maxRows`. */
+    autoresize?: boolean;
+    maxRows?: number;
   }>(),
-  { modelValue: '', rows: 4, disabled: false }
+  { modelValue: '', rows: 4, disabled: false, size: 'md', autoresize: false }
 );
 
 defineEmits<{ (e: 'update:modelValue', value: string): void }>();
 
-const errorId = useId();
+const { control, errorId, invalid } = useField(props);
+const textarea = useTemplateRef<HTMLTextAreaElement>('textarea');
+
+function resize() {
+  const element = textarea.value;
+  if (!element) return;
+  if (!props.autoresize) {
+    element.style.height = '';
+    return;
+  }
+
+  const { lineHeight, paddingTop, paddingBottom, borderTopWidth, borderBottomWidth } = getComputedStyle(element);
+  const padding = parseFloat(paddingTop) + parseFloat(paddingBottom);
+  const border = parseFloat(borderTopWidth) + parseFloat(borderBottomWidth);
+  const maxHeight = props.maxRows ? props.maxRows * parseFloat(lineHeight) + padding : Infinity;
+
+  element.style.height = 'auto';
+  const height = element.scrollHeight;
+  element.style.height = `${Math.min(height, maxHeight) + border}px`;
+  element.style.overflowY = height > maxHeight ? 'auto' : 'hidden';
+}
+
+onMounted(resize);
+watch(
+  () => [props.modelValue, props.rows, props.maxRows, props.autoresize, props.size],
+  () => nextTick(resize)
+);
 </script>
 
 <template>
-  <div class="cu-textarea-wrap" v-bind="rootAttrs($attrs)">
+  <div class="cu-control-wrap" v-bind="rootAttrs($attrs)">
     <textarea
-      :aria-invalid="error ? true : undefined"
-      v-bind="controlAttrs($attrs)"
-      class="cu-textarea"
-      :class="{ 'cu-textarea--error': !!error }"
+      ref="textarea"
+      class="cu-control cu-textarea"
+      :class="[
+        `cu-control--${size}`,
+        {
+          'cu-control--error': invalid,
+          'cu-control--disabled': disabled,
+          'cu-textarea--autoresize': autoresize,
+        },
+      ]"
+      v-bind="control($attrs)"
       :rows="rows"
       :placeholder="placeholder"
       :disabled="disabled"
       :value="modelValue"
-      :aria-describedby="joinIds($attrs['aria-describedby'], error && errorId)"
       @input="$emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
     />
-    <span v-if="error" :id="errorId" class="cu-textarea__error">{{ error }}</span>
+    <span v-if="error" :id="errorId" class="cu-control-error">{{ error }}</span>
   </div>
 </template>
 
-<style scoped lang="scss">
-.cu-textarea-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.cu-textarea {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-sm);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
+<style lang="scss">
+.cu-textarea.cu-control {
+  display: block;
+  min-height: 0;
+  padding-block: var(--space-2);
   outline: none;
-  color: var(--color-text);
-  background: var(--color-bg);
   resize: vertical;
-  transition: border-color 0.15s ease;
 
-  &:focus { border-color: var(--color-primary); }
-  &:disabled { background: var(--color-surface); cursor: not-allowed; }
-  &--error { border-color: var(--color-danger); }
+  &::placeholder { color: var(--color-text-muted); opacity: 1; }
 }
 
-.cu-textarea__error {
-  font-size: var(--font-size-xs);
-  color: var(--color-danger);
-}
+.cu-textarea--autoresize.cu-control { resize: none; }
 </style>

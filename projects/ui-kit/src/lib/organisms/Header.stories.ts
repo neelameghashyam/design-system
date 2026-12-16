@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
+import type { NavigationItem } from '../internal/navigation';
 import Header from './Header.vue';
+import Button from '../atoms/Button.vue';
 
-const meta: Meta<typeof Header> = {
+const meta: Meta = {
   title: 'Organisms/Header',
   component: Header,
   tags: ['autodocs'],
@@ -9,19 +11,41 @@ const meta: Meta<typeof Header> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof Header>;
+type Story = StoryObj;
+
+const items: NavigationItem[] = [
+  { label: 'Dashboard', icon: 'panel', href: '#dashboard', active: true },
+  { label: 'Inbox', icon: 'inbox', href: '#inbox', badge: 4 },
+  {
+    label: 'Team',
+    icon: 'user',
+    children: [
+      { label: 'Members', href: '#members' },
+      { label: 'Invitations', href: '#invitations' },
+    ],
+  },
+  { label: 'Archive', icon: 'file', disabled: true },
+];
 
 export const Default: Story = {
   render: (args) => ({
-    components: { Header },
-    setup: () => ({ args }),
+    components: { Header, Button },
+    setup: () => ({ args, items }),
+    template: '<Header v-bind="args" :items="items" />',
+  }),
+};
+
+export const OwnLinks: Story = {
+  render: (args) => ({
+    components: { Header, Button },
+    setup: () => ({ args, items }),
     template: `
       <Header v-bind="args">
         <template #nav>
-          <a href="#">Overview</a>
-          <a href="#">Components</a>
-          <a href="#">Docs</a>
+          <a href="#overview">Overview</a>
+          <a href="#components">Components</a>
         </template>
+        <template #actions><Button size="sm">Sign in</Button></template>
       </Header>
     `,
   }),

@@ -1,59 +1,63 @@
 <script setup lang="ts">
+import { useTemplateRef } from 'vue';
+import Icon from '../atoms/Icon.vue';
 import Input from '../atoms/Input.vue';
-import { controlAttrs, rootAttrs } from '../internal/attrs';
+import type { Size } from '../internal/types';
 
-defineOptions({ inheritAttrs: false });
+withDefaults(
+  defineProps<{
+    modelValue?: string;
+    placeholder?: string;
+    size?: Size;
+    loading?: boolean;
+    /** Shows a button that empties the field. */
+    clearable?: boolean;
+    clearLabel?: string;
+  }>(),
+  {
+    modelValue: '',
+    placeholder: 'Search…',
+    size: 'md',
+    loading: false,
+    clearable: false,
+    clearLabel: 'Clear search',
+  }
+);
+const emit = defineEmits<{ (e: 'update:modelValue', value: string): void }>();
 
-withDefaults(defineProps<{ modelValue?: string; placeholder?: string }>(), {
-  modelValue: '',
-  placeholder: 'Search…',
-});
-defineEmits<{ (e: 'update:modelValue', value: string): void }>();
+const input = useTemplateRef<InstanceType<typeof Input>>('input');
+
+function clear() {
+  emit('update:modelValue', '');
+  input.value?.focus();
+}
+
+defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
-  <div class="cu-search" v-bind="rootAttrs($attrs)">
-    <span class="cu-search__icon" aria-hidden="true">⌕</span>
-    <Input
-      v-bind="controlAttrs($attrs)"
-      class="cu-search__input"
-      :placeholder="placeholder"
-      :model-value="modelValue"
-      @update:model-value="(v) => $emit('update:modelValue', v)"
-    />
-  </div>
+  <Input
+    ref="input"
+    class="cu-search"
+    icon="search"
+    :size="size"
+    :loading="loading"
+    :placeholder="placeholder"
+    :model-value="modelValue"
+    @update:model-value="(v) => $emit('update:modelValue', v)"
+  >
+    <template v-if="clearable && modelValue" #suffix>
+      <button type="button" class="cu-control__button" :aria-label="clearLabel" @click="clear">
+        <Icon name="close" size="sm" />
+      </button>
+    </template>
+  </Input>
 </template>
 
-<style scoped lang="scss">
-@use '../../styles/mixins' as *;
-
+<style lang="scss">
 .cu-search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
   max-width: 320px;
 
-  &:focus-within {
-    border-color: var(--color-primary);
-    @include focus-ring;
-  }
-}
-
-.cu-search__icon { color: var(--color-text-muted); }
-
-.cu-search__input {
-  flex: 1;
-  min-width: 0;
-
-  // The pill around it draws the border, padding and background.
-  :deep(.cu-input) {
-    border: none;
-    padding: 0;
-    background: transparent;
-  }
+  .cu-control { border-radius: var(--radius-pill); }
 }
 </style>

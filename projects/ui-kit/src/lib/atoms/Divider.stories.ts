@@ -23,3 +23,12 @@ export const Vertical: Story = {
     template: '<div style="display:flex; height:60px; align-items:center;"><span>Left</span><Divider orientation="vertical" /><span>Right</span></div>',
   }),
 };
+
+export const WithLabel: Story = {
+  render: () => ({
+    components: { Divider },
+    template: `
+      <Divider label="or" />
+    `,
+  }),
+};

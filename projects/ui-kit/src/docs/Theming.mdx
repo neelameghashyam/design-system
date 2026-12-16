@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Getting Started/Theming" />
+
+# Theming
+
+All colours, spacing, corners and text sizes are CSS variables. The page
+**Design System / Tokens** shows every one of them.
+
+## Your brand
+
+Override the variables after importing the styles. Set both themes, because a
+`:root` override also applies in dark mode:
+
+```css
+:root {
+  --color-primary: #5b3fd6;
+  --color-primary-dark: #4329a8;
+  --color-primary-light: #ece8fb;
+  --radius-md: 4px;
+}
+
+[data-theme='dark'] {
+  --color-primary: #b3a1ff;
+  --color-primary-dark: #cfc4ff;
+  --color-primary-light: #2b2352;
+}
+```
+
+`-dark` is the shade for hovering and for text on a tint, and `-light` is the tint. In
+the dark theme that means `-dark` is the brighter of the two.
+
+Check that text still has enough contrast: 4.5:1 for `--color-primary-dark` on
+`--color-primary-light`, and for `--color-on-solid` on `--color-primary`.
+
+## Dark theme
+
+```ts
+app.use(createCoreUi({ theme: 'dark' }));
+```
+
+To switch later, change the attribute yourself:
+
+```ts
+document.documentElement.dataset.theme = 'light';
+```
+
+To follow the system setting:
+
+```ts
+const dark = window.matchMedia('(prefers-color-scheme: dark)');
+const apply = () => (document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light');
+dark.addEventListener('change', apply);
+apply();
+```
+
+## The page itself
+
+The kit only styles its own components. To make the page match, add:
+
+```css
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+```
+
+## Layers
+
+Dialogs, menus, messages and tooltips use `--z-modal`, `--z-dropdown`, `--z-toast` and
+`--z-tooltip`. Change them when they have to sit above or below something of your own.

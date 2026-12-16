@@ -46,7 +46,7 @@ it('marks required fields and passes attributes and v-model through', async () =
     placeholder: 'you@example.com',
   });
 
-  await wrapper.setProps({ disabled: false });
+  await wrapper.setProps({ disabled: false } as object);
   await input.setValue('a@b.c');
   expect(wrapper.emitted('update:modelValue')).toEqual([['a@b.c']]);
 });

@@ -1,10 +1,13 @@
+/// <reference types="node" />
 import type { StorybookConfig } from '@storybook/vue3-vite';
 import { join } from 'node:path';
+import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
-    '@storybook/addon-docs',
+    // Tables in the guides need this plugin.
+    { name: '@storybook/addon-docs', options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } } },
     '@storybook/addon-controls',
     '@storybook/addon-toolbars',
     '@storybook/addon-a11y',

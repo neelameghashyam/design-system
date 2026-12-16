@@ -1,5 +1,5 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import Modal from './Modal.vue';
 
 enableAutoUnmount(afterEach);
@@ -41,13 +41,13 @@ it('moves focus in on open and back on close', async () => {
   const wrapper = await openModal();
   expect(document.activeElement).toBe(dialogs()[0]);
   await wrapper.setProps({ open: false });
-  expect(document.activeElement).toBe(opener);
+  await vi.waitFor(() => expect(document.activeElement).toBe(opener));
 });
 
 it('returns focus when unmounted while open', async () => {
   const wrapper = await openModal();
   wrapper.unmount();
-  expect(document.activeElement).toBe(opener);
+  await vi.waitFor(() => expect(document.activeElement).toBe(opener));
 });
 
 it('works when mounted already open', async () => {
@@ -103,5 +103,35 @@ it('stops the page scrolling until the last modal closes', async () => {
   await lower.setProps({ open: false });
   expect(document.body.style.overflow).toBe('hidden');
   await upper.setProps({ open: false });
-  expect(document.body.style.overflow).toBe('auto');
+  await vi.waitFor(() => expect(document.body.style.overflow).toBe('auto'));
+});
+
+it('opens from its trigger slot and closes itself without v-model', async () => {
+  const wrapper = mount(Modal, {
+    attachTo: document.body,
+    props: { title: 'Help' },
+    slots: { trigger: '<button class="trigger">Help</button>' },
+  });
+  await wrapper.get('.trigger').trigger('click');
+  await flushPromises();
+  expect(dialogs()).toHaveLength(1);
+  press('Escape');
+  await vi.waitFor(() => expect(dialogs()).toHaveLength(0));
+  expect(wrapper.emitted('update:open')).toEqual([[true], [false]]);
+});
+
+it('can only be closed by the app when not dismissible', async () => {
+  const wrapper = mount(Modal, { props: { open: true, title: 'Saving', dismissible: false } });
+  await flushPromises();
+  press('Escape');
+  find('.cu-modal-overlay').click();
+  expect(document.querySelector('.cu-modal__close')).toBeNull();
+  expect(wrapper.emitted('close')).toBeUndefined();
+});
+
+it('is described by its description', async () => {
+  mount(Modal, { props: { open: true, title: 'Delete', description: 'This is permanent.' } });
+  await flushPromises();
+  const id = dialogs()[0].getAttribute('aria-describedby');
+  expect(find(`[id="${id}"]`).textContent).toContain('This is permanent.');
 });

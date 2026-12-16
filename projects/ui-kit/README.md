@@ -1,7 +1,10 @@
 # @neelameghashyam/ui-kit
 
-Vue 3 component library: buttons, form controls, modal, data table, page layout
-and more, with light and dark themes. Requires Vue 3.5 or later.
+Vue 3 component library: 66 components from buttons to whole page layouts, with light
+and dark themes. Every component works with the keyboard, renders on a server and is
+fully typed. Requires Vue 3.5.22 or later.
+
+See the [changelog](./CHANGELOG.md) when you upgrade.
 
 ## Install
 
@@ -43,14 +46,64 @@ const email = ref('');
 
 ## Components
 
-- **Atoms:** Avatar, Badge, Button, Card, Checkbox, Divider, Input, Spinner, Switch, Textarea
-- **Molecules:** FormField, Modal, SearchInput
-- **Organisms:** DataTable, EmptyState, Footer, Header, Sidebar
+- **Atoms:** Avatar, Badge, Button, Card, Checkbox, Chip, Container, Divider, Icon,
+  Input, Kbd, Label, Link, Progress, Skeleton, Slider, Spinner, Switch, Textarea,
+  Toggle, VisuallyHidden
+- **Molecules:** Accordion, Alert, AvatarGroup, Breadcrumb, Calendar, CheckboxGroup,
+  Collapsible, Combobox, ConfirmDialog, ContextMenu, DatePicker, Drawer, DropdownMenu,
+  FieldGroup, FileUpload, FormField, InputNumber, InputPassword, InputTags, Modal,
+  Pagination, PinInput, Popover, RadioGroup, SearchInput, Select, Stepper, Tabs,
+  Tooltip, User
+- **Organisms:** CommandPalette, DataTable, DescriptionList, EmptyState, Footer, Form,
+  Header, NavigationMenu, Sidebar, Timeline, Toaster, Tree
+- **Templates:** AuthLayout, DashboardLayout, PageLayout
+
+Storybook shows each of them with its props, and has guides for theming and forms.
+
+### Form
+
+Takes any [Standard Schema](https://standardschema.dev) validator, such as Zod or
+Valibot, or a plain function:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Button, Form, FormField, Input } from '@neelameghashyam/ui-kit';
+
+const state = ref({ email: '' });
+const validate = ({ email }: { email: string }) => ({
+  email: email.includes('@') ? undefined : 'Enter an email address',
+});
+</script>
+
+<template>
+  <Form v-model="state" :validate="validate" @submit="(value) => api.save(value)" v-slot="{ submitting }">
+    <FormField name="email" label="Email"><Input v-model="state.email" type="email" /></FormField>
+    <Button type="submit" :loading="submitting">Save</Button>
+  </Form>
+</template>
+```
+
+### Messages and questions
+
+Put one `<Toaster />` in `App.vue`, then call these in the `setup` of any component:
+
+```ts
+const toast = useToast();
+const confirm = useConfirm();
+
+async function remove() {
+  const yes = await confirm({ title: 'Delete this project?', danger: true });
+  if (yes) toast.add({ title: 'Project deleted', variant: 'success' });
+}
+```
 
 ### DataTable
 
 Mark a column `sortable` to let people sort by it. Use a `cell-<key>` slot to
-customise a column, and `row-key` to name the field that identifies a row.
+customise a column, and `row-key` to name the field that identifies a row. Add
+`page-size` for pages, `v-model:selected` for checkboxes, and `manual` when a server
+does the sorting and paging.
 
 ```vue
 <DataTable

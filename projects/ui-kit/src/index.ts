@@ -14,6 +14,17 @@ export type { CoreUiConfig } from './plugin';
 // Utilities
 export * from './lib/utils';
 
+// Shared types
+export type { Align, IconName, IconSource, LinkTarget, Side, Size, Status } from './lib/internal/types';
+export type { MenuGroup, MenuItem, MenuItems } from './lib/internal/menu';
+export type { FormErrors, FormSchema } from './lib/internal/form';
+export type { NavigationItem } from './lib/internal/navigation';
+export type { DateRange } from './lib/internal/dates';
+export type { OptionGroup, OptionItem, OptionValue, Options } from './lib/internal/options';
+
+// Composables
+export * from './lib/composables';
+
 // Components — Atoms
 export * from './lib/atoms';
 
@@ -22,3 +33,7 @@ export * from './lib/molecules';
 
 // Components — Organisms
 export * from './lib/organisms';
+
+
+// Components — Templates
+export * from './lib/templates';

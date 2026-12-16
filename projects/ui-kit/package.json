@@ -1,13 +1,15 @@
 {
   "name": "@neelameghashyam/ui-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Company design system — Vue 3 component library",
   "type": "module",
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -20,10 +22,14 @@
     "registry": "https://npm.pkg.github.com"
   },
   "peerDependencies": {
-    "vue": "^3.5.0"
+    "vue": "^3.5.22"
   },
   "sideEffects": [
     "*.css",
     "*.scss"
-  ]
+  ],
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "reka-ui": "^2.12.0"
+  }
 }

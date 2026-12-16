@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "paths": {
+      "@neelameghashyam/ui-kit": ["./projects/ui-kit/src/index.ts"]
+    }
+  },
+  "vueCompilerOptions": {
+    "checkUnknownComponents": true
+  },
+  "include": [
+    "projects/ui-kit/src/**/*",
+    "projects/ui-kit/test/**/*",
+    "projects/ui-kit/.storybook/*.ts",
+    "projects/playground/src/**/*"
+  ]
+}
