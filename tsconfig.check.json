@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "paths": {
+      "@neelameghashyam/ui-kit": ["./projects/ui-kit/src/index.ts"]
+    }
+  },
+  "include": [
+    "projects/ui-kit/src/**/*",
+    "projects/ui-kit/test/**/*",
+    "projects/ui-kit/.storybook/*.ts",
+    "projects/playground/src/**/*"
+  ]
+}

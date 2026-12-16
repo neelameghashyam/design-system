@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import type { StorybookConfig } from '@storybook/vue3-vite';
 import { join } from 'node:path';
 
