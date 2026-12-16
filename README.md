@@ -44,8 +44,21 @@ npm run dev                # → http://localhost:5173
 npm run build
 
 # Run the tests
+npx playwright install chromium-headless-shell   # once, for the browser tests
 npm test
+
+# Run everything CI runs, except the Storybook build
+npm run check
 ```
+
+| Script | What it checks |
+|---|---|
+| `npm run lint` | Code problems, accessibility mistakes, and that no layer imports from a higher one |
+| `npm run typecheck` | Types, including inside templates |
+| `npm run test:unit` | Component behaviour, in jsdom (fast) |
+| `npm run test:browser` | Keyboard and focus behaviour, and the accessibility of every story in both themes, in Chromium. Tests are named `*.browser.spec.ts` |
+| `npm run size` | Bundle size, against the limits in `.size-limit.json` |
+| `npm run check:package` | That the built package installs, type-checks and builds in a new Vue app |
 
 ## Adding a new component
 
@@ -57,11 +70,11 @@ npm run generate molecules DateRangePicker
 npm run generate organisms PageLayout
 ```
 
-This creates `Component.vue` + `Component.stories.ts` in the right layer folder
-and adds the export to that layer's `index.ts` automatically. Then:
+This creates `Component.vue`, `Component.stories.ts` and `Component.spec.ts` in the
+right layer folder and adds the export to that layer's `index.ts`. Then:
 1. Fill in the template/props/styles in the `.vue` file
 2. Add real story variants in the `.stories.ts` file
-3. Add a `Component.spec.ts` next to it if it has behaviour worth testing
+3. Test its behaviour in the `.spec.ts` file
 4. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
    to see it alongside other components
 

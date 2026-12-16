@@ -1,0 +1,29 @@
+[
+  {
+    "name": "App using only Button",
+    "path": "projects/ui-kit/dist/index.mjs",
+    "import": "{ Button }",
+    "ignore": [
+      "vue"
+    ],
+    "gzip": true,
+    "limit": "0.8 kB"
+  },
+  {
+    "name": "All components",
+    "path": "projects/ui-kit/dist/index.mjs",
+    "import": "*",
+    "ignore": [
+      "vue"
+    ],
+    "gzip": true,
+    "limit": "5.2 kB"
+  },
+  {
+    "name": "Styles",
+    "path": "projects/ui-kit/dist/index.css",
+    "rolldown": false,
+    "gzip": true,
+    "limit": "3.3 kB"
+  }
+]

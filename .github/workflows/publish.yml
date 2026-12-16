@@ -22,14 +22,19 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
           scope: '@neelameghashyam'
 
+      - name: Check that the tag matches the package version
+        if: github.ref_type == 'tag'
+        run: node tools/check-tag.mjs "$GITHUB_REF_NAME"
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Build library
-        run: npm run build
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium-headless-shell
 
-      - name: Run tests
-        run: npm test
+      # Lint, types, tests, build, size and package checks. Leaves the build in dist/.
+      - name: Run all checks
+        run: npm run check
 
       - name: Publish to GitHub Packages
         run: npm publish

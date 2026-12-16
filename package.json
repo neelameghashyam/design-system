@@ -14,7 +14,10 @@
     "typecheck": "vue-tsc -p tsconfig.check.json",
     "lint": "eslint . --max-warnings 0",
     "test:unit": "npm test -- --project unit",
-    "test:browser": "npm test -- --project browser"
+    "test:browser": "npm test -- --project browser",
+    "size": "size-limit",
+    "check:package": "node tools/check-package.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run size && npm run check:package"
   },
   "dependencies": {
     "vue": "^3.5.0",

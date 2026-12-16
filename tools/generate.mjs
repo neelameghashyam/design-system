@@ -12,6 +12,7 @@
  * Creates:
  *   - src/lib/<layer>/<Name>.vue
  *   - src/lib/<layer>/<Name>.stories.ts
+ *   - src/lib/<layer>/<Name>.spec.ts
  *   - adds an export line to src/lib/<layer>/index.ts
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
@@ -32,6 +33,7 @@ if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
 const vuePath = resolve(dir, `${name}.vue`);
 const storyPath = resolve(dir, `${name}.stories.ts`);
+const specPath = resolve(dir, `${name}.spec.ts`);
 const indexPath = resolve(dir, 'index.ts');
 
 if (existsSync(vuePath)) {
@@ -40,11 +42,11 @@ if (existsSync(vuePath)) {
 }
 
 const vueTemplate = `<script setup lang="ts">
-withDefaults(defineProps<{ /* add props here */ }>(), {});
+withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg' }>(), { size: 'md' });
 </script>
 
 <template>
-  <div class="cu-${toKebab(name)}">
+  <div class="cu-${toKebab(name)}" :class="\`cu-${toKebab(name)}--\${size}\`">
     <slot />
   </div>
 </template>
@@ -71,13 +73,24 @@ type Story = StoryObj<typeof ${name}>;
 export const Default: Story = {
   render: () => ({
     components: { ${name} },
-    template: '<${name} />',
+    template: '<${name}>${name}</${name}>',
   }),
 };
 `;
 
+const specTemplate = `import { mount } from '@vue/test-utils';
+import { expect, it } from 'vitest';
+import ${name} from './${name}.vue';
+
+it('renders its content', () => {
+  const wrapper = mount(${name}, { slots: { default: 'Hello' } });
+  expect(wrapper.text()).toBe('Hello');
+});
+`;
+
 writeFileSync(vuePath, vueTemplate);
 writeFileSync(storyPath, storyTemplate);
+writeFileSync(specPath, specTemplate);
 
 // Add / create the barrel export
 const exportLine = `export { default as ${name} } from './${name}.vue';\n`;
@@ -91,7 +104,7 @@ if (existsSync(indexPath)) {
   writeFileSync(indexPath, exportLine);
 }
 
-console.log(`Created ${layerArg}/${name}.vue, ${name}.stories.ts, and updated index.ts`);
+console.log(`Created ${layerArg}/${name}.vue, ${name}.stories.ts, ${name}.spec.ts, and updated index.ts`);
 
 function toKebab(str) {
   return str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
