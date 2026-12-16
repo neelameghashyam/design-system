@@ -1,14 +1,47 @@
-import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
+import { playwright } from '@vitest/browser-playwright';
 import { resolve } from 'path';
+import { defineConfig } from 'vitest/config';
+
+const BROWSER_TESTS = '**/*.browser.spec.ts';
 
 export default defineConfig({
+  root: __dirname,
   plugins: [vue()],
-  test: {
-    environment: 'jsdom',
-    globals: true,
-  },
+  css: { preprocessorOptions: { scss: { api: 'modern-compiler' } } },
   resolve: {
-    alias: { '@': resolve(__dirname, 'src') },
+    alias: {
+      '@': resolve(__dirname, 'src'),
+      // Stories use template strings, which need Vue's runtime compiler.
+      vue: 'vue/dist/vue.esm-bundler.js',
+    },
+  },
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'jsdom',
+          include: ['{src,test}/**/*.spec.ts'],
+          exclude: [BROWSER_TESTS],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'browser',
+          include: [BROWSER_TESTS],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: 'chromium' }],
+            viewport: { width: 900, height: 600 },
+            screenshotFailures: false,
+          },
+        },
+      },
+    ],
   },
 });

@@ -15,7 +15,7 @@ export const Default: Story = {
   render: (args) => ({
     components: { Textarea },
     setup: () => ({ args }),
-    template: '<Textarea v-bind="args" style="max-width:320px;" />',
+    template: '<Textarea v-bind="args" aria-label="Notes" style="max-width:320px;" />',
   }),
 };
 
@@ -24,6 +24,6 @@ export const WithError: Story = {
   render: (args) => ({
     components: { Textarea },
     setup: () => ({ args }),
-    template: '<Textarea v-bind="args" style="max-width:320px;" />',
+    template: '<Textarea v-bind="args" aria-label="Notes" style="max-width:320px;" />',
   }),
 };

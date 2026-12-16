@@ -15,7 +15,7 @@ export const Default: Story = {
   render: (args) => ({
     components: { Input },
     setup: () => ({ args }),
-    template: '<Input v-bind="args" />',
+    template: '<Input v-bind="args" aria-label="Name" />',
   }),
 };
 
@@ -24,6 +24,6 @@ export const WithError: Story = {
   render: (args) => ({
     components: { Input },
     setup: () => ({ args }),
-    template: '<Input v-bind="args" />',
+    template: '<Input v-bind="args" aria-label="Name" />',
   }),
 };
