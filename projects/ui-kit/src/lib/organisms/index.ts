@@ -6,3 +6,12 @@ export type { DataTableColumn, DataTableRow, DataTableSort, RowKey } from './Dat
 export { default as EmptyState } from './EmptyState.vue';
 export { default as Toaster } from './Toaster.vue';
 export { default as Form } from './Form.vue';
+export { default as NavigationMenu } from './NavigationMenu.vue';
+export { default as CommandPalette } from './CommandPalette.vue';
+export type { CommandGroup, CommandItem } from './CommandPalette.vue';
+export { default as Tree } from './Tree.vue';
+export type { TreeNode } from './Tree.vue';
+export { default as Timeline } from './Timeline.vue';
+export type { TimelineItem } from './Timeline.vue';
+export { default as DescriptionList } from './DescriptionList.vue';
+export type { DescriptionItem } from './DescriptionList.vue';

@@ -64,6 +64,8 @@ export default tseslint.config(
     files: ['projects/ui-kit/src/lib/**/*.vue'],
     rules: {
       'vuejs-accessibility/form-control-has-label': 'off',
+      // Takes our Link component for the HTML element <link>.
+      'vuejs-accessibility/aria-unsupported-elements': 'off',
       'vuejs-accessibility/label-has-for': 'off',
     },
   },

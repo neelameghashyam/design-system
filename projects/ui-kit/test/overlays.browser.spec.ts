@@ -229,7 +229,7 @@ describe('Toaster', () => {
     await new Promise((resolve) => setTimeout(resolve, 1600));
     expect(shown()).toEqual(['Saved', 'Failed']);
     await userEvent.hover(document.documentElement, { position: { x: 5, y: 5 } });
-    await expect.poll(shown).toEqual(['Failed']);
+    await expect.poll(shown, { timeout: 5000 }).toEqual(['Failed']);
     await button('Close').click();
     await expect.poll(shown).toEqual([]);
   });

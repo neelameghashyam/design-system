@@ -20,6 +20,7 @@ import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
 import { flatten, toGroups, type OptionItem, type Options, type OptionValue } from '../internal/options';
 import { useRemote, type Loader } from '../internal/remote';
+import { normalize } from '../internal/text';
 import type { IconSource, Size } from '../internal/types';
 
 /** Longer lists only render the options on screen. */
@@ -94,8 +95,6 @@ const allItems = computed(() => {
   for (const item of items) known.set(item.value, item);
   return items;
 });
-
-const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
 
 const groups = computed(() => {
   const query = props.loadItems ? '' : normalize(search.value.trim());

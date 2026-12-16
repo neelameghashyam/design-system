@@ -1,33 +1,81 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ title?: string }>(), { title: 'Navigation' });
+import { useId } from 'vue';
+import Icon from '../atoms/Icon.vue';
+import type { NavigationItem } from '../internal/navigation';
+import Tooltip from '../molecules/Tooltip.vue';
+import NavigationMenu from './NavigationMenu.vue';
+
+withDefaults(
+  defineProps<{
+    title?: string;
+    /** Links. Use the default slot for your own. */
+    items?: NavigationItem[];
+    /** Adds a button that narrows the sidebar to its icons: `v-model:collapsed`. Needs `items`. */
+    collapsed?: boolean;
+    collapseLabel?: string;
+  }>(),
+  { title: 'Navigation', collapsed: undefined, collapseLabel: 'Show only icons' }
+);
+
+defineEmits<{ (e: 'update:collapsed', value: boolean): void }>();
+defineSlots<{
+  header?: (props: { collapsed: boolean }) => unknown;
+  default?: () => unknown;
+  footer?: (props: { collapsed: boolean }) => unknown;
+}>();
+
+const titleId = useId();
 </script>
 
 <template>
-  <aside class="cu-sidebar">
-    <h4 class="cu-sidebar__title">{{ title }}</h4>
-    <nav class="cu-sidebar__nav">
-      <slot />
-    </nav>
+  <aside class="cu-sidebar" :class="{ 'cu-sidebar--collapsed': collapsed }">
+    <div v-if="$slots.header" class="cu-sidebar__header"><slot name="header" :collapsed="!!collapsed" /></div>
+    <h4 v-show="!collapsed" :id="titleId" class="cu-sidebar__title">{{ title }}</h4>
+    <div class="cu-sidebar__content">
+      <NavigationMenu v-if="items" :items="items" orientation="vertical" :collapsed="collapsed" :label="title" />
+      <nav v-if="$slots.default" class="cu-sidebar__nav" :aria-labelledby="titleId"><slot /></nav>
+    </div>
+    <div v-if="$slots.footer" class="cu-sidebar__footer"><slot name="footer" :collapsed="!!collapsed" /></div>
+    <Tooltip v-if="collapsed !== undefined" :text="collapseLabel" side="right">
+      <button
+        type="button"
+        class="cu-control__button cu-sidebar__toggle"
+        :aria-label="collapseLabel"
+        :aria-pressed="collapsed"
+        @click="$emit('update:collapsed', !collapsed)"
+      >
+        <Icon class="cu-icon--flip" name="panel" />
+      </button>
+    </Tooltip>
   </aside>
 </template>
 
 <style scoped lang="scss">
 .cu-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
   width: 240px;
   height: 100%;
-  background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
   padding: var(--space-5) var(--space-4);
-  box-sizing: border-box;
+  border-inline-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  &--collapsed { align-items: center; width: 64px; padding-inline: var(--space-2); }
 }
 
 .cu-sidebar__title {
-  font-size: var(--font-size-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  margin: 0;
   color: var(--color-text-muted);
-  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
+
+.cu-sidebar__content { flex: 1; min-height: 0; overflow-y: auto; }
+.cu-sidebar__toggle { align-self: flex-start; width: var(--control-height-md); height: var(--control-height-md); }
 
 .cu-sidebar__nav {
   display: flex;
@@ -39,10 +87,12 @@ withDefaults(defineProps<{ title?: string }>(), { title: 'Navigation' });
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-sm);
     color: var(--color-text);
-    text-decoration: none;
     font-size: var(--font-size-sm);
+    text-decoration: none;
 
-    &:hover { background: var(--color-primary-light); color: var(--color-primary-dark); }
+    &:hover,
+    &[aria-current='page'] { background: var(--color-primary-light); color: var(--color-primary-dark); }
+    &[aria-current='page'] { font-weight: var(--font-weight-medium); }
   }
 }
 </style>
