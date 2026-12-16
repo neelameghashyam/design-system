@@ -1,15 +1,33 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ open: boolean; title?: string }>(), { open: false });
-defineEmits<{ (e: 'close'): void }>();
+import { ref, useId } from 'vue';
+import { useDialog } from '../internal/use-dialog';
+
+defineOptions({ inheritAttrs: false });
+
+const props = withDefaults(defineProps<{ open: boolean; title?: string }>(), { open: false });
+const emit = defineEmits<{ (e: 'close'): void }>();
+
+const dialog = ref<HTMLElement | null>(null);
+const titleId = useId();
+
+useDialog(dialog, () => props.open, () => emit('close'));
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="open" class="cu-modal-overlay" @click.self="$emit('close')">
-      <div class="cu-modal" role="dialog" aria-modal="true">
+      <div
+        ref="dialog"
+        class="cu-modal"
+        role="dialog"
+        aria-modal="true"
+        tabindex="-1"
+        :aria-labelledby="title ? titleId : undefined"
+        v-bind="$attrs"
+      >
         <header class="cu-modal__header">
-          <h3 v-if="title">{{ title }}</h3>
-          <button class="cu-modal__close" aria-label="Close" @click="$emit('close')">×</button>
+          <h3 v-if="title" :id="titleId">{{ title }}</h3>
+          <button type="button" class="cu-modal__close" aria-label="Close" @click="$emit('close')">×</button>
         </header>
         <div class="cu-modal__body">
           <slot />
@@ -26,7 +44,7 @@ defineEmits<{ (e: 'close'): void }>();
 .cu-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--color-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,7 +52,9 @@ defineEmits<{ (e: 'close'): void }>();
 }
 
 .cu-modal {
-  background: var(--color-bg-light);
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   width: 100%;
@@ -57,9 +77,10 @@ defineEmits<{ (e: 'close'): void }>();
 .cu-modal__close {
   background: none;
   border: none;
-  font-size: 20px;
+  font-size: var(--font-size-lg);
   line-height: 1;
   cursor: pointer;
+  margin-left: auto;
   color: var(--color-text-muted);
 }
 

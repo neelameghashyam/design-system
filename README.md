@@ -14,19 +14,22 @@ core-ds/
 │   │   ├── .storybook/   # Storybook config
 │   │   └── src/
 │   │       ├── lib/
-│   │       │   ├── atoms/       # Button, Input, Card, Badge, Avatar
+│   │       │   ├── atoms/       # Avatar, Badge, Button, Card, Checkbox, Divider,
+│   │       │   │                # Input, Spinner, Switch, Textarea
 │   │       │   ├── molecules/   # FormField, Modal, SearchInput
-│   │       │   └── organisms/   # Header, Footer
+│   │       │   └── organisms/   # DataTable, EmptyState, Footer, Header, Sidebar
 │   │       ├── styles/          # design tokens (_tokens.scss) + base styles
 │   │       ├── plugin.ts        # Vue plugin: app.use(createCoreUi())
 │   │       └── index.ts         # public API — what gets exported to consumers
 │   └── playground/       # a small Vue app that imports ui-kit and renders pages
 ├── tools/
 │   └── generate.mjs      # scaffolds new components (see below)
-└── .github/workflows/    # CI: publish to GitHub Packages, deploy Storybook
+└── .github/workflows/    # CI: test pull requests, publish, deploy Storybook
 ```
 
 ## Getting started
+
+Requires Node 22.12 or later.
 
 ```bash
 npm install
@@ -40,6 +43,8 @@ npm run dev                # → http://localhost:5173
 # Build the publishable library (dist/)
 npm run build
 
+# Run the tests
+npm test
 ```
 
 ## Adding a new component
@@ -49,28 +54,18 @@ Instead of hand-writing boilerplate every time, use the generator:
 ```bash
 npm run generate atoms Tooltip
 npm run generate molecules DateRangePicker
-npm run generate organisms Sidebar
+npm run generate organisms PageLayout
 ```
 
 This creates `Component.vue` + `Component.stories.ts` in the right layer folder
 and adds the export to that layer's `index.ts` automatically. Then:
 1. Fill in the template/props/styles in the `.vue` file
 2. Add real story variants in the `.stories.ts` file
-3. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
+3. Add a `Component.spec.ts` next to it if it has behaviour worth testing
+4. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
    to see it alongside other components
 
 ## Publishing to GitHub Packages
-
-**Before your first publish, replace every `YOUR_GITHUB_ORG` placeholder** in
-this repo with your actual GitHub username or org name. It appears in:
-- `projects/ui-kit/package.json` (`"name"`)
-- `.npmrc`
-- `projects/playground/vite.config.ts` and `src/main.ts` / pages (import path)
-- `.github/workflows/publish.yml` (`scope`)
-
-```bash
-grep -rl "YOUR_GITHUB_ORG" . --include="*.ts" --include="*.json" --include=".npmrc"
-```
 
 ### One-time setup
 
@@ -83,44 +78,68 @@ grep -rl "YOUR_GITHUB_ORG" . --include="*.ts" --include="*.json" --include=".npm
    # password: the token you just created
    ```
 
-### Publish manually
-
-```bash
-npm run build
-cd projects/ui-kit
-npm version patch   # bumps version, creates a git tag
-npm publish
-```
-
 ### Publish automatically (recommended)
 
-`.github/workflows/publish.yml` is already set up to publish whenever you push
-a git tag starting with `v` (e.g. `v0.1.1`):
+`.github/workflows/publish.yml` tests, builds and publishes whenever you push a
+git tag starting with `v`. npm doesn't create the tag when the package is in a
+subfolder, so commit the new version and tag it yourself:
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+cd projects/ui-kit
+npm version minor          # or patch / major; prints the new version
+cd ../..
+git commit -am "Bump ui-kit to 0.3.0"
+git tag v0.3.0
+git push origin main v0.3.0
 ```
 
-GitHub Actions handles the rest — no local token needed, it uses the
-automatically provided `GITHUB_TOKEN`.
+No local token is needed: the workflow uses the `GITHUB_TOKEN` that GitHub provides.
+
+### Publish manually
+
+After bumping the version as above:
+
+```bash
+npm test
+npm run build
+npm run publish:package
+```
 
 ### Installing it in another project
 
 In the consuming project, add a `.npmrc`:
 ```
-@YOUR_GITHUB_ORG:registry=https://npm.pkg.github.com
+@neelameghashyam:registry=https://npm.pkg.github.com
 ```
 Then:
 ```bash
-npm install @YOUR_GITHUB_ORG/ui-kit
+npm install @neelameghashyam/ui-kit
 ```
 ```ts
-import { Button, createCoreUi } from '@YOUR_GITHUB_ORG/ui-kit';
-import '@YOUR_GITHUB_ORG/ui-kit/styles';
+import { Button, createCoreUi } from '@neelameghashyam/ui-kit';
+import '@neelameghashyam/ui-kit/styles';
 
 app.use(createCoreUi());
 ```
+
+Requires Vue 3.5 or later.
+
+The library styles only its own components. If you want the page itself to match,
+add this to your app:
+
+```css
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+```
+
+### Passing attributes to form controls
+
+`class` and `style` go on the component's outer element. Everything else (`id`,
+`name`, `maxlength`, `aria-*`, listeners) goes on the native control.
 
 ## Publishing Storybook 
 
@@ -134,3 +153,14 @@ All colors, spacing, radii, and typography live in
 `projects/ui-kit/src/styles/_tokens.scss` as CSS custom properties. Change
 values there and every component updates — this is the single place to apply
 your brand.
+
+### Dark theme
+
+```ts
+app.use(createCoreUi({ theme: 'dark' }));
+```
+
+This sets `data-theme="dark"` on `<html>`. To switch at runtime, change that
+attribute: `document.documentElement.dataset.theme = 'light'`. Dark values are in
+the `[data-theme='dark']` block of `_tokens.scss`. Use `--color-bg` for
+backgrounds that should follow the theme.

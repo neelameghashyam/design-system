@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Spinner from './Spinner.vue';
+
 withDefaults(
   defineProps<{
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -17,9 +19,16 @@ defineEmits<{ (e: 'click', evt: MouseEvent): void }>();
     class="cu-button"
     :class="[`cu-button--${variant}`, `cu-button--${size}`, { 'cu-button--loading': loading }]"
     :disabled="disabled || loading"
+    :aria-busy="loading || undefined"
     @click="(e) => $emit('click', e)"
   >
-    <span v-if="loading" class="cu-button__spinner" aria-hidden="true" />
+    <Spinner
+      v-if="loading"
+      class="cu-button__spinner"
+      size="sm"
+      color="currentColor"
+      aria-hidden="true"
+    />
     <slot />
   </button>
 </template>
@@ -48,13 +57,13 @@ defineEmits<{ (e: 'click', evt: MouseEvent): void }>();
 
   &--primary {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-on-solid);
     &:hover:not(:disabled) { background: var(--color-primary-dark); }
   }
 
   &--secondary {
     background: var(--color-secondary);
-    color: #fff;
+    color: var(--color-on-solid);
     &:hover:not(:disabled) { filter: brightness(0.9); }
   }
 
@@ -73,21 +82,14 @@ defineEmits<{ (e: 'click', evt: MouseEvent): void }>();
 
   &--danger {
     background: var(--color-danger);
-    color: #fff;
+    color: var(--color-on-solid);
     &:hover:not(:disabled) { filter: brightness(0.9); }
   }
 }
 
-.cu-button__spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: cu-spin 0.6s linear infinite;
-}
-
-@keyframes cu-spin {
-  to { transform: rotate(360deg); }
+// The spinner's grey track is hard to tell from its arc on a filled button.
+.cu-button .cu-button__spinner {
+  border-bottom-color: transparent;
+  border-left-color: transparent;
 }
 </style>

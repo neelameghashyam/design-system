@@ -19,8 +19,8 @@ withDefaults(
   font-weight: 600;
 
   &--neutral { background: var(--color-surface); color: var(--color-text-muted); }
-  &--success { background: #e5f6ec; color: var(--color-success); }
-  &--warning { background: #fbf1de; color: var(--color-warning); }
-  &--danger { background: #fbe9e7; color: var(--color-danger); }
+  &--success { background: var(--color-success-light); color: var(--color-success-dark); }
+  &--warning { background: var(--color-warning-light); color: var(--color-warning-dark); }
+  &--danger { background: var(--color-danger-light); color: var(--color-danger); }
 }
 </style>

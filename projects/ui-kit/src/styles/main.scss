@@ -1,13 +1,13 @@
 @use './tokens';
-@use './mixins';
 
-* {
-  box-sizing: border-box;
-}
+// Base styles apply to the library's own elements only, never to the host page.
+// `:where` keeps specificity at zero so any component rule overrides them.
+:where([class^='cu-'], [class*=' cu-']) {
+  &,
+  &::before,
+  &::after {
+    box-sizing: border-box;
+  }
 
-body {
   font-family: var(--font-family-base);
-  color: var(--color-text);
-  background: var(--color-bg-light);
-  margin: 0;
 }

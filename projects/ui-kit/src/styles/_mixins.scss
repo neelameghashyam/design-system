@@ -1,6 +1,6 @@
 @mixin focus-ring {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(47, 111, 79, 0.3);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 @mixin truncate {

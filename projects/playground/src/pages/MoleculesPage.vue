@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { FormField, Modal, SearchInput, Button } from '@neelameghashyam/ui-kit';
 
 const email = ref('');
+const query = ref('');
 const open = ref(false);
 </script>
 
@@ -14,7 +15,7 @@ const open = ref(false);
     <FormField v-model="email" label="Email address" required hint="We'll never share it." />
 
     <h3 style="margin-top:24px;">SearchInput</h3>
-    <SearchInput />
+    <SearchInput v-model="query" aria-label="Search" />
 
     <h3 style="margin-top:24px;">Modal</h3>
     <Button @click="open = true">Open modal</Button>
