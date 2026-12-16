@@ -67,33 +67,4 @@ defineEmits<{
 }
 
 @keyframes cu-modal-in { from { transform: translateY(8px) scale(0.98); } }
-
-.cu-modal__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--color-border);
-
-  h3 { margin: 0; font-size: var(--font-size-lg); line-height: var(--line-height-tight); }
-}
-
-.cu-modal__description {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.cu-modal__close { margin-inline-start: auto; }
-.cu-modal__body { flex: 1; padding: var(--space-5); overflow-y: auto; }
-
-.cu-modal__footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--color-border);
-}
 </style>

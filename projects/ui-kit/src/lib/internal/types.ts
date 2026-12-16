@@ -9,3 +9,10 @@ export type IconSource = IconName | Component;
 
 /** Where a link goes: a path, or a vue-router location. */
 export type LinkTarget = string | Record<string, unknown>;
+
+/** Which side of its trigger a floating panel opens on. It flips when there is no room. */
+export type Side = 'top' | 'right' | 'bottom' | 'left';
+export type Align = 'start' | 'center' | 'end';
+
+/** What a message is about. */
+export type Status = 'neutral' | 'info' | 'success' | 'warning' | 'danger';

@@ -15,9 +15,13 @@ export type { CoreUiConfig } from './plugin';
 export * from './lib/utils';
 
 // Shared types
-export type { IconName, IconSource, LinkTarget, Size } from './lib/internal/types';
+export type { Align, IconName, IconSource, LinkTarget, Side, Size, Status } from './lib/internal/types';
+export type { MenuGroup, MenuItem, MenuItems } from './lib/internal/menu';
 export type { DateRange } from './lib/internal/dates';
 export type { OptionGroup, OptionItem, OptionValue, Options } from './lib/internal/options';
+
+// Composables
+export * from './lib/composables';
 
 // Components — Atoms
 export * from './lib/atoms';

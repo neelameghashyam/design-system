@@ -6,6 +6,11 @@ import { expect } from 'vitest';
  * best practice. Run it in a browser test: jsdom can't measure colour contrast.
  */
 export async function expectAccessible(root: Element = document.body) {
+  // Colours must not be measured halfway through a fade.
+  for (const animation of document.getAnimations()) {
+    if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
+  }
+
   const { violations } = await axe.run(root, {
     rules: {
       // These judge a whole page, and a test shows a single component.

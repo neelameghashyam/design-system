@@ -4,3 +4,4 @@ export { default as Sidebar } from './Sidebar.vue';
 export { default as DataTable } from './DataTable.vue';
 export type { DataTableColumn, DataTableRow } from './DataTable.vue';
 export { default as EmptyState } from './EmptyState.vue';
+export { default as Toaster } from './Toaster.vue';
