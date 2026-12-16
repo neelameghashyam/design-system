@@ -34,3 +34,16 @@ export const Sizes: Story = {
     `,
   }),
 };
+
+export const Fallbacks: Story = {
+  render: () => ({
+    components: { Avatar },
+    template: `
+      <div style="display:flex; gap:12px; align-items:center;">
+        <Avatar name="Ada Lovelace" src="data:image/png;base64,broken" />
+        <Avatar icon="user" alt="Unknown user" />
+        <Avatar name="Ada Lovelace" size="xl" />
+      </div>
+    `,
+  }),
+};

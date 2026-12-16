@@ -31,3 +31,17 @@ export const Disabled: Story = {
     template: '<Switch v-bind="args" />',
   }),
 };
+
+export const States: Story = {
+  render: () => ({
+    components: { Switch },
+    template: `
+      <div style="display:grid; gap:12px; justify-items:start;">
+        <Switch model-value label="With a description" description="More about this setting." />
+        <Switch model-value loading label="Saving" />
+        <Switch size="sm" label="Small" />
+        <Switch size="lg" label="Large" />
+      </div>
+    `,
+  }),
+};

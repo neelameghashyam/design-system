@@ -23,3 +23,16 @@ export const AllVariants: Story = {
     `,
   }),
 };
+
+export const SizesAndIcons: Story = {
+  render: () => ({
+    components: { Badge },
+    template: `
+      <div style="display:flex; gap:12px; align-items:center;">
+        <Badge size="sm" variant="primary">Small</Badge>
+        <Badge variant="info" icon="info">With icon</Badge>
+        <Badge size="lg" variant="success" icon="success">Large</Badge>
+      </div>
+    `,
+  }),
+};

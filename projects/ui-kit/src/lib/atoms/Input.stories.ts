@@ -27,3 +27,18 @@ export const WithError: Story = {
     template: '<Input v-bind="args" aria-label="Name" />',
   }),
 };
+
+export const IconsAndSizes: Story = {
+  render: () => ({
+    components: { Input },
+    template: `
+      <div style="display:grid; gap:12px; max-width:320px;">
+        <Input size="sm" icon="search" aria-label="Search" placeholder="Small" />
+        <Input icon="user" aria-label="User name" placeholder="Medium" />
+        <Input size="lg" loading aria-label="Address" placeholder="Large, loading" />
+        <Input aria-label="Website" placeholder="example.com"><template #prefix>https://</template></Input>
+        <Input disabled aria-label="Plan" model-value="Not editable" />
+      </div>
+    `,
+  }),
+};

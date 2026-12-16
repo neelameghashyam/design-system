@@ -46,3 +46,31 @@ export const Loading: Story = {
     template: '<Button v-bind="args">Saving…</Button>',
   }),
 };
+
+export const WithIcons: Story = {
+  render: () => ({
+    components: { Button },
+    template: `
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <Button icon="plus">New project</Button>
+        <Button trailing-icon="arrow-right" variant="soft">Continue</Button>
+        <Button icon="more" square variant="outline" aria-label="More actions" />
+        <Button variant="link" href="#">Learn more</Button>
+      </div>
+    `,
+  }),
+};
+
+export const SizesAndBlock: Story = {
+  render: () => ({
+    components: { Button },
+    template: `
+      <div style="display:grid; gap:12px; max-width:320px; justify-items:start;">
+        <Button size="sm">Small</Button>
+        <Button>Medium</Button>
+        <Button size="lg">Large</Button>
+        <Button block>Full width</Button>
+      </div>
+    `,
+  }),
+};

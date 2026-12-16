@@ -39,3 +39,17 @@ export const WithError: Story = {
     template: '<Checkbox v-bind="args" />',
   }),
 };
+
+export const States: Story = {
+  render: () => ({
+    components: { Checkbox },
+    template: `
+      <div style="display:grid; gap:12px;">
+        <Checkbox indeterminate label="Some selected" />
+        <Checkbox model-value label="With a description" description="More about this choice." />
+        <Checkbox size="sm" label="Small" />
+        <Checkbox size="lg" label="Large" />
+      </div>
+    `,
+  }),
+};

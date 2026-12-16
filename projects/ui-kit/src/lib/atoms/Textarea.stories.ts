@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
+import { ref } from 'vue';
 import Textarea from './Textarea.vue';
 
 const meta: Meta<typeof Textarea> = {
@@ -25,5 +26,15 @@ export const WithError: Story = {
     components: { Textarea },
     setup: () => ({ args }),
     template: '<Textarea v-bind="args" aria-label="Notes" style="max-width:320px;" />',
+  }),
+};
+
+export const Autoresize: Story = {
+  render: () => ({
+    components: { Textarea },
+    setup: () => ({ text: ref('Type more lines.\nIt grows until six.') }),
+    template: `
+      <Textarea v-model="text" aria-label="Notes" autoresize :rows="2" :max-rows="6" style="max-width:320px;" />
+    `,
   }),
 };
