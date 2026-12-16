@@ -1,11 +1,11 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import type { Component } from 'vue';
-import SearchInput from '../molecules/SearchInput.vue';
-import Checkbox from './Checkbox.vue';
-import Input from './Input.vue';
-import Switch from './Switch.vue';
-import Textarea from './Textarea.vue';
+import SearchInput from '../src/lib/molecules/SearchInput.vue';
+import Checkbox from '../src/lib/atoms/Checkbox.vue';
+import Input from '../src/lib/atoms/Input.vue';
+import Switch from '../src/lib/atoms/Switch.vue';
+import Textarea from '../src/lib/atoms/Textarea.vue';
 
 const controls: [string, Component, string][] = [
   ['Input', Input, 'input'],

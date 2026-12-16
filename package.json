@@ -12,7 +12,7 @@
     "generate": "node tools/generate.mjs",
     "publish:package": "cd projects/ui-kit && npm publish",
     "typecheck": "vue-tsc -p tsconfig.check.json",
-    "lint": "eslint ."
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "vue": "^3.5.0",

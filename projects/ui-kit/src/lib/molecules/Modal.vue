@@ -4,7 +4,7 @@ import { useDialog } from '../internal/use-dialog';
 
 defineOptions({ inheritAttrs: false });
 
-const props = withDefaults(defineProps<{ open: boolean; title?: string }>(), { open: false });
+const props = withDefaults(defineProps<{ open?: boolean; title?: string }>(), { open: false });
 const emit = defineEmits<{ (e: 'close'): void }>();
 
 const dialog = ref<HTMLElement | null>(null);
@@ -15,6 +15,8 @@ useDialog(dialog, () => props.open, () => emit('close'));
 
 <template>
   <Teleport to="body">
+    <!-- Clicking the backdrop is a mouse shortcut. Keyboard users have Escape and the close button. -->
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
     <div v-if="open" class="cu-modal-overlay" @click.self="$emit('close')">
       <div
         ref="dialog"
