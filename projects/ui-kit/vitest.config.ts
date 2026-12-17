@@ -36,6 +36,15 @@ export default defineConfig({
     },
   },
   test: {
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**', 'src/*.ts'],
+      exclude: ['**/*.stories.ts', '**/*.spec.ts'],
+      reporter: ['text-summary', 'html'],
+      reportsDirectory: resolve(__dirname, '../../dist/coverage'),
+      // Just under today's numbers, so they can only go up. Raise them as tests grow.
+      thresholds: { statements: 90, branches: 87, functions: 93, lines: 96 },
+    },
     projects: [
       {
         extends: true,

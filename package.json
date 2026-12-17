@@ -5,19 +5,22 @@
   "packageManager": "npm@10.9.0",
   "scripts": {
     "dev": "vite --config projects/playground/vite.config.ts",
-    "build": "vite build --config projects/ui-kit/vite.config.ts",
     "storybook": "storybook dev -p 6006 -c projects/ui-kit/.storybook",
+    "build": "vite build --config projects/ui-kit/vite.config.ts",
     "build:storybook": "storybook build -c projects/ui-kit/.storybook -o dist/storybook",
     "test": "vitest run --config projects/ui-kit/vitest.config.ts",
-    "generate": "node tools/generate.mjs",
-    "publish:package": "cd projects/ui-kit && npm publish",
-    "typecheck": "vue-tsc -p tsconfig.check.json",
-    "lint": "eslint . --max-warnings 0",
     "test:unit": "npm test -- --project unit",
     "test:browser": "npm test -- --project browser",
+    "test:coverage": "vitest run --config projects/ui-kit/vitest.config.ts --coverage",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "vue-tsc -p tsconfig.check.json",
+    "api": "api-extractor run -c projects/ui-kit/api-extractor.json",
+    "api:update": "npm run build && api-extractor run --local -c projects/ui-kit/api-extractor.json",
     "size": "size-limit",
+    "check:changelog": "node tools/changelog.mjs check",
     "check:package": "node tools/check-package.mjs",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run size && npm run check:package"
+    "check": "npm run lint && npm run typecheck && npm run check:changelog && npm run test:coverage && npm run build && npm run api && npm run size && npm run check:package",
+    "generate": "node tools/generate.mjs"
   },
   "dependencies": {
     "vue": "^3.5.0",
@@ -25,6 +28,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@microsoft/api-extractor": "^7.61.1",
     "@size-limit/preset-small-lib": "^14.3.0",
     "@storybook/addon-a11y": "^8.5.0",
     "@storybook/addon-controls": "^8.6.19",
@@ -35,6 +39,7 @@
     "@types/node": "^22.20.8",
     "@vitejs/plugin-vue": "^5.2.0",
     "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.0",
     "axe-core": "^4.14.1",
     "eslint": "^10.17.0",
@@ -57,5 +62,8 @@
   },
   "workspaces": [
     "projects/ui-kit"
-  ]
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  }
 }
