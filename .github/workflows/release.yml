@@ -1,0 +1,83 @@
+name: Release
+
+# Publishes when a merge to main carries a version that has no tag yet, then tags it.
+# Nobody tags by hand, so a tag can't point at the wrong commit.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Find the version
+        id: version
+        run: |
+          version=$(node -p "require('./projects/ui-kit/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "Version $version is already released."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.version.outputs.new == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@neelameghashyam'
+
+      - name: Install dependencies
+        if: steps.version.outputs.new == 'true'
+        run: npm ci
+
+      - name: Install test browsers
+        if: steps.version.outputs.new == 'true'
+        run: npx playwright install --with-deps chromium-headless-shell firefox webkit
+
+      # Leaves the build in dist/.
+      - name: Run all checks
+        if: steps.version.outputs.new == 'true'
+        run: npm run check && npm run test:browser
+        env:
+          BROWSERS: chromium,firefox,webkit
+
+      - name: Publish to GitHub Packages
+        if: steps.version.outputs.new == 'true'
+        working-directory: projects/ui-kit
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        # A version with a hyphen, such as 1.0.0-rc.1, must not become the default install.
+        run: |
+          case "$VERSION" in
+            *-*) npm publish --tag next ;;
+            *) npm publish ;;
+          esac
+
+      - name: Tag and write release notes
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node tools/changelog.mjs notes "$VERSION" > notes.md
+          prerelease=""
+          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md $prerelease

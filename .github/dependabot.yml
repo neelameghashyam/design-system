@@ -1,0 +1,28 @@
+# Weekly update pull requests. Small updates come together, so they don't pile up;
+# major versions come one by one, because they need reading.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+      storybook:
+        patterns: ['storybook', '@storybook/*']
+      vitest:
+        patterns: ['vitest', '@vitest/*']
+    commit-message:
+      prefix: Bump
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: Bump
