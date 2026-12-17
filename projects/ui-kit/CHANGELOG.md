@@ -3,6 +3,14 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0.0, a new minor
 version can contain breaking changes, which are listed first.
 
+## Unreleased
+
+### New
+
+- **Rating:** stars to choose a score with the mouse, a touch or the arrow keys, inside a
+  FormField or on its own. `readonly` shows a score with a fraction, such as 3.5.
+- The icon `star`, and the messages `stars` and `rated` for other languages.
+
 ## 0.5.0
 
 Makes the kit ready for real projects: other languages, any brand colour, Safari and

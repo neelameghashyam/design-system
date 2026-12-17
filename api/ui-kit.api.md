@@ -228,6 +228,7 @@ export interface CoreUiMessages {
     previousPage: string;
     // (undocumented)
     progress: string;
+    rated: (value: number, max: number) => string;
     // (undocumented)
     recent: string;
     // (undocumented)
@@ -252,6 +253,7 @@ export interface CoreUiMessages {
     showPassword: string;
     // (undocumented)
     skipToContent: string;
+    stars: (count: number) => string;
     // (undocumented)
     startDate: string;
     // (undocumented)
@@ -523,6 +525,9 @@ export const Progress: typeof __VLS_export_Progress;
 
 // @public (undocumented)
 export const RadioGroup: typeof __VLS_export_RadioGroup;
+
+// @public (undocumented)
+export const Rating: typeof __VLS_export_Rating;
 
 // @public (undocumented)
 export interface RejectedFile {
@@ -1151,6 +1156,17 @@ type __VLS_Props_Progress = {
     showValue?: boolean;
     size?: Size;
     variant?: 'primary' | 'success' | 'warning' | 'danger';
+};
+
+// @public (undocumented)
+type __VLS_Props_Rating = {
+    modelValue?: number;
+    max?: number;
+    readonly?: boolean;
+    disabled?: boolean;
+    size?: Size;
+    label?: string;
+    error?: string;
 };
 
 // @public (undocumented)
@@ -2409,6 +2425,19 @@ const __VLS_export_RadioGroup: <T extends OptionValue = string>(__VLS_props: Non
 };
 
 // @public (undocumented)
+const __VLS_export_Rating: DefineComponent<__VLS_Props_Rating, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {} & {
+"update:modelValue": (value: number) => any;
+}, string, PublicProps, Readonly<__VLS_Props_Rating> & Readonly<{
+"onUpdate:modelValue"?: ((value: number) => any) | undefined;
+}>, {
+size: Size;
+disabled: boolean;
+modelValue: number;
+max: number;
+readonly: boolean;
+}, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
+
+// @public (undocumented)
 const __VLS_export_SearchInput: DefineComponent<__VLS_Props_SearchInput, {
 focus: () => void | undefined;
 }, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {} & {
@@ -2859,6 +2888,9 @@ const shapes: {
         r: string;
     }])[];
     sort: [string, {
+        d: string;
+    }][];
+    star: [string, {
         d: string;
     }][];
     success: ([string, {
