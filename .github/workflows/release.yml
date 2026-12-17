@@ -51,12 +51,13 @@ jobs:
         if: steps.version.outputs.new == 'true'
         run: npx playwright install --with-deps chromium-headless-shell firefox webkit
 
-      # Leaves the build in dist/.
+      # Leaves the build in dist/. Coverage works only in Chromium, so the check runs
+      # there and the other two browsers run the tests after it.
       - name: Run all checks
         if: steps.version.outputs.new == 'true'
-        run: npm run check && npm run test:browser
-        env:
-          BROWSERS: chromium,firefox,webkit
+        run: |
+          npm run check
+          BROWSERS=firefox,webkit npm run test:browser
 
       - name: Publish to GitHub Packages
         if: steps.version.outputs.new == 'true'
