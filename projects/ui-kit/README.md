@@ -2,7 +2,8 @@
 
 Vue 3 component library: 66 components from buttons to whole page layouts, with light
 and dark themes. Every component works with the keyboard, renders on a server and is
-fully typed. Requires Vue 3.5.22 or later.
+fully typed. Requires Vue 3.5.22 or later, and works in the last two versions of Chrome,
+Edge, Firefox and Safari.
 
 See the [changelog](./CHANGELOG.md) when you upgrade.
 
@@ -120,8 +121,9 @@ does the sorting and paging.
 ## Theming
 
 Switch theme at runtime with `document.documentElement.dataset.theme = 'dark'`.
-To apply your brand, override the CSS variables after importing the styles. Set
-both themes, because a `:root` override also applies in dark mode:
+To apply your brand, set `--color-primary` after importing the styles. Its shade, tint
+and focus ring follow. Set both themes, because a `:root` override also applies in dark
+mode:
 
 ```css
 :root {
@@ -132,3 +134,21 @@ both themes, because a `:root` override also applies in dark mode:
   --color-primary: #b3a1ff;
 }
 ```
+
+All of the kit's CSS is in the CSS layer `ui-kit`, so your own CSS overrides it without
+`!important`. Put element-wide styles and resets in an earlier layer, so they don't reach
+into components:
+
+```css
+@layer reset, base, ui-kit;
+```
+
+## Languages
+
+Translate every built-in text at once, and set the locale for dates and numbers:
+
+```ts
+app.use(createCoreUi({ locale: 'de-DE', messages: { close: 'Schließen', nextPage: 'Nächste Seite' } }));
+```
+
+`CoreUiMessages` lists every text. Storybook's guides cover theming and languages in full.

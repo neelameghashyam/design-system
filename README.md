@@ -27,15 +27,15 @@ core-ds/
 │   └── playground/       # a sample app built with ui-kit, with a mock server
 ├── tools/
 │   └── generate.mjs      # scaffolds new components (see below)
-└── .github/workflows/    # CI: test pull requests, publish, deploy Storybook
+└── .github/workflows/    # CI, releases, screenshots and the Storybook site
 ```
 
 ## Getting started
 
-Requires Node 22.12 or later.
+Requires Node 22.19 or later. CI uses the version in `.nvmrc`.
 
 ```bash
-npm install
+npm ci
 
 # Storybook — isolated component docs, live reload
 npm run storybook          # → http://localhost:6006
@@ -50,18 +50,24 @@ npm run build
 npx playwright install chromium-headless-shell   # once, for the browser tests
 npm test
 
-# Run everything CI runs, except the Storybook build
+# Run everything CI runs, except other browsers and Storybook
 npm run check
 ```
 
 | Script | What it checks |
 |---|---|
-| `npm run lint` | Code problems, accessibility mistakes, and that no layer imports from a higher one |
+| `npm run lint` | Code problems, accessibility mistakes, that no layer imports from a higher one, and that styles use tokens, `rem` and logical properties |
 | `npm run typecheck` | Types, including inside templates |
 | `npm run test:unit` | Component behaviour, in jsdom (fast) |
-| `npm run test:browser` | Keyboard and focus behaviour, and the accessibility of every story in both themes, in Chromium. Tests are named `*.browser.spec.ts` |
+| `npm run test:browser` | Keyboard, focus, high-contrast mode, phone widths, and the accessibility of every story in both themes. Chromium by default; `BROWSERS=chromium,firefox,webkit` for all three |
+| `npm run test:coverage` | All tests, failing if coverage drops below the limits in `vitest.config.ts` |
+| `npm run test:screenshots` | Every story against its approved screenshot. Runs on Linux only, so in CI |
+| `npm run api` | That the public API matches `api/ui-kit.api.md`. After a deliberate change, run `npm run api:update` |
 | `npm run size` | Bundle size, against the limits in `.size-limit.json` |
+| `npm run check:changelog` | That the changelog describes the package's version |
 | `npm run check:package` | That the built package installs, type-checks, builds and renders on a server in a new Vue app |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the standards every component meets.
 
 ## Adding a new component
 
@@ -82,49 +88,15 @@ right layer folder and adds the export to that layer's `index.ts`. Then:
 4. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
    to see it alongside other components
 
-## Publishing to GitHub Packages
+## Releasing
 
-### One-time setup
+Releases are automatic. In a pull request, raise the version in
+`projects/ui-kit/package.json` and describe the release in
+`projects/ui-kit/CHANGELOG.md`. When it is merged, `.github/workflows/release.yml` runs
+every check in three browsers, publishes the package to GitHub Packages, tags the merge
+commit and writes the GitHub release from the changelog. Don't tag by hand.
 
-1. Create a GitHub Personal Access Token (classic) with `write:packages` and
-   `read:packages` scopes (Settings → Developer settings → Personal access tokens).
-2. Log in locally:
-   ```bash
-   npm login --registry=https://npm.pkg.github.com
-   # username: your GitHub username
-   # password: the token you just created
-   ```
-
-### Publish automatically (recommended)
-
-`.github/workflows/publish.yml` tests, builds and publishes whenever you push a
-git tag starting with `v`. npm doesn't create the tag when the package is in a
-subfolder, so commit the new version and tag it yourself:
-
-```bash
-cd projects/ui-kit
-npm version minor          # or patch / major; prints the new version
-cd ../..
-git commit -am "Bump ui-kit to 0.4.0"
-git tag v0.4.0
-git push origin main v0.4.0
-```
-
-Add what changed to `projects/ui-kit/CHANGELOG.md` in the same commit. A version with
-a hyphen, such as `1.0.0-rc.1`, is published as a prerelease: projects only get it when
-they ask for `@neelameghashyam/ui-kit@next`.
-
-No local token is needed: the workflow uses the `GITHUB_TOKEN` that GitHub provides.
-
-### Publish manually
-
-After bumping the version as above:
-
-```bash
-npm test
-npm run build
-npm run publish:package
-```
+[CONTRIBUTING.md](CONTRIBUTING.md#versions-and-releases) explains which version to choose.
 
 ### Installing it in another project
 
