@@ -3,6 +3,43 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0.0, a new minor
 version can contain breaking changes, which are listed first.
 
+## 0.5.0
+
+Makes the kit ready for real projects: other languages, any brand colour, Safari and
+Firefox, phones and high-contrast mode. No component, prop, event or slot was removed.
+
+### Check when upgrading
+
+- **The kit's CSS is now in the CSS layer `ui-kit`.** Your own CSS wins over it, however
+  specific. That includes styles for whole elements, such as `h3 { margin: … }` or a
+  reset, which now also reach inside components. Put them in an earlier layer:
+  `@layer reset, base, ui-kit;`.
+- **Sizes are in `rem`.** With the usual 16px root font size nothing moves. If your app
+  changes the root font size, the kit now grows or shrinks with it.
+- **`--color-primary-dark`, `--color-primary-light` and `--color-focus-ring` follow
+  `--color-primary`.** If you set only `--color-primary`, the other three now change with
+  it. Set them yourself to keep your own values.
+- FileUpload formats file sizes in the app's locale, English by default, instead of the
+  browser's.
+- TypeScript 6 checks side-effect imports. `import '@neelameghashyam/ui-kit/styles'` now
+  comes with types, so it passes.
+
+### New
+
+- **Languages:** `createCoreUi({ locale, messages })` translates every built-in text and
+  sets the locale for dates and numbers. Pass a `reactive()` object to switch while the
+  app runs. A component's own prop still wins. New exports: `defaultMessages`,
+  `CoreUiMessages`, `CoreUiSettings`, `DataTableLabels`, `CommandPaletteLabels`.
+- **One brand colour:** set `--color-primary` and its shade, tint and focus ring follow.
+
+### Fixed
+
+- In Safari, focus went to the page instead of back to the button that opened a Modal,
+  Drawer or ConfirmDialog.
+- In Windows high-contrast mode, the focus ring was invisible, and so were highlighted
+  menu items, the current page, selected rows, switch tracks and progress bars.
+- On phones in Firefox and Safari, a wide DataTable made the whole page scroll sideways.
+
 ## 0.4.0
 
 Adds 48 components, for 66 in all. Everything from 0.3.0 keeps its props, events and slots.

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import FormField from './FormField.vue';
 
 const meta: Meta<typeof FormField> = {

@@ -58,7 +58,7 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg' }>(), { size: 'md' });
 </style>
 `;
 
-const storyTemplate = `import type { Meta, StoryObj } from '@storybook/vue3';
+const storyTemplate = `import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import ${name} from './${name}.vue';
 
 const meta: Meta<typeof ${name}> = {

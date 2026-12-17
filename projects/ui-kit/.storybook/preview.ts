@@ -1,5 +1,5 @@
-import type { Preview } from '@storybook/vue3';
-import { setup } from '@storybook/vue3';
+import type { Preview } from '@storybook/vue3-vite';
+import { setup } from '@storybook/vue3-vite';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { createCoreUi } from '../src/plugin';
 
@@ -38,12 +38,6 @@ const preview: Preview = {
     },
   ],
   parameters: {
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: ['Getting Started', ['Introduction', 'Theming', 'Forms'], 'Design System', 'Atoms', 'Molecules', 'Organisms', 'Templates'],
-      },
-    },
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },

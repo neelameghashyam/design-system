@@ -18,8 +18,8 @@ withDefaults(
   animation: cu-pulse 1.5s ease-in-out infinite;
 
   &--text { height: 1em; border-radius: var(--radius-sm); }
-  &--rect { height: 96px; border-radius: var(--radius-md); }
-  &--circle { width: 40px; height: 40px; border-radius: 50%; }
+  &--rect { height: 6rem; border-radius: var(--radius-md); }
+  &--circle { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
 }
 
 @keyframes cu-pulse { 50% { opacity: 0.45; } }

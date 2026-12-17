@@ -19,13 +19,14 @@ export interface DataTableSort {
   descending: boolean;
 }
 
-const LABELS = {
-  selectAll: 'Select all rows',
-  select: (row: string) => `Select ${row}`,
-  expand: (row: string) => `Details of ${row}`,
-  actions: 'Actions',
-  loading: 'Loading…',
-};
+/** Texts for screen readers. Each one defaults to the app's messages. */
+export interface DataTableLabels {
+  selectAll: string;
+  select: (row: string) => string;
+  expand: (row: string) => string;
+  actions: string;
+  loading: string;
+}
 </script>
 
 <script setup lang="ts" generic="Row extends object = DataTableRow">
@@ -34,6 +35,7 @@ import Checkbox from '../atoms/Checkbox.vue';
 import Icon from '../atoms/Icon.vue';
 import Skeleton from '../atoms/Skeleton.vue';
 import VisuallyHidden from '../atoms/VisuallyHidden.vue';
+import { useMessages } from '../internal/messages';
 import { warn } from '../internal/warn';
 import Pagination from '../molecules/Pagination.vue';
 
@@ -61,9 +63,9 @@ const props = withDefaults(
     selected?: RowKey[];
     /** Any CSS height. The rows scroll under a fixed heading when they don't fit. */
     maxHeight?: string;
-    labels?: Partial<typeof LABELS>;
+    labels?: Partial<DataTableLabels>;
   }>(),
-  { emptyText: 'No data to display', loading: false, manual: false, sort: undefined }
+  { loading: false, manual: false, sort: undefined }
 );
 
 const emit = defineEmits<{
@@ -87,7 +89,15 @@ defineSlots<
 
 const slots = useSlots();
 const baseId = useId();
-const text = computed(() => ({ ...LABELS, ...props.labels }));
+const messages = useMessages();
+const text = computed<DataTableLabels>(() => ({
+  selectAll: messages.value.selectAllRows,
+  select: messages.value.selectRow,
+  expand: messages.value.rowDetails,
+  actions: messages.value.actions,
+  loading: messages.value.loadingRows,
+  ...props.labels,
+}));
 const visible = computed(() => props.columns.filter((column) => !column.hidden));
 
 const value = (row: Row, key: string) => row[key as keyof Row];
@@ -262,7 +272,7 @@ watch(
             </tr>
           </template>
           <tr v-else-if="!rows.length">
-            <td :colspan="columnCount" class="cu-table__empty"><slot name="empty">{{ emptyText }}</slot></td>
+            <td :colspan="columnCount" class="cu-table__empty"><slot name="empty">{{ emptyText ?? messages.noData }}</slot></td>
           </tr>
           <template v-for="(row, i) in shownRows" :key="keyOf(row, i)">
             <tr :class="{ 'cu-table__row--selected': selectedKeys.has(shownKeys[i]) }">
@@ -318,6 +328,8 @@ watch(
 .cu-data-table__pages { display: flex; justify-content: flex-end; margin-top: var(--space-3); }
 
 .cu-table-wrap {
+  // Holds text hidden for screen readers too, which would otherwise widen the page.
+  position: relative;
   overflow: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -386,7 +398,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: 24px;
+  min-height: 1.5rem;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);

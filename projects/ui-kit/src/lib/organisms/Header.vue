@@ -5,8 +5,9 @@ import Icon from '../atoms/Icon.vue';
 import type { NavigationItem } from '../internal/navigation';
 import Drawer from '../molecules/Drawer.vue';
 import NavigationMenu from './NavigationMenu.vue';
+import { useText } from '../internal/messages';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     productName?: string;
     userName?: string;
@@ -16,8 +17,10 @@ withDefaults(
     sticky?: boolean;
     menuLabel?: string;
   }>(),
-  { productName: 'Core UI', sticky: false, menuLabel: 'Menu' }
+  { productName: 'Core UI', sticky: false }
 );
+
+const text = useText(props, { menuLabel: 'menu' });
 
 defineSlots<{
   /** Replaces the product name, such as a logo that links home. */
@@ -40,7 +43,7 @@ function closeOnLink(event: MouseEvent) {
       v-if="items || $slots.nav"
       type="button"
       class="cu-control__button cu-header__menu"
-      :aria-label="menuLabel"
+      :aria-label="text.menuLabel"
       aria-haspopup="dialog"
       :aria-expanded="open"
       @click="open = true"

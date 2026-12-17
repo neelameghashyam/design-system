@@ -17,6 +17,7 @@ import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
 import { flatten, toGroups, type OptionItem, type Options, type OptionValue } from '../internal/options';
 import type { IconSource, Size } from '../internal/types';
+import { useMessages, useText } from '../internal/messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -32,8 +33,11 @@ const props = withDefaults(
     disabled?: boolean;
     error?: string;
   }>(),
-  { placeholder: 'Select…', size: 'md', disabled: false }
+  { size: 'md', disabled: false }
 );
+
+const messages = useMessages();
+const text = useText(props, { placeholder: 'select' });
 
 defineEmits<{ (e: 'update:modelValue', value: M extends true ? T[] : T): void }>();
 defineSlots<{
@@ -73,7 +77,7 @@ const selected = computed(() => {
           <slot v-if="selected.length" name="value" :selected="selected">
             {{ selected.map((item) => item.label).join(', ') }}
           </slot>
-          <template v-else>{{ placeholder }}</template>
+          <template v-else>{{ text.placeholder }}</template>
         </span>
         <Icon class="cu-input__icon" name="chevron-down" />
       </SelectTrigger>
@@ -103,7 +107,7 @@ const selected = computed(() => {
                 </span>
               </SelectItem>
             </SelectGroup>
-            <div v-if="!items.length" class="cu-menu__empty"><slot name="empty">No options</slot></div>
+            <div v-if="!items.length" class="cu-menu__empty"><slot name="empty">{{ messages.noOptions }}</slot></div>
           </SelectViewport>
         </SelectContent>
       </SelectPortal>

@@ -126,7 +126,7 @@ onMounted(() => {
   &--ghost { background: transparent; color: var(--color-primary); }
 
   &--link {
-    min-height: 24px;
+    min-height: 1.5rem;
     padding: 0;
     border-radius: var(--radius-sm);
     background: transparent;
@@ -150,6 +150,6 @@ onMounted(() => {
 // The spinner's grey track is hard to tell from its arc on a filled button.
 .cu-button .cu-button__spinner {
   border-bottom-color: transparent;
-  border-left-color: transparent;
+  border-left-color: transparent; // physical on purpose: the arc spins
 }
 </style>

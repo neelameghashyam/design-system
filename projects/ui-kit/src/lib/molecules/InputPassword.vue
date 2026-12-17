@@ -3,8 +3,9 @@ import { nextTick, ref, useTemplateRef } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import Input from '../atoms/Input.vue';
 import type { Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue?: string;
     size?: Size;
@@ -13,8 +14,10 @@ withDefaults(
     showLabel?: string;
     hideLabel?: string;
   }>(),
-  { modelValue: '', size: 'md', disabled: false, showLabel: 'Show password', hideLabel: 'Hide password' }
+  { modelValue: '', size: 'md', disabled: false }
 );
+
+const text = useText(props, { showLabel: 'showPassword', hideLabel: 'hidePassword' });
 
 defineEmits<{ (e: 'update:modelValue', value: string): void }>();
 
@@ -47,7 +50,7 @@ async function toggle() {
       <button
         type="button"
         class="cu-control__button"
-        :aria-label="visible ? hideLabel : showLabel"
+        :aria-label="visible ? text.hideLabel : text.showLabel"
         :disabled="disabled"
         @click="toggle"
       >

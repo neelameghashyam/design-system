@@ -67,9 +67,9 @@ defineSlots<{
   &:not(:last-child)::before {
     content: '';
     position: absolute;
-    top: 28px;
+    top: 1.75rem;
     bottom: 0;
-    inset-inline-start: 13px;
+    inset-inline-start: 0.8125rem;
     width: 2px;
     background: var(--color-border);
   }
@@ -82,8 +82,8 @@ defineSlots<{
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
 
   &--neutral { background: var(--color-surface); color: var(--color-text-muted); box-shadow: inset 0 0 0 2px var(--color-border); }

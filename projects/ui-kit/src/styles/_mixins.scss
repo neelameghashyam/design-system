@@ -1,5 +1,8 @@
+// The shadow is the ring. The transparent outline takes its place in high-contrast
+// mode, where shadows disappear and the system gives outlines a visible colour.
 @mixin focus-ring {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
   box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 

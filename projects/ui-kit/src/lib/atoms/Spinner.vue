@@ -1,8 +1,11 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: string }>(), {
+import { useText } from '../internal/messages';
+
+const props = withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: string }>(), {
   size: 'md',
-  label: 'Loading',
 });
+
+const text = useText(props, { label: 'loading' });
 </script>
 
 <template>
@@ -11,7 +14,7 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: st
     :class="`cu-spinner--${size}`"
     :style="color ? { borderTopColor: color, borderRightColor: color } : {}"
     role="status"
-    :aria-label="label"
+    :aria-label="text.label"
   />
 </template>
 
@@ -20,13 +23,13 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: st
   display: inline-block;
   border: 2px solid var(--color-border);
   border-top-color: var(--color-primary);
-  border-right-color: var(--color-primary);
+  border-right-color: var(--color-primary); // physical on purpose: the arc spins
   border-radius: 50%;
   animation: cu-spin 0.7s linear infinite;
 
-  &--sm { width: 14px; height: 14px; }
-  &--md { width: 24px; height: 24px; }
-  &--lg { width: 36px; height: 36px; }
+  &--sm { width: 0.875rem; height: 0.875rem; }
+  &--md { width: 1.5rem; height: 1.5rem; }
+  &--lg { width: 2.25rem; height: 2.25rem; }
 }
 
 @keyframes cu-spin {

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /** Behaviour and structure shared by Modal and Drawer. */
 import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger } from 'reka-ui';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import VisuallyHidden from '../atoms/VisuallyHidden.vue';
+import { currentOpener, restoreFocus } from './return-focus';
+import { useText } from './messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -21,8 +23,10 @@ const props = withDefaults(
     hideClose?: boolean;
   }>(),
   // Undefined means the app doesn't control it, and the trigger slot does.
-  { open: undefined, dismissible: true, closeLabel: 'Close', hideClose: false }
+  { open: undefined, dismissible: true, hideClose: false }
 );
+
+const text = useText(props, { closeLabel: 'close' });
 
 const emit = defineEmits<{
   (e: 'update:open', value: boolean): void;
@@ -52,6 +56,21 @@ function onBackdropClick() {
   pressedInside = false;
 }
 
+// Remembered when the dialog opens, because Safari often has nothing focused then.
+let opener: HTMLElement | null = null;
+watch(
+  isOpen,
+  (open) => {
+    if (open && typeof document !== 'undefined') opener = currentOpener();
+  },
+  { immediate: true, flush: 'sync' }
+);
+
+function returnFocus(event: Event) {
+  if (restoreFocus(opener)) event.preventDefault();
+  opener = null;
+}
+
 /** Starts on the dialog itself, so screen readers announce its title first. */
 function focusDialog(event: Event) {
   event.preventDefault();
@@ -76,6 +95,7 @@ function focusDialog(event: Event) {
           tabindex="-1"
           v-bind="{ ...$attrs, ...(description ? {} : { 'aria-describedby': $attrs['aria-describedby'] }) }"
           @open-auto-focus="focusDialog"
+          @close-auto-focus="returnFocus"
           @escape-key-down="(event) => !dismissible && event.preventDefault()"
           @interact-outside.prevent
         >
@@ -93,7 +113,7 @@ function focusDialog(event: Event) {
               type="button"
               class="cu-control__button cu-dialog__close"
               :class="`${base}__close`"
-              :aria-label="closeLabel"
+              :aria-label="text.closeLabel"
               @click="setOpen(false)"
             >
               <Icon name="close" />

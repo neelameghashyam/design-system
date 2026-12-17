@@ -48,21 +48,21 @@ const content = computed(() =>
 
   position: absolute;
   z-index: 1;
-  min-width: 18px;
-  height: 18px;
+  min-width: 1.125rem;
+  height: 1.125rem;
   padding: 0 var(--space-1);
   border: 2px solid var(--color-bg);
   border-radius: var(--radius-pill);
   box-sizing: content-box;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: var(--font-weight-bold);
-  line-height: 18px;
+  line-height: 1.125rem;
   text-align: center;
   color: var(--color-on-solid);
 
   [dir='rtl'] & { --shift-x: -40%; }
 
-  &--dot { min-width: 8px; width: 8px; height: 8px; padding: 0; }
+  &--dot { min-width: 0.5rem; width: 0.5rem; height: 0.5rem; padding: 0; }
 
   &--primary { background: var(--color-primary); }
   &--success { background: var(--color-success-dark); }

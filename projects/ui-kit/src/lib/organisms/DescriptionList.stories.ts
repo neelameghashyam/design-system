@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import DescriptionList from './DescriptionList.vue';
 import Badge from '../atoms/Badge.vue';
 

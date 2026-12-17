@@ -4,6 +4,7 @@ import Icon from '../atoms/Icon.vue';
 import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
 import type { Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -25,9 +26,10 @@ const props = withDefaults(
     separator: ',',
     size: 'md',
     disabled: false,
-    removeLabel: (tag: string) => `Remove ${tag}`,
   }
 );
+
+const text = useText(props, { removeLabel: 'remove' });
 
 defineEmits<{ (e: 'update:modelValue', value: string[]): void }>();
 
@@ -50,7 +52,7 @@ const { control, name, errorId, invalid } = useField(props);
     >
       <TagsInputItem v-for="tag in modelValue" :key="tag" class="cu-tag" :value="tag">
         <TagsInputItemText />
-        <TagsInputItemDelete class="cu-tag__remove" :aria-label="removeLabel(tag)" :aria-labelledby="undefined">
+        <TagsInputItemDelete class="cu-tag__remove" :aria-label="text.removeLabel(tag)" :aria-labelledby="undefined">
           <Icon name="close" size="sm" />
         </TagsInputItemDelete>
       </TagsInputItem>

@@ -4,6 +4,7 @@ import Icon from '../atoms/Icon.vue';
 import Link from '../atoms/Link.vue';
 import type { IconSource, LinkTarget } from '../internal/types';
 import DropdownMenu from './DropdownMenu.vue';
+import { useText } from '../internal/messages';
 
 export interface BreadcrumbItem {
   label: string;
@@ -21,8 +22,10 @@ const props = withDefaults(
     label?: string;
     moreLabel?: string;
   }>(),
-  { max: Infinity, label: 'Breadcrumb', moreLabel: 'Show hidden pages' }
+  { max: Infinity }
 );
+
+const text = useText(props, { label: 'breadcrumb', moreLabel: 'showHiddenPages' });
 
 const hidden = computed(() => {
   const extra = props.items.length - Math.max(props.max, 2);
@@ -32,7 +35,7 @@ const shown = computed(() => props.items.filter((item) => !hidden.value.includes
 </script>
 
 <template>
-  <nav :aria-label="label">
+  <nav :aria-label="text.label">
     <ol class="cu-breadcrumb">
       <template v-for="(item, i) in shown" :key="i">
         <li class="cu-breadcrumb__item">
@@ -45,7 +48,7 @@ const shown = computed(() => props.items.filter((item) => !hidden.value.includes
         <li v-if="i === 0 && hidden.length" class="cu-breadcrumb__item">
           <Icon class="cu-breadcrumb__separator cu-icon--flip" name="chevron-right" size="sm" />
           <DropdownMenu :items="hidden">
-            <button type="button" class="cu-control__button" :aria-label="moreLabel"><Icon name="more" size="sm" /></button>
+            <button type="button" class="cu-control__button" :aria-label="text.moreLabel"><Icon name="more" size="sm" /></button>
           </DropdownMenu>
         </li>
       </template>

@@ -44,7 +44,7 @@ defineSlots<{
   width: 100%;
   color: var(--color-text);
 
-  &--narrow { max-width: 720px; margin-inline: auto; }
+  &--narrow { max-width: 45rem; margin-inline: auto; }
 }
 
 .cu-page__header { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-5); }

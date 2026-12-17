@@ -3,15 +3,15 @@ import { onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import SkipLink from '../internal/SkipLink.vue';
 import Drawer from '../molecules/Drawer.vue';
+import { useText } from '../internal/messages';
 
-withDefaults(
-  defineProps<{
-    skipLabel?: string;
-    /** Names the menu that holds the sidebar on small screens. */
-    menuLabel?: string;
-  }>(),
-  { skipLabel: 'Skip to content', menuLabel: 'Menu' }
-);
+const props = defineProps<{
+  skipLabel?: string;
+  /** Names the menu that holds the sidebar on small screens. */
+  menuLabel?: string;
+}>();
+
+const text = useText(props, { skipLabel: 'skipToContent', menuLabel: 'menu' });
 
 defineSlots<{
   /** Usually a Header. */
@@ -47,13 +47,13 @@ function closeOnLink(event: MouseEvent) {
 
 <template>
   <div class="cu-dashboard" :style="{ '--cu-dashboard-top': `${topHeight}px` }">
-    <SkipLink :target="mainId" :label="skipLabel" />
+    <SkipLink :target="mainId" :label="text.skipLabel" />
     <div v-if="$slots.header || $slots.sidebar" ref="top" class="cu-dashboard__top" :class="{ 'cu-dashboard__top--menu-only': !$slots.header }">
       <button
         v-if="$slots.sidebar"
         type="button"
         class="cu-control__button cu-dashboard__menu"
-        :aria-label="menuLabel"
+        :aria-label="text.menuLabel"
         aria-haspopup="dialog"
         :aria-expanded="open"
         @click="open = true"
@@ -78,7 +78,7 @@ function closeOnLink(event: MouseEvent) {
       class="cu-dashboard__drawer"
       side="start"
       size="sm"
-      :title="menuLabel"
+      :title="text.menuLabel"
       @click="closeOnLink"
     >
       <slot name="sidebar" :in-menu="true" />
@@ -125,7 +125,7 @@ function closeOnLink(event: MouseEvent) {
 .cu-dashboard__page { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .cu-dashboard__content { display: flex; flex: 1; gap: var(--space-5); padding: var(--space-5); }
 .cu-dashboard__main { flex: 1; min-width: 0; outline: none; }
-.cu-dashboard__aside { flex: 0 0 280px; }
+.cu-dashboard__aside { flex: 0 0 17.5rem; }
 
 // A Sidebar without its own frame, because the menu has one.
 .cu-dashboard__drawer .cu-sidebar { width: auto; height: auto; padding: 0; border: none; background: none; }

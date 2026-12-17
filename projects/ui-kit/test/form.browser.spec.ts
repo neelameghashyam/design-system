@@ -1,4 +1,4 @@
-import { composeStories } from '@storybook/vue3';
+import { composeStories } from '@storybook/vue3-vite';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import * as v from 'valibot';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';

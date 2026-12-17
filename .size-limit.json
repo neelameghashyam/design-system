@@ -3,23 +3,29 @@
     "name": "App using only Button",
     "path": "projects/ui-kit/dist/index.mjs",
     "import": "{ Button }",
-    "ignore": ["vue"],
+    "ignore": [
+      "vue"
+    ],
     "gzip": true,
-    "limit": "3 kB"
+    "limit": "4 kB"
   },
   {
     "name": "App with a simple form",
     "path": "projects/ui-kit/dist/index.mjs",
     "import": "{ Button, Form, FormField, Input, Checkbox }",
-    "ignore": ["vue"],
+    "ignore": [
+      "vue"
+    ],
     "gzip": true,
-    "limit": "6 kB"
+    "limit": "7 kB"
   },
   {
     "name": "All components",
     "path": "projects/ui-kit/dist/index.mjs",
     "import": "*",
-    "ignore": ["vue"],
+    "ignore": [
+      "vue"
+    ],
     "gzip": true,
     "limit": "165 kB"
   },

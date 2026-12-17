@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import Tooltip from './Tooltip.vue';
 import Button from '../atoms/Button.vue';
 import Kbd from '../atoms/Kbd.vue';

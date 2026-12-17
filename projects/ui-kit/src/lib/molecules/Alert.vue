@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import { statusIcons } from '../internal/status';
 import type { IconSource, Status } from '../internal/types';
+import { useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -14,8 +15,10 @@ const props = withDefaults(
     closable?: boolean;
     closeLabel?: string;
   }>(),
-  { variant: 'info', icon: undefined, closable: false, closeLabel: 'Close' }
+  { variant: 'info', icon: undefined, closable: false }
 );
+
+const text = useText(props, { closeLabel: 'close' });
 
 defineEmits<{ (e: 'close'): void }>();
 defineSlots<{
@@ -38,7 +41,7 @@ const shownIcon = computed(() => props.icon ?? statusIcons[props.variant]);
       </div>
       <div v-if="$slots.actions" class="cu-alert__actions"><slot name="actions" /></div>
     </div>
-    <button v-if="closable" type="button" class="cu-alert__close" :aria-label="closeLabel" @click="$emit('close')">
+    <button v-if="closable" type="button" class="cu-alert__close" :aria-label="text.closeLabel" @click="$emit('close')">
       <Icon name="close" size="sm" />
     </button>
   </div>
@@ -72,8 +75,8 @@ const shownIcon = computed(() => props.icon ?? statusIcons[props.variant]);
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);

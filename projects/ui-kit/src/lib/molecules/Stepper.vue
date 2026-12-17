@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import VisuallyHidden from '../atoms/VisuallyHidden.vue';
 import type { IconSource } from '../internal/types';
+import { useText } from '../internal/messages';
 
 export interface StepItem {
   title: string;
@@ -30,11 +31,10 @@ const props = withDefaults(
     modelValue: 0,
     orientation: 'horizontal',
     linear: true,
-    label: 'Progress',
-    completedLabel: 'Completed',
-    errorLabel: 'Needs attention',
   }
 );
+
+const text = useText(props, { label: 'progress', completedLabel: 'stepCompleted', errorLabel: 'stepNeedsAttention' });
 
 defineEmits<{ (e: 'update:modelValue', value: number): void }>();
 
@@ -45,14 +45,14 @@ const steps = computed(() =>
       ...item,
       status,
       disabled: item.disabled || (props.linear && index > props.modelValue),
-      text: status === 'error' ? props.errorLabel : status === 'done' ? props.completedLabel : undefined,
+      text: status === 'error' ? text.errorLabel : status === 'done' ? text.completedLabel : undefined,
     };
   })
 );
 </script>
 
 <template>
-  <ol class="cu-stepper" :class="`cu-stepper--${orientation}`" :aria-label="label">
+  <ol class="cu-stepper" :class="`cu-stepper--${orientation}`" :aria-label="text.label">
     <li v-for="(step, i) in steps" :key="i" class="cu-stepper__step" :class="{ 'cu-stepper__step--done': i < modelValue }">
       <button
         type="button"
@@ -105,7 +105,7 @@ const steps = computed(() =>
   .cu-stepper--horizontal > &::after { min-width: var(--space-4); height: 2px; margin-inline: var(--space-2); }
 
   .cu-stepper--vertical > & { flex-direction: column; align-items: flex-start; }
-  .cu-stepper--vertical > &::after { width: 2px; min-height: var(--space-5); margin: var(--space-1) 0 var(--space-1) 19px; }
+  .cu-stepper--vertical > &::after { width: 2px; min-height: var(--space-5); margin: var(--space-1) 0 var(--space-1) 1.1875rem; }
 }
 
 .cu-stepper__button {
@@ -130,8 +130,8 @@ const steps = computed(() =>
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   border: 2px solid var(--color-border-strong);
   border-radius: 50%;
   font-weight: var(--font-weight-medium);

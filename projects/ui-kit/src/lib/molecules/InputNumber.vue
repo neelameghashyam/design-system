@@ -4,6 +4,7 @@ import Icon from '../atoms/Icon.vue';
 import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
 import type { Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -29,10 +30,10 @@ const props = withDefaults(
     step: 1,
     size: 'md',
     disabled: false,
-    increaseLabel: 'Increase',
-    decreaseLabel: 'Decrease',
   }
 );
+
+const text = useText(props, { increaseLabel: 'increase', decreaseLabel: 'decrease' });
 
 defineEmits<{ (e: 'update:modelValue', value: number | null): void }>();
 
@@ -57,7 +58,7 @@ const { control, name, errorId, invalid } = useField(props);
       class="cu-control cu-input-number"
       :class="[`cu-control--${size}`, { 'cu-control--error': invalid, 'cu-control--disabled': disabled }]"
     >
-      <NumberFieldDecrement class="cu-control__button" :aria-label="decreaseLabel">
+      <NumberFieldDecrement class="cu-control__button" :aria-label="text.decreaseLabel">
         <Icon name="minus" size="sm" />
       </NumberFieldDecrement>
       <NumberFieldInput
@@ -65,7 +66,7 @@ const { control, name, errorId, invalid } = useField(props);
         v-bind="{ ...control($attrs), name: undefined }"
         :placeholder="placeholder"
       />
-      <NumberFieldIncrement class="cu-control__button" :aria-label="increaseLabel">
+      <NumberFieldIncrement class="cu-control__button" :aria-label="text.increaseLabel">
         <Icon name="plus" size="sm" />
       </NumberFieldIncrement>
     </div>

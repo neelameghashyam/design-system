@@ -15,8 +15,8 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg' | 'full'; as?: string }>(),
   margin-inline: auto;
   padding-inline: clamp(var(--space-4), 4vw, var(--space-6));
 
-  &--sm { max-width: 640px; }
-  &--md { max-width: 960px; }
-  &--lg { max-width: 1280px; }
+  &--sm { max-width: 40rem; }
+  &--md { max-width: 60rem; }
+  &--lg { max-width: 80rem; }
 }
 </style>

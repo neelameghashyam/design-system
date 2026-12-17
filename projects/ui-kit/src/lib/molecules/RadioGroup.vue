@@ -87,10 +87,10 @@ const { group, name, required, errorId, invalid } = useField(props, { isolate: t
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  min-height: 24px;
+  min-height: 1.5rem;
   color: var(--color-text);
   font-size: var(--font-size-sm);
-  line-height: 20px;
+  line-height: 1.25rem;
   cursor: pointer;
 
   &--disabled { color: var(--color-text-muted); cursor: not-allowed; }
@@ -116,8 +116,8 @@ const { group, name, required, errorId, invalid } = useField(props, { isolate: t
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   margin-top: 1px;
   padding: 0;
   border: 1px solid var(--color-border-strong);
@@ -131,8 +131,8 @@ const { group, name, required, errorId, invalid } = useField(props, { isolate: t
 }
 
 .cu-radio__indicator {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
   background: var(--color-primary);
 }

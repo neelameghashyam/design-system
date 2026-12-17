@@ -1,6 +1,6 @@
 {
   "name": "@neelameghashyam/ui-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Company design system — Vue 3 component library",
   "type": "module",
   "main": "./dist/index.mjs",
@@ -8,6 +8,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "styles.d.ts",
     "CHANGELOG.md",
     "THIRD-PARTY-NOTICES.md"
   ],
@@ -16,7 +17,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs"
     },
-    "./styles": "./dist/index.css"
+    "./styles": {
+      "types": "./styles.d.ts",
+      "default": "./dist/index.css"
+    }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

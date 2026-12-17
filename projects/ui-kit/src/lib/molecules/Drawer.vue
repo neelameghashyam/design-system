@@ -15,7 +15,7 @@ withDefaults(
     dismissible?: boolean;
     closeLabel?: string;
   }>(),
-  { open: undefined, side: 'end', size: 'md', dismissible: true, closeLabel: 'Close' }
+  { open: undefined, side: 'end', size: 'md', dismissible: true }
 );
 
 defineEmits<{
@@ -44,7 +44,7 @@ defineEmits<{
 
 <style lang="scss">
 .cu-drawer {
-  --cu-drawer-size: 400px;
+  --cu-drawer-size: 25rem;
   --cu-drawer-from: 100%, 0;
 
   position: absolute;
@@ -55,8 +55,8 @@ defineEmits<{
   box-shadow: var(--shadow-lg);
   outline: none;
 
-  &--sm { --cu-drawer-size: 280px; }
-  &--lg { --cu-drawer-size: 640px; }
+  &--sm { --cu-drawer-size: 17.5rem; }
+  &--lg { --cu-drawer-size: 40rem; }
   &--full { --cu-drawer-size: 100%; }
 
   &--start,

@@ -36,7 +36,7 @@ defineSlots<{
 <style lang="scss">
 .cu-popover {
   z-index: var(--z-dropdown);
-  max-width: min(400px, calc(100vw - var(--space-4)));
+  max-width: min(25rem, calc(100vw - var(--space-4)));
   max-height: var(--reka-popper-available-height);
   overflow-y: auto;
   padding: var(--space-4);

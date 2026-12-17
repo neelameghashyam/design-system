@@ -13,7 +13,7 @@ withDefaults(
     dismissible?: boolean;
     closeLabel?: string;
   }>(),
-  { open: undefined, size: 'md', dismissible: true, closeLabel: 'Close' }
+  { open: undefined, size: 'md', dismissible: true }
 );
 
 defineEmits<{
@@ -51,7 +51,7 @@ defineEmits<{
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 480px;
+  max-width: 30rem;
   max-height: 85vh;
   border-radius: var(--radius-lg);
   background: var(--color-bg);
@@ -59,12 +59,12 @@ defineEmits<{
   box-shadow: var(--shadow-lg);
   outline: none;
 
-  &--sm { max-width: 360px; }
-  &--lg { max-width: 720px; }
+  &--sm { max-width: 22.5rem; }
+  &--lg { max-width: 45rem; }
   &--full { max-width: none; height: 100%; max-height: none; }
 
   &[data-state='open'] { animation: cu-modal-in var(--duration-slow) var(--ease-standard); }
 }
 
-@keyframes cu-modal-in { from { transform: translateY(8px) scale(0.98); } }
+@keyframes cu-modal-in { from { transform: translateY(0.5rem) scale(0.98); } }
 </style>

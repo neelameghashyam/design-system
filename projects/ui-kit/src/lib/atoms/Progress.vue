@@ -57,9 +57,9 @@ const percent = computed(() =>
   border-radius: var(--radius-pill);
   background: var(--color-border);
 
-  &--sm { height: 4px; }
-  &--md { height: 8px; }
-  &--lg { height: 12px; }
+  &--sm { height: 0.25rem; }
+  &--md { height: 0.5rem; }
+  &--lg { height: 0.75rem; }
 }
 
 .cu-progress__bar {

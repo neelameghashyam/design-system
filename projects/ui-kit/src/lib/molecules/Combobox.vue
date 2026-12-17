@@ -22,6 +22,7 @@ import { flatten, toGroups, type OptionItem, type Options, type OptionValue } fr
 import { useRemote, type Loader } from '../internal/remote';
 import { normalize } from '../internal/text';
 import type { IconSource, Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
 /** Longer lists only render the options on screen. */
 const VIRTUAL_FROM = 200;
@@ -58,16 +59,12 @@ const props = withDefaults(
     items: () => [],
     creatable: false,
     loading: false,
-    placeholder: 'Search…',
     size: 'md',
     disabled: false,
-    emptyText: 'No results',
-    errorText: 'Could not load options',
-    openLabel: 'Show options',
-    createLabel: (search: string) => `Add “${search}”`,
-    removeLabel: (label: string) => `Remove ${label}`,
   }
 );
+
+const text = useText(props, { placeholder: 'search', emptyText: 'noResults', errorText: 'loadOptionsFailed', openLabel: 'showOptions', createLabel: 'addOption', removeLabel: 'remove' });
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: M extends true ? T[] : T): void;
@@ -169,7 +166,7 @@ watch(open, (isOpen) => {
           <button
             type="button"
             class="cu-tag__remove"
-            :aria-label="removeLabel(labelOf(tag))"
+            :aria-label="text.removeLabel(labelOf(tag))"
             :disabled="disabled"
             @click="remove(tag)"
           >
@@ -179,14 +176,14 @@ watch(open, (isOpen) => {
         <ComboboxInput
           class="cu-control__native"
           v-bind="{ ...control($attrs), name: undefined }"
-          :placeholder="tags.length ? undefined : placeholder"
+          :placeholder="tags.length ? undefined : text.placeholder"
           :display-value="(value) => (multiple || value == null || value === '' ? '' : labelOf(value))"
           autocomplete="off"
           @input="search = ($event.target as HTMLInputElement).value"
           @keydown.backspace="onBackspace"
         />
         <Spinner v-if="loading || fetching" size="sm" />
-        <ComboboxTrigger class="cu-control__button" :aria-label="openLabel">
+        <ComboboxTrigger class="cu-control__button" :aria-label="text.openLabel">
           <Icon name="chevron-down" />
         </ComboboxTrigger>
       </ComboboxAnchor>
@@ -239,10 +236,10 @@ watch(open, (isOpen) => {
 
             <ComboboxItem v-if="canCreate" class="cu-menu__item" :value="CREATE" @select.prevent="create">
               <span class="cu-menu__check"><Icon name="plus" size="sm" /></span>
-              <span class="cu-menu__text">{{ createLabel(search.trim()) }}</span>
+              <span class="cu-menu__text">{{ text.createLabel(search.trim()) }}</span>
             </ComboboxItem>
             <div v-else-if="!visible.length && !fetching" class="cu-menu__empty" role="status">
-              {{ failed ? errorText : emptyText }}
+              {{ failed ? text.errorText : text.emptyText }}
             </div>
           </ComboboxViewport>
         </ComboboxContent>
@@ -253,5 +250,5 @@ watch(open, (isOpen) => {
 </template>
 
 <style lang="scss">
-.cu-combobox__viewport { max-height: 300px; overflow-y: auto; }
+.cu-combobox__viewport { max-height: 18.75rem; overflow-y: auto; }
 </style>

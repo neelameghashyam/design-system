@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import Popover from './Popover.vue';
 import Button from '../atoms/Button.vue';
 import FormField from './FormField.vue';

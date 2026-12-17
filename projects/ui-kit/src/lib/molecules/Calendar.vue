@@ -29,6 +29,7 @@ import {
 import { computed } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import { fromIso, toIso, type DateRange } from '../internal/dates';
+import { useLocale, useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -48,14 +49,13 @@ const props = withDefaults(
     nextLabel?: string;
   }>(),
   {
-    locale: 'en',
     months: 1,
     disabled: false,
-    label: 'Choose a date',
-    previousLabel: 'Previous month',
-    nextLabel: 'Next month',
   }
 );
+
+const text = useText(props, { label: 'chooseDate', previousLabel: 'previousMonth', nextLabel: 'nextMonth' });
+const locale = useLocale(props);
 
 const emit = defineEmits<{ (e: 'update:modelValue', value: R extends true ? DateRange : string | null): void }>();
 
@@ -117,16 +117,16 @@ function update(next: unknown) {
     :locale="locale"
     :number-of-months="months"
     :disabled="disabled"
-    :calendar-label="label"
+    :calendar-label="text.label"
     fixed-weeks
     @update:model-value="update"
   >
     <component :is="parts.Header" class="cu-calendar__header">
-      <component :is="parts.Prev" class="cu-control__button" :aria-label="previousLabel">
+      <component :is="parts.Prev" class="cu-control__button" :aria-label="text.previousLabel">
         <Icon class="cu-icon--flip" name="chevron-left" />
       </component>
       <component :is="parts.Heading" class="cu-calendar__heading" />
-      <component :is="parts.Next" class="cu-control__button" :aria-label="nextLabel">
+      <component :is="parts.Next" class="cu-control__button" :aria-label="text.nextLabel">
         <Icon class="cu-icon--flip" name="chevron-right" />
       </component>
     </component>
@@ -172,8 +172,8 @@ function update(next: unknown) {
 .cu-calendar__grid { border-collapse: collapse; }
 
 .cu-calendar__weekday {
-  width: 36px;
-  height: 28px;
+  width: 2.25rem;
+  height: 1.75rem;
   padding: 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
@@ -186,8 +186,8 @@ function update(next: unknown) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-md);
   outline: none;
   cursor: pointer;

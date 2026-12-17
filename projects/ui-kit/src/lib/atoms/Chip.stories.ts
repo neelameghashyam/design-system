@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import Chip from './Chip.vue';
 import Avatar from './Avatar.vue';
 import Button from './Button.vue';
@@ -36,7 +36,7 @@ export const Colors: Story = {
   render: () => ({
     components: { Chip, Avatar, Button },
     template: `
-      <div style="display:flex; gap:40px; padding:16px;">
+      <div style="display:flex; flex-wrap:wrap; gap:40px; padding:16px;">
         <Chip v-for="color in ['primary', 'success', 'warning', 'danger', 'neutral']" :key="color" :color="color" :text="120">
           <Avatar name="Ada Lovelace" />
         </Chip>

@@ -1,0 +1,36 @@
+name: Bug
+description: A component does something wrong
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: DataTable
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ui-kit version
+      placeholder: 0.5.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The smallest code or the steps that show the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and system
+      placeholder: Safari 18 on macOS, with VoiceOver

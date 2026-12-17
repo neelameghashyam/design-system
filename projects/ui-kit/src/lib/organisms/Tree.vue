@@ -146,7 +146,7 @@ async function onToggle(item: TreeNode) {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 32px;
+  min-height: 2rem;
   padding: var(--space-1) var(--space-2);
   padding-inline-start: calc(var(--space-2) + var(--cu-tree-level) * var(--space-5));
   border-radius: var(--radius-sm);
@@ -162,8 +162,8 @@ async function onToggle(item: TreeNode) {
 
 .cu-tree__toggle {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 
   &--open,
   [dir='rtl'] &--open { transform: rotate(90deg); }

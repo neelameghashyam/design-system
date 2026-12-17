@@ -62,10 +62,10 @@ const initials = computed(() =>
 
   img { width: 100%; height: 100%; object-fit: cover; }
 
-  &--sm { width: 28px; height: 28px; font-size: var(--font-size-xs); }
-  &--md { width: 40px; height: 40px; font-size: var(--font-size-sm); }
-  &--lg { width: 56px; height: 56px; font-size: var(--font-size-md); }
-  &--xl { width: 80px; height: 80px; font-size: var(--font-size-xl); }
+  &--sm { width: 1.75rem; height: 1.75rem; font-size: var(--font-size-xs); }
+  &--md { width: 2.5rem; height: 2.5rem; font-size: var(--font-size-sm); }
+  &--lg { width: 3.5rem; height: 3.5rem; font-size: var(--font-size-md); }
+  &--xl { width: 5rem; height: 5rem; font-size: var(--font-size-xl); }
 }
 
 .cu-avatar__fallback { display: inline-flex; }

@@ -17,13 +17,14 @@ export interface CommandGroup {
   items: CommandItem[];
 }
 
-const LABELS = {
-  title: 'Search and commands',
-  placeholder: 'Search…',
-  recent: 'Recent',
-  empty: 'No results',
-  failed: 'Could not load results',
-};
+/** Its texts. Each one defaults to the app's messages. */
+export interface CommandPaletteLabels {
+  title: string;
+  placeholder: string;
+  recent: string;
+  empty: string;
+  failed: string;
+}
 
 const RECENT_MAX = 5;
 </script>
@@ -38,6 +39,7 @@ import DialogBase from '../internal/DialogBase.vue';
 import MenuItemContent from '../internal/MenuItemContent.vue';
 import { useRemote, type Loader } from '../internal/remote';
 import { normalize } from '../internal/text';
+import { useMessages } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -50,7 +52,7 @@ const props = withDefaults(
     hotkey?: string | false;
     /** Where to remember recent choices in this browser. Leave out to not remember them. */
     recentKey?: string;
-    labels?: Partial<typeof LABELS>;
+    labels?: Partial<CommandPaletteLabels>;
   }>(),
   { open: undefined, groups: () => [], loadGroups: undefined, hotkey: 'k', recentKey: undefined, labels: undefined }
 );
@@ -60,7 +62,15 @@ const emit = defineEmits<{
   (e: 'select', item: CommandItem): void;
 }>();
 
-const text = computed(() => ({ ...LABELS, ...props.labels }));
+const messages = useMessages();
+const text = computed<CommandPaletteLabels>(() => ({
+  title: messages.value.commandsTitle,
+  placeholder: messages.value.search,
+  recent: messages.value.recent,
+  empty: messages.value.noResults,
+  failed: messages.value.loadResultsFailed,
+  ...props.labels,
+}));
 const list = useTemplateRef('list');
 
 // Opening ---------------------------------------------------------------------
@@ -198,15 +208,15 @@ function select(item: CommandItem) {
 .cu-command-overlay {
   align-items: flex-start;
   justify-content: center;
-  padding: min(15vh, 120px) var(--space-4) var(--space-4);
+  padding: min(15vh, 7.5rem) var(--space-4) var(--space-4);
 }
 
 .cu-command {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 560px;
-  max-height: min(440px, 100%);
+  max-width: 35rem;
+  max-height: min(27.5rem, 100%);
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-bg);
@@ -225,7 +235,7 @@ function select(item: CommandItem) {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 52px;
+  min-height: 3.25rem;
   padding: 0 var(--space-4);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text-muted);

@@ -4,10 +4,11 @@
 // ==========================================================================
 
 :root {
-  // Colors — brand
+  // Colors — brand. The shade, the tint and the focus ring follow --color-primary, so a
+  // brand needs only that one. Set them yourself to fine-tune.
   --color-primary: #2f6f4f;
-  --color-primary-dark: #1f4d36;
-  --color-primary-light: #e6f2ec;
+  --color-primary-dark: color-mix(in srgb, var(--color-primary), black 33%);
+  --color-primary-light: color-mix(in srgb, var(--color-primary), white 88%);
 
   --color-secondary: #3a6ea5;
   --color-danger: #c0392b;
@@ -41,40 +42,40 @@
   --color-text-muted: #667085;
   --color-switch-thumb: #ffffff;
   --color-overlay: rgba(0, 0, 0, 0.45);
-  --color-focus-ring: rgba(47, 111, 79, 0.3);
+  --color-focus-ring: color-mix(in srgb, var(--color-primary) 30%, transparent);
 
   // Spacing scale
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
 
   // Radius
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px; // px on purpose: any large value makes a pill
 
   // Typography
   --font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 20px;
-  --font-size-xl: 28px;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
   --font-weight-medium: 600;
   --font-weight-bold: 700;
   --line-height-tight: 1.25;
   --line-height-base: 1.5;
 
   // Heights of buttons and form controls, so they line up in a row
-  --control-height-sm: 32px;
-  --control-height-md: 40px;
-  --control-height-lg: 48px;
-  --form-field-max-width: 360px;
+  --control-height-sm: 2rem;
+  --control-height-md: 2.5rem;
+  --control-height-lg: 3rem;
+  --form-field-max-width: 22.5rem;
 
   // Layers, lowest first
   --z-sticky: 10;
@@ -91,8 +92,8 @@
 
   // Shadows
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 0.75rem 2rem rgba(0, 0, 0, 0.16);
 }
 
 // Dark theme — only colors and shadows change. `-dark` is the emphasis shade (hover, text on
@@ -101,8 +102,8 @@
   color-scheme: dark;
 
   --color-primary: #6fbf95;
-  --color-primary-dark: #9ad9b8;
-  --color-primary-light: #1f3a2d;
+  --color-primary-dark: color-mix(in srgb, var(--color-primary), white 35%);
+  --color-primary-light: color-mix(in srgb, var(--color-primary), var(--color-bg-dark) 75%);
 
   --color-secondary: #7fb0e0;
   --color-danger: #f08a7e;
@@ -128,9 +129,9 @@
   --color-border-strong: #747f88;
   --color-text: #eef1f3;
   --color-text-muted: #9aa5b1;
-  --color-focus-ring: rgba(111, 191, 149, 0.45);
+  --color-focus-ring: color-mix(in srgb, var(--color-primary) 45%, transparent);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 0.75rem 2rem rgba(0, 0, 0, 0.6);
 }

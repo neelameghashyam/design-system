@@ -1,19 +1,21 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'path';
+import { cssLayer } from '../../tools/css-layer.mjs';
 
 export default defineConfig({
   plugins: [vue()],
   css: {
+    postcss: { plugins: [cssLayer()] },
     preprocessorOptions: {
       scss: { api: 'modern-compiler' },
     },
   },
  resolve: {
   alias: {
-    '@neelameghashyam/ui-kit/styles': resolve(__dirname, '../ui-kit/src/styles/main.scss'),
-    '@neelameghashyam/ui-kit': resolve(__dirname, '../ui-kit/src/index.ts'),
+    '@neelameghashyam/ui-kit/styles': resolve(import.meta.dirname, '../ui-kit/src/styles/main.scss'),
+    '@neelameghashyam/ui-kit': resolve(import.meta.dirname, '../ui-kit/src/index.ts'),
   },
 },
-  root: __dirname,
+  root: import.meta.dirname,
 });

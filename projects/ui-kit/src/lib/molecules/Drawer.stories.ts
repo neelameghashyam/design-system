@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import Drawer from './Drawer.vue';
 import Button from '../atoms/Button.vue';
 
