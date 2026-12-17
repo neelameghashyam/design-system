@@ -90,3 +90,23 @@ it('Breadcrumb puts the pages that do not fit in a menu', async () => {
   await expect.element(page.getByRole('menuitem', { name: 'A' })).toHaveAttribute('href', '#A');
   await expect.element(page.getByRole('menuitem', { name: 'B' })).toBeVisible();
 });
+
+describe('Stepper', () => {
+  it('shows only the current title while the steps do not fit, and all of them once they do', async () => {
+    const items = [{ title: 'Account details' }, { title: 'Choose a plan' }, { title: 'Payment' }];
+    render(components, '<div id="box" style="width: 16rem"><Stepper :items="items" :model-value="1" /></div>', { items });
+    const box = document.getElementById('box')!;
+    const list = box.querySelector('ol')!;
+    await expect.poll(() => list.classList.contains('cu-stepper--compact')).toBe(true);
+    expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
+    await expect.element(page.getByText('Choose a plan')).toBeVisible();
+    const width = (text: string) => page.getByText(text).element().closest('.cu-stepper__text')!.getBoundingClientRect().width;
+    expect(width('Payment')).toBeLessThanOrEqual(1);
+    // Still the name of its button.
+    await expect.element(button('3 Payment')).toBeInTheDocument();
+
+    box.style.width = '60rem';
+    await expect.poll(() => list.classList.contains('cu-stepper--compact')).toBe(false);
+    expect(width('Payment')).toBeGreaterThan(1);
+  });
+});
