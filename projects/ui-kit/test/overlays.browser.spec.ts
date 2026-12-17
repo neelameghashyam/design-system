@@ -221,12 +221,13 @@ describe('Toaster', () => {
 
   it('closes by itself, except errors and while hovered', async () => {
     const { toast } = setup();
-    toast.add({ title: 'Saved', variant: 'success', duration: 1500 });
+    // Long enough for the pointer to arrive first, even on a slow machine.
+    toast.add({ title: 'Saved', variant: 'success', duration: 4000 });
     toast.add({ title: 'Failed', variant: 'danger' });
     await expect.poll(shown).toEqual(['Saved', 'Failed']);
     await page.getByRole('listitem').first().hover();
     await expectAccessible();
-    await new Promise((resolve) => setTimeout(resolve, 1600));
+    await new Promise((resolve) => setTimeout(resolve, 4200));
     expect(shown()).toEqual(['Saved', 'Failed']);
     await userEvent.hover(document.documentElement, { position: { x: 5, y: 5 } });
     await expect.poll(shown, { timeout: 5000 }).toEqual(['Failed']);

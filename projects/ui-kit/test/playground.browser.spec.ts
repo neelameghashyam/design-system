@@ -1,6 +1,6 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { page, server, userEvent } from 'vitest/browser';
 import { createRouter, createWebHashHistory } from 'vue-router';
 import App from '../../playground/src/App.vue';
 import { routes } from '../../playground/src/routes';
@@ -88,8 +88,11 @@ it('opens a person, with a breadcrumb back', async () => {
 
 it('skips the navigation with the first Tab', async () => {
   await open('/');
-  await userEvent.keyboard('{Tab}');
-  await expect.element(page.getByRole('link', { name: 'Skip to content' })).toHaveFocus();
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  // By default Safari's Tab skips links, unless people turn on "Press Tab to highlight each item".
+  if (server.browser === 'webkit') (skip.element() as HTMLElement).focus();
+  else await userEvent.keyboard('{Tab}');
+  await expect.element(skip).toHaveFocus();
   await userEvent.keyboard('{Enter}');
   await expect.element(page.getByRole('main')).toHaveFocus();
 });

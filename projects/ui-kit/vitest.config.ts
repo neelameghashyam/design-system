@@ -8,6 +8,14 @@ const BROWSER_TESTS = '**/*.browser.spec.ts';
 /** Only matters when something fails. CI machines can be several times slower. */
 const SLOW_MACHINE = 60_000;
 
+/**
+ * Browsers for the browser tests: `BROWSERS=chromium,firefox,webkit`. CI runs all
+ * three. Locally Chromium is the default, because it is the quickest.
+ */
+const BROWSERS = (process.env.BROWSERS ?? 'chromium').split(',').map((name) => ({
+  browser: name.trim() as 'chromium' | 'firefox' | 'webkit',
+}));
+
 export default defineConfig({
   root: __dirname,
   plugins: [vue()],
@@ -44,7 +52,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright(),
-            instances: [{ browser: 'chromium' }],
+            instances: BROWSERS,
             viewport: { width: 900, height: 600 },
             screenshotFailures: false,
           },

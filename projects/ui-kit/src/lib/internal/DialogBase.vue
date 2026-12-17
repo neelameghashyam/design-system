@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /** Behaviour and structure shared by Modal and Drawer. */
 import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger } from 'reka-ui';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import VisuallyHidden from '../atoms/VisuallyHidden.vue';
+import { currentOpener, restoreFocus } from './return-focus';
 
 defineOptions({ inheritAttrs: false });
 
@@ -52,6 +53,21 @@ function onBackdropClick() {
   pressedInside = false;
 }
 
+// Remembered when the dialog opens, because Safari often has nothing focused then.
+let opener: HTMLElement | null = null;
+watch(
+  isOpen,
+  (open) => {
+    if (open && typeof document !== 'undefined') opener = currentOpener();
+  },
+  { immediate: true, flush: 'sync' }
+);
+
+function returnFocus(event: Event) {
+  if (restoreFocus(opener)) event.preventDefault();
+  opener = null;
+}
+
 /** Starts on the dialog itself, so screen readers announce its title first. */
 function focusDialog(event: Event) {
   event.preventDefault();
@@ -76,6 +92,7 @@ function focusDialog(event: Event) {
           tabindex="-1"
           v-bind="{ ...$attrs, ...(description ? {} : { 'aria-describedby': $attrs['aria-describedby'] }) }"
           @open-auto-focus="focusDialog"
+          @close-auto-focus="returnFocus"
           @escape-key-down="(event) => !dismissible && event.preventDefault()"
           @interact-outside.prevent
         >
