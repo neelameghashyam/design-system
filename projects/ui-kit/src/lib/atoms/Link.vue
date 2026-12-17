@@ -3,6 +3,7 @@ import { computed, getCurrentInstance } from 'vue';
 import type { LinkTarget } from '../internal/types';
 import { warn } from '../internal/warn';
 import VisuallyHidden from './VisuallyHidden.vue';
+import { useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -19,13 +20,14 @@ const props = withDefaults(
     unstyled?: boolean;
   }>(),
   {
-    externalLabel: '(opens in a new tab)',
     disabled: false,
     external: false,
     underline: 'hover',
     unstyled: false,
   }
 );
+
+const text = useText(props, { externalLabel: 'opensInNewTab' });
 
 // Registered by `app.use(router)`. Looking it up keeps vue-router optional.
 const RouterLink = getCurrentInstance()?.appContext.components.RouterLink;
@@ -59,7 +61,7 @@ const classes = computed(() =>
     :aria-disabled="disabled || undefined"
   >
     <slot />
-    <VisuallyHidden v-if="external">{{ externalLabel }}</VisuallyHidden>
+    <VisuallyHidden v-if="external">{{ text.externalLabel }}</VisuallyHidden>
   </a>
 </template>
 

@@ -93,5 +93,34 @@ Call `useToast()` and `useConfirm()` in `setup`, like other composables.
 
 ## Other languages
 
-Texts that people read or hear, such as `closeLabel` or `emptyText`, are props with
-an English default. Dates follow the `locale` prop. Layouts follow `dir="rtl"`.
+Every text the kit shows or reads out by itself, such as "Close" or "Next page", comes
+from one list of messages. Translate them once for the whole app, and set the locale
+that dates and numbers follow:
+
+```ts
+import { createCoreUi, type CoreUiMessages } from '@neelameghashyam/ui-kit';
+
+const de: Partial<CoreUiMessages> = {
+  close: 'Schließen',
+  loading: 'Wird geladen',
+  nextPage: 'Nächste Seite',
+  page: (page) => `Seite ${page}`,
+  // Texts you leave out stay English.
+};
+
+app.use(createCoreUi({ locale: 'de-DE', messages: de }));
+```
+
+`CoreUiMessages` lists every text, and `defaultMessages` holds the English ones. To switch
+language while the app runs, pass a `reactive()` object and change it:
+
+```ts
+const settings = reactive({ locale: 'en', messages: {} });
+app.use(createCoreUi(settings));
+
+settings.locale = 'de-DE';
+settings.messages = de;
+```
+
+A component's own prop, such as `closeLabel` or `emptyText`, still wins, and so does its
+`locale` prop. Layouts follow `dir="rtl"` on the page.

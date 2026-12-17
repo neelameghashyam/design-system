@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Button from '../atoms/Button.vue';
 import DialogBase from '../internal/DialogBase.vue';
+import { useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -14,8 +15,10 @@ const props = withDefaults(
     /** Keeps the dialog open and blocks both buttons while the app works. */
     loading?: boolean;
   }>(),
-  { confirmLabel: 'Confirm', cancelLabel: 'Cancel', danger: false, loading: false }
+  { danger: false, loading: false }
 );
+
+const text = useText(props, { confirmLabel: 'confirm', cancelLabel: 'cancel' });
 
 const emit = defineEmits<{
   (e: 'update:open', value: boolean): void;
@@ -50,7 +53,7 @@ function cancel() {
       <!-- A dialog has to start somewhere, and here the safest button is best. -->
       <!-- eslint-disable vuejs-accessibility/no-autofocus -->
       <Button variant="ghost" :disabled="loading" :autofocus="danger || undefined" @click="cancel">
-        {{ cancelLabel }}
+        {{ text.cancelLabel }}
       </Button>
       <Button
         :variant="danger ? 'danger' : 'primary'"
@@ -58,7 +61,7 @@ function cancel() {
         :autofocus="!danger || undefined"
         @click="$emit('confirm')"
       >
-        {{ confirmLabel }}
+        {{ text.confirmLabel }}
       </Button>
     </template>
   </DialogBase>

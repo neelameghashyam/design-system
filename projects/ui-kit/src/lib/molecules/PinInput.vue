@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue';
 import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
 import type { Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -27,9 +28,10 @@ const props = withDefaults(
     mask: false,
     size: 'md',
     disabled: false,
-    boxLabel: (position: number, length: number) => `Character ${position} of ${length}`,
   }
 );
+
+const text = useText(props, { boxLabel: 'pinCharacter' });
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;
@@ -81,7 +83,7 @@ function update(values: (string | number | undefined)[]) {
         :class="[`cu-control--${size}`, { 'cu-control--error': invalid, 'cu-control--disabled': disabled }]"
         :index="position - 1"
         :inputmode="type === 'number' ? 'numeric' : 'text'"
-        :aria-label="boxLabel(position, length)"
+        :aria-label="text.boxLabel(position, length)"
         :aria-invalid="invalid || undefined"
       />
     </PinInputRoot>

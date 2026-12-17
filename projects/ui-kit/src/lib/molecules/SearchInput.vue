@@ -3,8 +3,9 @@ import { useTemplateRef } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import Input from '../atoms/Input.vue';
 import type { Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue?: string;
     placeholder?: string;
@@ -16,13 +17,13 @@ withDefaults(
   }>(),
   {
     modelValue: '',
-    placeholder: 'Search…',
     size: 'md',
     loading: false,
     clearable: false,
-    clearLabel: 'Clear search',
   }
 );
+
+const text = useText(props, { placeholder: 'search', clearLabel: 'clearSearch' });
 const emit = defineEmits<{ (e: 'update:modelValue', value: string): void }>();
 
 const input = useTemplateRef<InstanceType<typeof Input>>('input');
@@ -42,12 +43,12 @@ defineExpose({ focus: () => input.value?.focus() });
     icon="search"
     :size="size"
     :loading="loading"
-    :placeholder="placeholder"
+    :placeholder="text.placeholder"
     :model-value="modelValue"
     @update:model-value="(v) => $emit('update:modelValue', v)"
   >
     <template v-if="clearable && modelValue" #suffix>
-      <button type="button" class="cu-control__button" :aria-label="clearLabel" @click="clear">
+      <button type="button" class="cu-control__button" :aria-label="text.clearLabel" @click="clear">
         <Icon name="close" size="sm" />
       </button>
     </template>

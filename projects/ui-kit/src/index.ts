@@ -10,6 +10,8 @@ import './styles/main.scss';
 // Plugin
 export { createCoreUi } from './plugin';
 export type { CoreUiConfig } from './plugin';
+export { defaultMessages } from './lib/internal/messages';
+export type { CoreUiMessages, CoreUiSettings } from './lib/internal/messages';
 
 // Utilities
 export * from './lib/utils';

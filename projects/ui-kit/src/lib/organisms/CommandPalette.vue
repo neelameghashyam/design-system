@@ -17,13 +17,14 @@ export interface CommandGroup {
   items: CommandItem[];
 }
 
-const LABELS = {
-  title: 'Search and commands',
-  placeholder: 'Search…',
-  recent: 'Recent',
-  empty: 'No results',
-  failed: 'Could not load results',
-};
+/** Its texts. Each one defaults to the app's messages. */
+export interface CommandPaletteLabels {
+  title: string;
+  placeholder: string;
+  recent: string;
+  empty: string;
+  failed: string;
+}
 
 const RECENT_MAX = 5;
 </script>
@@ -38,6 +39,7 @@ import DialogBase from '../internal/DialogBase.vue';
 import MenuItemContent from '../internal/MenuItemContent.vue';
 import { useRemote, type Loader } from '../internal/remote';
 import { normalize } from '../internal/text';
+import { useMessages } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -50,7 +52,7 @@ const props = withDefaults(
     hotkey?: string | false;
     /** Where to remember recent choices in this browser. Leave out to not remember them. */
     recentKey?: string;
-    labels?: Partial<typeof LABELS>;
+    labels?: Partial<CommandPaletteLabels>;
   }>(),
   { open: undefined, groups: () => [], loadGroups: undefined, hotkey: 'k', recentKey: undefined, labels: undefined }
 );
@@ -60,7 +62,15 @@ const emit = defineEmits<{
   (e: 'select', item: CommandItem): void;
 }>();
 
-const text = computed(() => ({ ...LABELS, ...props.labels }));
+const messages = useMessages();
+const text = computed<CommandPaletteLabels>(() => ({
+  title: messages.value.commandsTitle,
+  placeholder: messages.value.search,
+  recent: messages.value.recent,
+  empty: messages.value.noResults,
+  failed: messages.value.loadResultsFailed,
+  ...props.labels,
+}));
 const list = useTemplateRef('list');
 
 // Opening ---------------------------------------------------------------------

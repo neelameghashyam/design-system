@@ -5,8 +5,9 @@ import Link from '../atoms/Link.vue';
 import { useActive, type NavigationItem } from '../internal/navigation';
 import NavList from '../internal/NavList.vue';
 import DropdownMenu from '../molecules/DropdownMenu.vue';
+import { useText } from '../internal/messages';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     items: NavigationItem[];
     orientation?: 'horizontal' | 'vertical';
@@ -15,14 +16,16 @@ withDefaults(
     /** Tells this navigation apart from others on the page, for screen readers. */
     label?: string;
   }>(),
-  { orientation: 'horizontal', collapsed: false, label: 'Main' }
+  { orientation: 'horizontal', collapsed: false }
 );
+
+const text = useText(props, { label: 'mainNavigation' });
 
 const active = useActive();
 </script>
 
 <template>
-  <nav class="cu-nav" :class="{ 'cu-nav--collapsed': collapsed }" :aria-label="label">
+  <nav class="cu-nav" :class="{ 'cu-nav--collapsed': collapsed }" :aria-label="text.label">
     <NavList v-if="orientation === 'vertical'" :items="items" :collapsed="collapsed" />
     <ul v-else class="cu-nav__list cu-nav__list--horizontal">
       <li v-for="(item, i) in items" :key="i">

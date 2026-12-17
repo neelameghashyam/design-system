@@ -5,6 +5,7 @@ import Button from '../atoms/Button.vue';
 import Icon from '../atoms/Icon.vue';
 import { useToast, useToastState, type Toast } from '../composables/use-toast';
 import { statusIcons } from '../internal/status';
+import { useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -15,8 +16,10 @@ const props = withDefaults(
     label?: string;
     closeLabel?: string;
   }>(),
-  { position: 'bottom-end', max: 5, label: 'Notifications (F8)', closeLabel: 'Close' }
+  { position: 'bottom-end', max: 5 }
 );
+
+const text = useText(props, { label: 'notifications', closeLabel: 'close' });
 
 const state = useToastState();
 const { remove } = useToast();
@@ -32,7 +35,7 @@ function duration({ duration, variant }: Toast) {
 </script>
 
 <template>
-  <ToastProvider :label="label" disable-swipe>
+  <ToastProvider :label="text.label" disable-swipe>
     <ToastRoot
       v-for="toast in shown"
       :key="`${toast.id}-${toast.version}`"
@@ -51,9 +54,9 @@ function duration({ duration, variant }: Toast) {
           <Button class="cu-toast__action" variant="link" size="sm" @click="toast.action.onClick()">{{ toast.action.label }}</Button>
         </ToastAction>
       </div>
-      <ToastClose class="cu-control__button" :aria-label="closeLabel"><Icon name="close" size="sm" /></ToastClose>
+      <ToastClose class="cu-control__button" :aria-label="text.closeLabel"><Icon name="close" size="sm" /></ToastClose>
     </ToastRoot>
-    <ToastViewport class="cu-toaster" :class="`cu-toaster--${position}`" :label="label" />
+    <ToastViewport class="cu-toaster" :class="`cu-toaster--${position}`" :label="text.label" />
   </ToastProvider>
 </template>
 

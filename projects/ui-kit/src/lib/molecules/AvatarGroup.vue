@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import Avatar from '../atoms/Avatar.vue';
 import type { Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -12,8 +13,10 @@ const props = withDefaults(
     label?: string;
     moreLabel?: (count: number) => string;
   }>(),
-  { max: 4, size: 'md', moreLabel: (count: number) => `${count} more` }
+  { max: 4, size: 'md' }
 );
+
+const text = useText(props, { moreLabel: 'moreAvatars' });
 
 const shown = computed(() => props.people.slice(0, props.max));
 const more = computed(() => props.people.length - shown.value.length);
@@ -23,7 +26,7 @@ const more = computed(() => props.people.length - shown.value.length);
   <ul class="cu-avatar-group" :class="`cu-avatar-group--${size}`" :aria-label="label">
     <li v-for="(person, i) in shown" :key="i"><Avatar :name="person.name" :src="person.src" :size="size" /></li>
     <li v-if="more > 0">
-      <span class="cu-avatar-group__more" role="img" :aria-label="moreLabel(more)">+{{ more }}</span>
+      <span class="cu-avatar-group__more" role="img" :aria-label="text.moreLabel(more)">+{{ more }}</span>
     </li>
   </ul>
 </template>

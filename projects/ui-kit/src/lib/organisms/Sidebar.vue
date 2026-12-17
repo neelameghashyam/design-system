@@ -4,8 +4,9 @@ import Icon from '../atoms/Icon.vue';
 import type { NavigationItem } from '../internal/navigation';
 import Tooltip from '../molecules/Tooltip.vue';
 import NavigationMenu from './NavigationMenu.vue';
+import { useText } from '../internal/messages';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title?: string;
     /** Links. Use the default slot for your own. */
@@ -14,8 +15,10 @@ withDefaults(
     collapsed?: boolean;
     collapseLabel?: string;
   }>(),
-  { title: 'Navigation', collapsed: undefined, collapseLabel: 'Show only icons' }
+  { collapsed: undefined }
 );
+
+const text = useText(props, { title: 'navigation', collapseLabel: 'showOnlyIcons' });
 
 defineEmits<{ (e: 'update:collapsed', value: boolean): void }>();
 defineSlots<{
@@ -30,17 +33,17 @@ const titleId = useId();
 <template>
   <aside class="cu-sidebar" :class="{ 'cu-sidebar--collapsed': collapsed }" :aria-labelledby="titleId">
     <div v-if="$slots.header" class="cu-sidebar__header"><slot name="header" :collapsed="!!collapsed" /></div>
-    <h4 v-show="!collapsed" :id="titleId" class="cu-sidebar__title">{{ title }}</h4>
+    <h4 v-show="!collapsed" :id="titleId" class="cu-sidebar__title">{{ text.title }}</h4>
     <div class="cu-sidebar__content">
-      <NavigationMenu v-if="items" :items="items" orientation="vertical" :collapsed="collapsed" :label="title" />
+      <NavigationMenu v-if="items" :items="items" orientation="vertical" :collapsed="collapsed" :label="text.title" />
       <nav v-if="$slots.default" class="cu-sidebar__nav" :aria-labelledby="titleId"><slot /></nav>
     </div>
     <div v-if="$slots.footer" class="cu-sidebar__footer"><slot name="footer" :collapsed="!!collapsed" /></div>
-    <Tooltip v-if="collapsed !== undefined" :text="collapseLabel" side="right">
+    <Tooltip v-if="collapsed !== undefined" :text="text.collapseLabel" side="right">
       <button
         type="button"
         class="cu-control__button cu-sidebar__toggle"
-        :aria-label="collapseLabel"
+        :aria-label="text.collapseLabel"
         :aria-pressed="collapsed"
         @click="$emit('update:collapsed', !collapsed)"
       >

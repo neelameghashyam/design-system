@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import Button from '../atoms/Button.vue';
 import { pageList } from '../internal/pages';
 import type { LinkTarget, Size } from '../internal/types';
+import { useText } from '../internal/messages';
 
 const props = withDefaults(
   defineProps<{
@@ -25,12 +26,10 @@ const props = withDefaults(
     pageSize: 10,
     siblings: 1,
     size: 'sm',
-    label: 'Pages',
-    previousLabel: 'Previous page',
-    nextLabel: 'Next page',
-    pageLabel: (page: number) => `Page ${page}`,
   }
 );
+
+const text = useText(props, { label: 'pages', previousLabel: 'previousPage', nextLabel: 'nextPage', pageLabel: 'page' });
 
 /** Only sent by buttons. With `to`, the new address decides the page. */
 const emit = defineEmits<{ (e: 'update:page', page: number): void }>();
@@ -50,17 +49,17 @@ function target(page: number) {
 </script>
 
 <template>
-  <nav :aria-label="label">
+  <nav :aria-label="text.label">
     <ul class="cu-pagination">
       <li>
-        <Button class="cu-icon--flip" variant="ghost" icon="chevron-left" :aria-label="previousLabel" v-bind="target(page - 1)" />
+        <Button class="cu-icon--flip" variant="ghost" icon="chevron-left" :aria-label="text.previousLabel" v-bind="target(page - 1)" />
       </li>
       <li v-for="(item, i) in pages" :key="i">
         <Button
           v-if="item"
           class="cu-pagination__page"
           :variant="item === page ? 'primary' : 'ghost'"
-          :aria-label="pageLabel(item)"
+          :aria-label="text.pageLabel(item)"
           :aria-current="item === page ? 'page' : undefined"
           v-bind="target(item)"
         >
@@ -69,7 +68,7 @@ function target(page: number) {
         <span v-else class="cu-pagination__gap" aria-hidden="true">…</span>
       </li>
       <li>
-        <Button class="cu-icon--flip" variant="ghost" icon="chevron-right" :aria-label="nextLabel" v-bind="target(page + 1)" />
+        <Button class="cu-icon--flip" variant="ghost" icon="chevron-right" :aria-label="text.nextLabel" v-bind="target(page + 1)" />
       </li>
     </ul>
   </nav>

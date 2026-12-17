@@ -2,16 +2,16 @@
 import { useId } from 'vue';
 import Card from '../atoms/Card.vue';
 import SkipLink from '../internal/SkipLink.vue';
+import { useText } from '../internal/messages';
 
 /** One form in the middle of the screen: signing in, signing up, a new password. */
-withDefaults(
-  defineProps<{
-    title?: string;
-    description?: string;
-    skipLabel?: string;
-  }>(),
-  { skipLabel: 'Skip to content' }
-);
+const props = defineProps<{
+  title?: string;
+  description?: string;
+  skipLabel?: string;
+}>();
+
+const text = useText(props, { skipLabel: 'skipToContent' });
 
 defineSlots<{
   /** Your logo or name, above the card. */
@@ -26,7 +26,7 @@ const mainId = useId();
 
 <template>
   <div class="cu-auth">
-    <SkipLink :target="mainId" :label="skipLabel" />
+    <SkipLink :target="mainId" :label="text.skipLabel" />
     <header v-if="$slots.brand" class="cu-auth__brand"><slot name="brand" /></header>
     <main :id="mainId" class="cu-auth__main" tabindex="-1">
       <Card>

@@ -5,6 +5,7 @@ import { computed, ref, watch } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import VisuallyHidden from '../atoms/VisuallyHidden.vue';
 import { currentOpener, restoreFocus } from './return-focus';
+import { useText } from './messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -22,8 +23,10 @@ const props = withDefaults(
     hideClose?: boolean;
   }>(),
   // Undefined means the app doesn't control it, and the trigger slot does.
-  { open: undefined, dismissible: true, closeLabel: 'Close', hideClose: false }
+  { open: undefined, dismissible: true, hideClose: false }
 );
+
+const text = useText(props, { closeLabel: 'close' });
 
 const emit = defineEmits<{
   (e: 'update:open', value: boolean): void;
@@ -110,7 +113,7 @@ function focusDialog(event: Event) {
               type="button"
               class="cu-control__button cu-dialog__close"
               :class="`${base}__close`"
-              :aria-label="closeLabel"
+              :aria-label="text.closeLabel"
               @click="setOpen(false)"
             >
               <Icon name="close" />

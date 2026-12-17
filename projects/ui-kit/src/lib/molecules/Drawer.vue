@@ -15,7 +15,7 @@ withDefaults(
     dismissible?: boolean;
     closeLabel?: string;
   }>(),
-  { open: undefined, side: 'end', size: 'md', dismissible: true, closeLabel: 'Close' }
+  { open: undefined, side: 'end', size: 'md', dismissible: true }
 );
 
 defineEmits<{

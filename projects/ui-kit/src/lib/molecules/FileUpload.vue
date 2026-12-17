@@ -3,6 +3,7 @@ import { computed, ref, useTemplateRef } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import { rootAttrs } from '../internal/attrs';
 import { useField } from '../internal/field';
+import { useLocale, useText } from '../internal/messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -31,17 +32,12 @@ const props = withDefaults(
   {
     modelValue: () => [],
     multiple: false,
-    label: 'Choose a file or drop it here',
     disabled: false,
-    removeLabel: (name: string) => `Remove ${name}`,
-    rejectedText: ({ file, reason }: RejectedFile) =>
-      ({
-        type: `${file.name} is not an accepted type.`,
-        size: `${file.name} is too large.`,
-        count: `${file.name} was not added, because there are too many files.`,
-      })[reason],
   }
 );
+
+const text = useText(props, { label: 'chooseFile', removeLabel: 'remove', rejectedText: 'fileRejected' });
+const locale = useLocale(props);
 
 const emit = defineEmits<{
   (e: 'update:modelValue', files: File[]): void;
@@ -103,7 +99,7 @@ function remove(index: number) {
 function formatSize(bytes: number) {
   const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'];
   const power = Math.min(Math.floor(Math.log10(Math.max(bytes, 1)) / 3), units.length - 1);
-  return new Intl.NumberFormat(props.locale, {
+  return new Intl.NumberFormat(locale.value, {
     style: 'unit',
     unit: units[power],
     unitDisplay: 'short',
@@ -139,7 +135,7 @@ function formatSize(bytes: number) {
         @change="onChange"
       />
       <Icon name="upload" size="lg" />
-      <span class="cu-file-upload__label">{{ label }}</span>
+      <span class="cu-file-upload__label">{{ text.label }}</span>
       <span v-if="hint" class="cu-file-upload__hint">{{ hint }}</span>
     </label>
 
@@ -151,7 +147,7 @@ function formatSize(bytes: number) {
         <button
           type="button"
           class="cu-control__button"
-          :aria-label="removeLabel(file.name)"
+          :aria-label="text.removeLabel(file.name)"
           :disabled="disabled"
           @click="remove(i)"
         >
@@ -162,7 +158,7 @@ function formatSize(bytes: number) {
 
     <div role="status">
       <span v-for="(item, i) in rejected" :key="i" class="cu-control-error cu-file-upload__rejected">
-        {{ rejectedText(item) }}
+        {{ text.rejectedText(item) }}
       </span>
     </div>
     <span v-if="error" :id="errorId" class="cu-control-error">{{ error }}</span>

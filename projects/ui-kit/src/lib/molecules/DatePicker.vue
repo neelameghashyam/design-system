@@ -16,6 +16,7 @@ import { fromIso, toIso, type DateRange } from '../internal/dates';
 import { useField } from '../internal/field';
 import type { Size } from '../internal/types';
 import Calendar from './Calendar.vue';
+import { useLocale, useText } from '../internal/messages';
 
 defineOptions({ inheritAttrs: false });
 
@@ -36,14 +37,13 @@ const props = withDefaults(
     endLabel?: string;
   }>(),
   {
-    locale: 'en',
     size: 'md',
     disabled: false,
-    openLabel: 'Open calendar',
-    startLabel: 'Start date',
-    endLabel: 'End date',
   }
 );
+
+const text = useText(props, { openLabel: 'openCalendar', startLabel: 'startDate', endLabel: 'endDate' });
+const locale = useLocale(props);
 
 const emit = defineEmits<{ (e: 'update:modelValue', value: R extends true ? DateRange : string | null): void }>();
 
@@ -55,8 +55,8 @@ const fields = computed(() => {
   if (!props.range) return [{ key: 'date' as const, label: undefined, value: props.modelValue as string | null }];
   const range = props.modelValue as DateRange | null | undefined;
   return [
-    { key: 'start' as const, label: props.startLabel, value: range?.start ?? null },
-    { key: 'end' as const, label: props.endLabel, value: range?.end ?? null },
+    { key: 'start' as const, label: text.startLabel, value: range?.start ?? null },
+    { key: 'end' as const, label: text.endLabel, value: range?.end ?? null },
   ];
 });
 
@@ -112,13 +112,13 @@ function pick(value: unknown) {
               :disabled="disabled"
             />
           </template>
-          <PopoverTrigger class="cu-control__button cu-date-picker__open" :aria-label="openLabel" :disabled="disabled">
+          <PopoverTrigger class="cu-control__button cu-date-picker__open" :aria-label="text.openLabel" :disabled="disabled">
             <Icon name="calendar" />
           </PopoverTrigger>
         </div>
       </PopoverAnchor>
       <PopoverPortal>
-        <PopoverContent class="cu-menu cu-date-picker__panel" align="end" :side-offset="4" :aria-label="openLabel">
+        <PopoverContent class="cu-menu cu-date-picker__panel" align="end" :side-offset="4" :aria-label="text.openLabel">
           <Calendar
             :model-value="modelValue"
             :range="range"

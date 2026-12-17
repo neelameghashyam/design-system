@@ -88,7 +88,6 @@ size: Size | "xl";
 export const AvatarGroup: DefineComponent<__VLS_Props_41, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_41> & Readonly<{}>, {
 size: Size;
 max: number;
-moreLabel: (count: number) => string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_WithSlots_4" needs to be exported by the entry point index.d.ts
@@ -102,9 +101,7 @@ export const Badge: __VLS_WithSlots_4<typeof __VLS_component_4, __VLS_Slots_4>;
 //
 // @public (undocumented)
 export const Breadcrumb: DefineComponent<__VLS_Props_38, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_38> & Readonly<{}>, {
-label: string;
 max: number;
-moreLabel: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // @public (undocumented)
@@ -266,7 +263,7 @@ groups?: CommandGroup[];
 loadGroups?: Loader<CommandGroup[]>;
 hotkey?: string | false;
 recentKey?: string;
-labels?: Partial<typeof LABELS_2>;
+labels?: Partial<CommandPaletteLabels>;
 }, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {} & {
 select: (item: CommandItem) => any;
 "update:open": (value: boolean) => any;
@@ -276,18 +273,32 @@ groups?: CommandGroup[];
 loadGroups?: Loader<CommandGroup[]>;
 hotkey?: string | false;
 recentKey?: string;
-labels?: Partial<typeof LABELS_2>;
+labels?: Partial<CommandPaletteLabels>;
 }> & Readonly<{
 onSelect?: ((item: CommandItem) => any) | undefined;
 "onUpdate:open"?: ((value: boolean) => any) | undefined;
 }>, {
 open: boolean;
 groups: CommandGroup[];
-labels: Partial<typeof LABELS_2>;
+labels: Partial<CommandPaletteLabels>;
 hotkey: string | false;
 loadGroups: Loader<CommandGroup[]>;
 recentKey: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
+
+// @public
+export interface CommandPaletteLabels {
+    // (undocumented)
+    empty: string;
+    // (undocumented)
+    failed: string;
+    // (undocumented)
+    placeholder: string;
+    // (undocumented)
+    recent: string;
+    // (undocumented)
+    title: string;
+}
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_WithSlots_22" needs to be exported by the entry point index.d.ts
 // Warning: (ae-forgotten-export) The symbol "__VLS_component_22" needs to be exported by the entry point index.d.ts
@@ -325,11 +336,128 @@ export const Container: __VLS_WithSlots_12<typeof __VLS_component_12, __VLS_Slot
 export const ContextMenu: __VLS_WithSlots_20<typeof __VLS_component_20, __VLS_Slots_20>;
 
 // @public (undocumented)
-export interface CoreUiConfig {
+export interface CoreUiConfig extends CoreUiSettings {
     theme?: 'light' | 'dark';
 }
 
-// @public (undocumented)
+// @public
+export interface CoreUiMessages {
+    // (undocumented)
+    actions: string;
+    // (undocumented)
+    addOption: (search: string) => string;
+    // (undocumented)
+    breadcrumb: string;
+    // (undocumented)
+    cancel: string;
+    // (undocumented)
+    chooseDate: string;
+    // (undocumented)
+    chooseFile: string;
+    // (undocumented)
+    clearSearch: string;
+    // (undocumented)
+    close: string;
+    // (undocumented)
+    commandsTitle: string;
+    // (undocumented)
+    confirm: string;
+    // (undocumented)
+    decrease: string;
+    // (undocumented)
+    endDate: string;
+    // (undocumented)
+    fileRejected: (rejected: {
+        file: File;
+        reason: 'type' | 'size' | 'count';
+    }) => string;
+    // (undocumented)
+    hidePassword: string;
+    // (undocumented)
+    increase: string;
+    // (undocumented)
+    loading: string;
+    // (undocumented)
+    loadingRows: string;
+    // (undocumented)
+    loadOptionsFailed: string;
+    // (undocumented)
+    loadResultsFailed: string;
+    // (undocumented)
+    mainNavigation: string;
+    // (undocumented)
+    menu: string;
+    // (undocumented)
+    moreAvatars: (count: number) => string;
+    // (undocumented)
+    navigation: string;
+    // (undocumented)
+    nextMonth: string;
+    // (undocumented)
+    nextPage: string;
+    // (undocumented)
+    noData: string;
+    // (undocumented)
+    noOptions: string;
+    // (undocumented)
+    noResults: string;
+    // (undocumented)
+    notifications: string;
+    // (undocumented)
+    openCalendar: string;
+    // (undocumented)
+    opensInNewTab: string;
+    // (undocumented)
+    page: (page: number) => string;
+    // (undocumented)
+    pages: string;
+    // (undocumented)
+    pinCharacter: (position: number, length: number) => string;
+    // (undocumented)
+    previousMonth: string;
+    // (undocumented)
+    previousPage: string;
+    // (undocumented)
+    progress: string;
+    // (undocumented)
+    recent: string;
+    // (undocumented)
+    remove: (name: string) => string;
+    // (undocumented)
+    rowDetails: (row: string) => string;
+    // (undocumented)
+    search: string;
+    // (undocumented)
+    select: string;
+    // (undocumented)
+    selectAllRows: string;
+    // (undocumented)
+    selectRow: (row: string) => string;
+    // (undocumented)
+    showHiddenPages: string;
+    // (undocumented)
+    showOnlyIcons: string;
+    // (undocumented)
+    showOptions: string;
+    // (undocumented)
+    showPassword: string;
+    // (undocumented)
+    skipToContent: string;
+    // (undocumented)
+    startDate: string;
+    // (undocumented)
+    stepCompleted: string;
+    // (undocumented)
+    stepNeedsAttention: string;
+}
+
+// @public
+export interface CoreUiSettings {
+    locale?: string;
+    messages?: Partial<CoreUiMessages>;
+}
+
+// @public
 export function createCoreUi(config?: CoreUiConfig): Plugin_2;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_WithSlots_30" needs to be exported by the entry point index.d.ts
@@ -361,7 +489,7 @@ export const DataTable: <Row extends object = DataTableRow>(__VLS_props: NonNull
         total?: number;
         selected?: RowKey[];
         maxHeight?: string;
-        labels?: Partial<typeof LABELS>;
+        labels?: Partial<DataTableLabels>;
     } & Partial<{}>> & PublicProps;
     expose(exposed: ShallowUnwrapRef<    {}>): void;
     attrs: any;
@@ -398,6 +526,20 @@ export interface DataTableColumn {
     label: string;
     sortable?: boolean;
     width?: string;
+}
+
+// @public
+export interface DataTableLabels {
+    // (undocumented)
+    actions: string;
+    // (undocumented)
+    expand: (row: string) => string;
+    // (undocumented)
+    loading: string;
+    // (undocumented)
+    select: (row: string) => string;
+    // (undocumented)
+    selectAll: string;
 }
 
 // @public (undocumented)
@@ -446,6 +588,9 @@ export interface DateRange {
     // (undocumented)
     start: string | null;
 }
+
+// @public
+export const defaultMessages: CoreUiMessages;
 
 // @public (undocumented)
 export interface DescriptionItem<Key extends string = string> {
@@ -522,12 +667,9 @@ reject: (rejected: RejectedFile[]) => any;
 "onUpdate:modelValue"?: ((files: File[]) => any) | undefined;
 onReject?: ((rejected: RejectedFile[]) => any) | undefined;
 }>, {
-label: string;
 disabled: boolean;
 modelValue: File[];
-removeLabel: (name: string) => string;
 multiple: boolean;
-rejectedText: (rejected: RejectedFile) => string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_WithSlots_26" needs to be exported by the entry point index.d.ts
@@ -639,8 +781,6 @@ size: Size;
 disabled: boolean;
 modelValue: number | null;
 step: number;
-increaseLabel: string;
-decreaseLabel: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_Props_24" needs to be exported by the entry point index.d.ts
@@ -654,8 +794,6 @@ export const InputPassword: DefineComponent<__VLS_Props_24, {}, {}, {}, {}, Comp
 size: Size;
 disabled: boolean;
 modelValue: string;
-showLabel: string;
-hideLabel: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_Props_27" needs to be exported by the entry point index.d.ts
@@ -670,7 +808,6 @@ size: Size;
 disabled: boolean;
 modelValue: string[];
 separator: string;
-removeLabel: (tag: string) => string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_WithSlots_9" needs to be exported by the entry point index.d.ts
@@ -761,7 +898,6 @@ export interface NavigationItem {
 //
 // @public (undocumented)
 export const NavigationMenu: DefineComponent<__VLS_Props_48, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_48> & Readonly<{}>, {
-label: string;
 orientation: "horizontal" | "vertical";
 collapsed: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
@@ -810,12 +946,8 @@ export const Pagination: DefineComponent<__VLS_Props_39, {}, {}, {}, {}, Compone
 "onUpdate:page"?: ((page: number) => any) | undefined;
 }>, {
 size: Size;
-label: string;
-previousLabel: string;
-nextLabel: string;
 pageSize: number;
 siblings: number;
-pageLabel: (page: number) => string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_Props_26" needs to be exported by the entry point index.d.ts
@@ -828,13 +960,12 @@ complete: (value: string) => any;
 "onUpdate:modelValue"?: ((value: string) => any) | undefined;
 onComplete?: ((value: string) => any) | undefined;
 }>, {
-length: number;
-size: Size;
 type: "number" | "text";
+size: Size;
+length: number;
 mask: boolean;
 disabled: boolean;
 modelValue: string;
-boxLabel: (position: number, length: number) => string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_WithSlots_18" needs to be exported by the entry point index.d.ts
@@ -848,8 +979,8 @@ export const Popover: __VLS_WithSlots_18<typeof __VLS_component_18, __VLS_Slots_
 //
 // @public (undocumented)
 export const Progress: DefineComponent<__VLS_Props_17, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_17> & Readonly<{}>, {
-variant: "primary" | "success" | "warning" | "danger";
 size: Size;
+variant: "primary" | "success" | "warning" | "danger";
 max: number;
 showValue: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
@@ -902,11 +1033,9 @@ focus: () => void | undefined;
 "onUpdate:modelValue"?: ((value: string) => any) | undefined;
 }>, {
 size: Size;
-placeholder: string;
 loading: boolean;
 modelValue: string;
 clearable: boolean;
-clearLabel: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_PrettifyLocal_3" needs to be exported by the entry point index.d.ts
@@ -983,7 +1112,6 @@ format: (value: number) => string;
 // @public (undocumented)
 export const Spinner: DefineComponent<__VLS_Props_8, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_8> & Readonly<{}>, {
 size: "sm" | "md" | "lg";
-label: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // @public
@@ -1009,12 +1137,9 @@ export const Stepper: DefineComponent<__VLS_Props_40, {}, {}, {}, {}, ComponentO
 }, string, PublicProps, Readonly<__VLS_Props_40> & Readonly<{
 "onUpdate:modelValue"?: ((value: number) => any) | undefined;
 }>, {
-label: string;
 modelValue: number;
 orientation: "horizontal" | "vertical";
 linear: boolean;
-completedLabel: string;
-errorLabel: string;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_Props_9" needs to be exported by the entry point index.d.ts
@@ -1026,8 +1151,8 @@ export const Switch: DefineComponent<__VLS_Props_9, {}, {}, {}, {}, ComponentOpt
 "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
 }>, {
 size: Size;
-disabled: boolean;
 loading: boolean;
+disabled: boolean;
 modelValue: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
 
@@ -1128,8 +1253,6 @@ export interface ToastAction {
 //
 // @public (undocumented)
 export const Toaster: DefineComponent<__VLS_Props_47, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<__VLS_Props_47> & Readonly<{}>, {
-label: string;
-closeLabel: string;
 max: number;
 position: "top-start" | "top-center" | "top-end" | "bottom-start" | "bottom-center" | "bottom-end";
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, any>;
@@ -1242,8 +1365,6 @@ export const VisuallyHidden: __VLS_WithSlots_7<typeof __VLS_component_7, __VLS_S
 //
 // dist/lib/internal/form.d.ts:11:9 - (ae-forgotten-export) The symbol "SchemaResult" needs to be exported by the entry point index.d.ts
 // dist/lib/molecules/Combobox.d.ts:17:9 - (ae-forgotten-export) The symbol "Loader" needs to be exported by the entry point index.d.ts
-// dist/lib/organisms/CommandPalette.d.ts:31:5 - (ae-forgotten-export) The symbol "LABELS_2" needs to be exported by the entry point index.d.ts
-// dist/lib/organisms/DataTable.d.ts:53:9 - (ae-forgotten-export) The symbol "LABELS" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

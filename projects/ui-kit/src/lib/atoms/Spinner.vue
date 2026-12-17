@@ -1,8 +1,11 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: string }>(), {
+import { useText } from '../internal/messages';
+
+const props = withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: string }>(), {
   size: 'md',
-  label: 'Loading',
 });
+
+const text = useText(props, { label: 'loading' });
 </script>
 
 <template>
@@ -11,7 +14,7 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' | 'lg'; color?: string; label?: st
     :class="`cu-spinner--${size}`"
     :style="color ? { borderTopColor: color, borderRightColor: color } : {}"
     role="status"
-    :aria-label="label"
+    :aria-label="text.label"
   />
 </template>
 
