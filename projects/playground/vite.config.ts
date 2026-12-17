@@ -13,9 +13,9 @@ export default defineConfig({
   },
  resolve: {
   alias: {
-    '@neelameghashyam/ui-kit/styles': resolve(__dirname, '../ui-kit/src/styles/main.scss'),
-    '@neelameghashyam/ui-kit': resolve(__dirname, '../ui-kit/src/index.ts'),
+    '@neelameghashyam/ui-kit/styles': resolve(import.meta.dirname, '../ui-kit/src/styles/main.scss'),
+    '@neelameghashyam/ui-kit': resolve(import.meta.dirname, '../ui-kit/src/index.ts'),
   },
 },
-  root: __dirname,
+  root: import.meta.dirname,
 });

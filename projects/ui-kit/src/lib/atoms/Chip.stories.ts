@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import Chip from './Chip.vue';
 import Avatar from './Avatar.vue';
 import Button from './Button.vue';

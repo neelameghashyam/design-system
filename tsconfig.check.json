@@ -4,7 +4,12 @@
     "noEmit": true,
     "declaration": false,
     "paths": {
-      "@neelameghashyam/ui-kit": ["./projects/ui-kit/src/index.ts"]
+      "@neelameghashyam/ui-kit/styles": [
+        "./projects/ui-kit/styles.d.ts"
+      ],
+      "@neelameghashyam/ui-kit": [
+        "./projects/ui-kit/src/index.ts"
+      ]
     }
   },
   "vueCompilerOptions": {

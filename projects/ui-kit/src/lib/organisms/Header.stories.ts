@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import type { NavigationItem } from '../internal/navigation';
 import Header from './Header.vue';
 import Button from '../atoms/Button.vue';

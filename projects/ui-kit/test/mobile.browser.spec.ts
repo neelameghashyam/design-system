@@ -1,4 +1,4 @@
-import { composeStories, setProjectAnnotations } from '@storybook/vue3';
+import { composeStories, setProjectAnnotations } from '@storybook/vue3-vite';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';

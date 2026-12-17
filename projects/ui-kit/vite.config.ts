@@ -8,8 +8,8 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      tsconfigPath: resolve(__dirname, '../../tsconfig.json'),
-      outDir: resolve(__dirname, 'dist'),
+      tsconfigPath: resolve(import.meta.dirname, '../../tsconfig.json'),
+      outDir: resolve(import.meta.dirname, 'dist'),
       cleanVueFileName: true,
       exclude: ['**/*.stories.ts', '**/*.spec.ts'],
     }),
@@ -24,11 +24,11 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
       formats: ['es'],
       fileName: 'index',
     },
-    outDir: resolve(__dirname, 'dist'),
+    outDir: resolve(import.meta.dirname, 'dist'),
     rollupOptions: {
       external: [/^vue$/, /^reka-ui/, /^@internationalized\//],
       output: {
@@ -40,6 +40,6 @@ export default defineConfig({
     cssCodeSplit: false,
   },
   resolve: {
-    alias: { '@': resolve(__dirname, 'src') },
+    alias: { '@': resolve(import.meta.dirname, 'src') },
   },
 });

@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import vue from 'eslint-plugin-vue';
 import vueA11y from 'eslint-plugin-vuejs-accessibility';
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -70,5 +71,7 @@ export default tseslint.config(
     },
   },
   { files: ['**/*.spec.ts'], rules: { 'vue/one-component-per-file': 'off' } },
+  // Story mistakes, such as a story without a name or a wrong import.
+  ...storybook.configs['flat/recommended'],
   ...layerRules
 );

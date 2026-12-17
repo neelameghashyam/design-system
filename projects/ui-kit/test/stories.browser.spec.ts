@@ -1,4 +1,4 @@
-import { composeStories, setProjectAnnotations } from '@storybook/vue3';
+import { composeStories, setProjectAnnotations } from '@storybook/vue3-vite';
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, it } from 'vitest';
 import type { Component } from 'vue';

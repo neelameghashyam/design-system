@@ -24,27 +24,27 @@ const BROWSERS = (process.env.BROWSERS ?? 'chromium').split(',').map((name) => (
 }));
 
 export default defineConfig({
-  root: __dirname,
+  root: import.meta.dirname,
   plugins: [vue()],
   css: { postcss: { plugins: [cssLayer()] }, preprocessorOptions: { scss: { api: 'modern-compiler' } } },
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
+      '@': resolve(import.meta.dirname, 'src'),
       // For the playground, which is tested as a whole app.
-      '@neelameghashyam/ui-kit': resolve(__dirname, 'src/index.ts'),
+      '@neelameghashyam/ui-kit': resolve(import.meta.dirname, 'src/index.ts'),
       // Stories use template strings, which need Vue's runtime compiler.
       vue: 'vue/dist/vue.esm-bundler.js',
     },
   },
   test: {
     // Pictures of failed screenshot comparisons, for CI to keep.
-    attachmentsDir: resolve(__dirname, '../../dist/test-attachments'),
+    attachmentsDir: resolve(import.meta.dirname, '../../dist/test-attachments'),
     coverage: {
       provider: 'v8',
       include: ['src/lib/**', 'src/*.ts'],
       exclude: ['**/*.stories.ts', '**/*.spec.ts'],
       reporter: ['text-summary', 'html'],
-      reportsDirectory: resolve(__dirname, '../../dist/coverage'),
+      reportsDirectory: resolve(import.meta.dirname, '../../dist/coverage'),
       // Just under today's numbers, so they can only go up. Raise them as tests grow.
       thresholds: { statements: 90, branches: 87, functions: 93, lines: 96 },
     },

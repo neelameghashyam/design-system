@@ -6,7 +6,7 @@
  * Linux machines CI runs on, and the test runs only there. To approve new ones, run the
  * "Update screenshots" workflow on the branch. See CONTRIBUTING.md.
  */
-import { composeStories, setProjectAnnotations } from '@storybook/vue3';
+import { composeStories, setProjectAnnotations } from '@storybook/vue3-vite';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { page, server } from 'vitest/browser';

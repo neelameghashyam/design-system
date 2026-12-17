@@ -10,30 +10,60 @@
         "target": "ES2020",
         "module": "ESNext",
         "moduleResolution": "bundler",
-        "lib": ["ES2020", "DOM", "DOM.Iterable"],
+        "lib": [
+          "ES2020",
+          "DOM",
+          "DOM.Iterable"
+        ],
         "strict": true,
         "skipLibCheck": true
       },
-      "include": ["dist/**/*.d.ts"]
+      "include": [
+        "dist/**/*.d.ts"
+      ]
     }
   },
   "apiReport": {
     "enabled": true,
-    "reportFolder": "<projectFolder>/../../api/",
-    "reportTempFolder": "<projectFolder>/dist/api/",
-    "reportFileName": "ui-kit"
+    "reportFolder": "<projectFolder>/dist/api/",
+    "reportTempFolder": "<projectFolder>/dist/api/temp/",
+    "reportFileName": "ui-kit",
+    "includeForgottenExports": true
   },
-  "docModel": { "enabled": false },
-  "dtsRollup": { "enabled": false },
-  "tsdocMetadata": { "enabled": false },
+  "docModel": {
+    "enabled": false
+  },
+  "dtsRollup": {
+    "enabled": false
+  },
+  "tsdocMetadata": {
+    "enabled": false
+  },
   "messages": {
-    "compilerMessageReporting": { "default": { "logLevel": "warning" } },
-    "extractorMessageReporting": {
-      "default": { "logLevel": "warning" },
-      "ae-missing-release-tag": { "logLevel": "none" },
-      "ae-forgotten-export": { "logLevel": "warning", "addToApiReportFile": true },
-      "ae-internal-missing-underscore": { "logLevel": "none" }
+    "compilerMessageReporting": {
+      "default": {
+        "logLevel": "warning"
+      }
     },
-    "tsdocMessageReporting": { "default": { "logLevel": "none" } }
+    "extractorMessageReporting": {
+      "default": {
+        "logLevel": "warning"
+      },
+      "ae-missing-release-tag": {
+        "logLevel": "none"
+      },
+      "ae-forgotten-export": {
+        "logLevel": "none",
+        "addToApiReportFile": false
+      },
+      "ae-internal-missing-underscore": {
+        "logLevel": "none"
+      }
+    },
+    "tsdocMessageReporting": {
+      "default": {
+        "logLevel": "none"
+      }
+    }
   }
 }
