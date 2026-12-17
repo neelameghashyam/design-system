@@ -41,6 +41,10 @@ export interface CoreUiMessages {
   nextPage: string;
   page: (page: number) => string;
   pinCharacter: (position: number, length: number) => string;
+  /** A star of Rating. */
+  stars: (count: number) => string;
+  /** A read-only Rating. */
+  rated: (value: number, max: number) => string;
   clearSearch: string;
   select: string;
   noOptions: string;
@@ -103,6 +107,8 @@ export const defaultMessages: CoreUiMessages = {
   nextPage: 'Next page',
   page: (page) => `Page ${page}`,
   pinCharacter: (position, length) => `Character ${position} of ${length}`,
+  stars: (count) => (count === 1 ? '1 star' : `${count} stars`),
+  rated: (value, max) => `Rated ${value} out of ${max}`,
   clearSearch: 'Clear search',
   select: 'Select…',
   noOptions: 'No options',

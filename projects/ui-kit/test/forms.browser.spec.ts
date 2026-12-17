@@ -179,6 +179,7 @@ describe('RadioGroup', () => {
     await press('{Tab}');
     await expect.element(page.getByRole('button', { name: 'After' })).toHaveFocus();
   });
+
 });
 
 describe('InputNumber', () => {
@@ -297,4 +298,33 @@ it('submits every control with a native form', async () => {
       text: ['hi'],
       on: ['yes'],
     });
+});
+
+describe('Rating', () => {
+  it('is one tab stop, the arrows choose, and its FormField names it', async () => {
+    const { state } = render(
+      components,
+      '<FormField label="How was your stay?"><Rating v-model="value" /></FormField><button>After</button>',
+      { value: 2 }
+    );
+    await expect.element(page.getByRole('radiogroup', { name: 'How was your stay?' })).toBeVisible();
+    await expectAccessible();
+    await press('{Tab}');
+    await expect.element(page.getByRole('radio', { name: '2 stars' })).toHaveFocus();
+    await press('{ArrowRight}');
+    expect(state.value.value).toBe(3);
+    await press('{Tab}');
+    await expect.element(page.getByRole('button', { name: 'After' })).toHaveFocus();
+  });
+
+  it.each([false, true])('lights up the stars up to the one under the mouse, unless disabled: %s', async (disabled) => {
+    render(components, '<Rating :model-value="1" :disabled="disabled" label="Service" />', { disabled });
+    const lit = () =>
+      [...document.querySelectorAll('.cu-rating__icon')].filter((icon) => getComputedStyle(icon).fill !== 'none').length;
+    expect(lit()).toBe(1);
+    await userEvent.hover(page.getByRole('radio', { name: '4 stars' }));
+    await expect.poll(lit).toBe(disabled ? 1 : 4);
+    await userEvent.unhover(page.getByRole('radio', { name: '4 stars' }));
+    await expect.poll(lit).toBe(1);
+  });
 });

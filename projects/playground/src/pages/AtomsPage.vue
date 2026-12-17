@@ -14,6 +14,7 @@ import {
   Link,
   PageLayout,
   Progress,
+  Rating,
   Skeleton,
   Slider,
   Spinner,
@@ -28,6 +29,7 @@ const agreed = ref(false);
 const enabled = ref(true);
 const bold = ref(true);
 const volume = ref(60);
+const stars = ref(4);
 </script>
 
 <template>
@@ -59,6 +61,7 @@ const volume = ref(60);
         </div>
       </section>
       <section><h2>Slider</h2><Slider v-model="volume" aria-label="Volume" /></section>
+      <section><h2>Rating</h2><Rating v-model="stars" label="Your rating" /></section>
       <section>
         <h2>Badge</h2>
         <div class="row">

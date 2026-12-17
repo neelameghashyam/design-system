@@ -19,3 +19,4 @@ export { default as Progress } from './Progress.vue';
 export { default as Slider } from './Slider.vue';
 export { default as Toggle } from './Toggle.vue';
 export { default as Container } from './Container.vue';
+export { default as Rating } from './Rating.vue';

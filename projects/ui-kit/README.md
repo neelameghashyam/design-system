@@ -1,6 +1,6 @@
 # @neelameghashyam/ui-kit
 
-Vue 3 component library: 66 components from buttons to whole page layouts, with light
+Vue 3 component library: 67 components from buttons to whole page layouts, with light
 and dark themes. Every component works with the keyboard, renders on a server and is
 fully typed. Requires Vue 3.5.22 or later, and works in the last two versions of Chrome,
 Edge, Firefox and Safari.
@@ -48,8 +48,8 @@ const email = ref('');
 ## Components
 
 - **Atoms:** Avatar, Badge, Button, Card, Checkbox, Chip, Container, Divider, Icon,
-  Input, Kbd, Label, Link, Progress, Skeleton, Slider, Spinner, Switch, Textarea,
-  Toggle, VisuallyHidden
+  Input, Kbd, Label, Link, Progress, Rating, Skeleton, Slider, Spinner, Switch,
+  Textarea, Toggle, VisuallyHidden
 - **Molecules:** Accordion, Alert, AvatarGroup, Breadcrumb, Calendar, CheckboxGroup,
   Collapsible, Combobox, ConfirmDialog, ContextMenu, DatePicker, Drawer, DropdownMenu,
   FieldGroup, FileUpload, FormField, InputNumber, InputPassword, InputTags, Modal,
