@@ -37,6 +37,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Pictures of failed screenshot comparisons, for CI to keep.
+    attachmentsDir: resolve(__dirname, '../../dist/test-attachments'),
     coverage: {
       provider: 'v8',
       include: ['src/lib/**', 'src/*.ts'],

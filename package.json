@@ -12,6 +12,7 @@
     "test:unit": "npm test -- --project unit",
     "test:browser": "npm test -- --project browser",
     "test:coverage": "vitest run --config projects/ui-kit/vitest.config.ts --coverage",
+    "test:screenshots": "vitest run --config projects/ui-kit/vitest.config.ts --project browser test/screenshots",
     "lint": "eslint . --max-warnings 0 && node tools/check-styles.mjs",
     "typecheck": "vue-tsc -p tsconfig.check.json",
     "api": "api-extractor run -c projects/ui-kit/api-extractor.json",

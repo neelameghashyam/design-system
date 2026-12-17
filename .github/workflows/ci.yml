@@ -34,6 +34,14 @@ jobs:
       - name: Run all checks
         run: npm run check
 
+      - name: Keep the screenshots that differ
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screenshot-differences
+          path: dist/test-attachments
+          if-no-files-found: ignore
+
       - name: Build Storybook
         run: npm run build:storybook
 
