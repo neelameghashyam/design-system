@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 import Icon from '../atoms/Icon.vue';
 import VisuallyHidden from '../atoms/VisuallyHidden.vue';
 import type { IconSource } from '../internal/types';
@@ -49,10 +49,51 @@ const steps = computed(() =>
     };
   })
 );
+
+// A horizontal stepper that does not fit shows only the current step's title.
+// The width it needs in full is kept, so it goes back once there is room again.
+const list = useTemplateRef('list');
+const compact = ref(false);
+let fullWidth = 0;
+let observer: ResizeObserver | undefined;
+
+function fit() {
+  const el = list.value;
+  if (!el || props.orientation !== 'horizontal') return (compact.value = false);
+  if (!compact.value && el.scrollWidth > el.clientWidth) {
+    fullWidth = el.scrollWidth;
+    compact.value = true;
+  } else if (compact.value && el.clientWidth >= fullWidth) {
+    compact.value = false;
+  }
+}
+
+onMounted(() => {
+  if (!list.value || typeof ResizeObserver === 'undefined') return;
+  observer = new ResizeObserver(fit);
+  observer.observe(list.value);
+});
+onBeforeUnmount(() => observer?.disconnect());
+
+// Other steps need measuring in full.
+watch(
+  () => [props.items, props.orientation],
+  async () => {
+    compact.value = false;
+    await nextTick();
+    fit();
+  },
+  { deep: true }
+);
 </script>
 
 <template>
-  <ol class="cu-stepper" :class="`cu-stepper--${orientation}`" :aria-label="text.label">
+  <ol
+    ref="list"
+    class="cu-stepper"
+    :class="[`cu-stepper--${orientation}`, { 'cu-stepper--compact': compact }]"
+    :aria-label="text.label"
+  >
     <li v-for="(step, i) in steps" :key="i" class="cu-stepper__step" :class="{ 'cu-stepper__step--done': i < modelValue }">
       <button
         type="button"
@@ -68,7 +109,7 @@ const steps = computed(() =>
           <Icon v-else-if="step.icon" :name="step.icon" size="sm" />
           <template v-else>{{ i + 1 }}</template>
         </span>
-        <span>
+        <span class="cu-stepper__text">
           <span class="cu-stepper__title">{{ step.title }}</span>
           <VisuallyHidden v-if="step.text">, {{ step.text }}</VisuallyHidden>
           <span v-if="step.description" class="cu-stepper__description">{{ step.description }}</span>
@@ -139,6 +180,16 @@ const steps = computed(() =>
   .cu-stepper__button--current & { border-color: var(--color-primary); color: var(--color-primary); }
   .cu-stepper__button--done & { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-solid); }
   .cu-stepper__button--error & { border-color: var(--color-danger); color: var(--color-danger); }
+}
+
+// Still read out, as the button's name.
+.cu-stepper--compact .cu-stepper__button:not(.cu-stepper__button--current) .cu-stepper__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .cu-stepper__title { font-weight: var(--font-weight-medium); }

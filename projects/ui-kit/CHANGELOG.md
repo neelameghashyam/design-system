@@ -39,6 +39,8 @@ Firefox, phones and high-contrast mode. No component, prop, event or slot was re
 - In Windows high-contrast mode, the focus ring was invisible, and so were highlighted
   menu items, the current page, selected rows, switch tracks and progress bars.
 - On phones in Firefox and Safari, a wide DataTable made the whole page scroll sideways.
+- A horizontal Stepper too wide for its space made the page scroll sideways. It now
+  shows only the current step's title until there is room for all of them.
 
 ## 0.4.0
 
