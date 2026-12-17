@@ -55,20 +55,20 @@ const { control } = useField({});
 @use '../../styles/mixins' as *;
 
 .cu-switch {
-  --thumb: 16px;
+  --thumb: 1rem;
 
   position: relative;
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-2);
-  min-height: 24px;
+  min-height: 1.5rem;
   cursor: pointer;
   font-size: var(--font-size-sm);
-  line-height: calc(var(--thumb) + 4px);
+  line-height: calc(var(--thumb) + 0.25rem);
   color: var(--color-text);
 
-  &--sm { --thumb: 12px; font-size: var(--font-size-xs); }
-  &--lg { --thumb: 20px; font-size: var(--font-size-md); }
+  &--sm { --thumb: 0.75rem; font-size: var(--font-size-xs); }
+  &--lg { --thumb: 1.25rem; font-size: var(--font-size-md); }
 
   // Invisible, but on top of the track, so touch readers and tests find it there.
   input {
@@ -76,8 +76,8 @@ const { control } = useField({});
     z-index: 1;
     top: 0;
     inset-inline-start: 0;
-    width: calc(var(--thumb) * 2 + 4px);
-    height: calc(var(--thumb) + 4px);
+    width: calc(var(--thumb) * 2 + 0.25rem);
+    height: calc(var(--thumb) + 0.25rem);
     margin: 0;
     opacity: 0;
     cursor: inherit;
@@ -87,8 +87,8 @@ const { control } = useField({});
 }
 
 .cu-switch__track {
-  width: calc(var(--thumb) * 2 + 4px);
-  height: calc(var(--thumb) + 4px);
+  width: calc(var(--thumb) * 2 + 0.25rem);
+  height: calc(var(--thumb) + 0.25rem);
   border-radius: var(--radius-pill);
   background: var(--color-border-strong);
   position: relative;

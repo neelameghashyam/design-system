@@ -250,5 +250,5 @@ watch(open, (isOpen) => {
 </template>
 
 <style lang="scss">
-.cu-combobox__viewport { max-height: 300px; overflow-y: auto; }
+.cu-combobox__viewport { max-height: 18.75rem; overflow-y: auto; }
 </style>

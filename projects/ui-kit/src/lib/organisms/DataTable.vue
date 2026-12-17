@@ -396,7 +396,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: 24px;
+  min-height: 1.5rem;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);

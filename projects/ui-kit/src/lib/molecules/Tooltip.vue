@@ -42,7 +42,7 @@ defineSlots<{
 <style lang="scss">
 .cu-tooltip {
   z-index: var(--z-tooltip);
-  max-width: 280px;
+  max-width: 17.5rem;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--color-text);

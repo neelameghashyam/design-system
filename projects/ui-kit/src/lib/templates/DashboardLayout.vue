@@ -125,7 +125,7 @@ function closeOnLink(event: MouseEvent) {
 .cu-dashboard__page { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .cu-dashboard__content { display: flex; flex: 1; gap: var(--space-5); padding: var(--space-5); }
 .cu-dashboard__main { flex: 1; min-width: 0; outline: none; }
-.cu-dashboard__aside { flex: 0 0 280px; }
+.cu-dashboard__aside { flex: 0 0 17.5rem; }
 
 // A Sidebar without its own frame, because the menu has one.
 .cu-dashboard__drawer .cu-sidebar { width: auto; height: auto; padding: 0; border: none; background: none; }

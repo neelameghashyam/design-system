@@ -105,7 +105,7 @@ const steps = computed(() =>
   .cu-stepper--horizontal > &::after { min-width: var(--space-4); height: 2px; margin-inline: var(--space-2); }
 
   .cu-stepper--vertical > & { flex-direction: column; align-items: flex-start; }
-  .cu-stepper--vertical > &::after { width: 2px; min-height: var(--space-5); margin: var(--space-1) 0 var(--space-1) 19px; }
+  .cu-stepper--vertical > &::after { width: 2px; min-height: var(--space-5); margin: var(--space-1) 0 var(--space-1) 1.1875rem; }
 }
 
 .cu-stepper__button {
@@ -130,8 +130,8 @@ const steps = computed(() =>
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   border: 2px solid var(--color-border-strong);
   border-radius: 50%;
   font-weight: var(--font-weight-medium);

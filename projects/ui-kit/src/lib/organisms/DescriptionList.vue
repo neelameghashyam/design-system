@@ -44,7 +44,7 @@ const isEmpty = (value: unknown) => value === undefined || value === null || val
   line-height: var(--line-height-base);
 
   // Back to one column when there is no room for two.
-  &--columns-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, 40%)), 1fr)); }
+  &--columns-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16.25rem, 40%)), 1fr)); }
 }
 
 .cu-description-list__item {

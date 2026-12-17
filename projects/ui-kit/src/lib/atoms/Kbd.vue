@@ -49,18 +49,18 @@ const shown = computed(() =>
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
+  min-width: 1.25rem;
+  height: 1.25rem;
   padding: 0 var(--space-1);
   border: 1px solid var(--color-border);
   border-bottom-width: 2px;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text-muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: var(--font-weight-medium);
 
-  &--sm { min-width: 16px; height: 16px; font-size: 10px; }
-  &--lg { min-width: 26px; height: 26px; font-size: var(--font-size-sm); }
+  &--sm { min-width: 1rem; height: 1rem; font-size: 0.625rem; }
+  &--lg { min-width: 1.625rem; height: 1.625rem; font-size: var(--font-size-sm); }
 }
 </style>

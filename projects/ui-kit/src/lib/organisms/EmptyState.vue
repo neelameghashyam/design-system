@@ -38,12 +38,12 @@ withDefaults(
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 3.5rem;
+  height: 3.5rem;
   margin-bottom: var(--space-3);
   border-radius: 50%;
   background: var(--color-surface);
-  font-size: 32px;
+  font-size: 2rem;
 }
 
 .cu-empty-state__title {
@@ -54,7 +54,7 @@ withDefaults(
 
 .cu-empty-state__description {
   font-size: var(--font-size-sm);
-  max-width: 320px;
+  max-width: 20rem;
   margin: 0 0 var(--space-4);
 }
 </style>

@@ -30,7 +30,7 @@ withDefaults(
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 
-  &--sm { padding: 0 6px; }
+  &--sm { padding: 0 0.375rem; }
   &--lg { padding: var(--space-1) var(--space-3); font-size: var(--font-size-sm); }
 
   &--neutral { background: var(--color-surface); color: var(--color-text-muted); }

@@ -33,15 +33,15 @@ const more = computed(() => props.people.length - shown.value.length);
 
 <style scoped lang="scss">
 .cu-avatar-group {
-  --cu-avatar-group-size: 40px;
+  --cu-avatar-group-size: 2.5rem;
 
   display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  &--sm { --cu-avatar-group-size: 28px; }
-  &--lg { --cu-avatar-group-size: 56px; }
+  &--sm { --cu-avatar-group-size: 1.75rem; }
+  &--lg { --cu-avatar-group-size: 3.5rem; }
 
   li {
     display: flex;

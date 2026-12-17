@@ -59,14 +59,14 @@ const titleId = useId();
   flex-direction: column;
   gap: var(--space-4);
   box-sizing: border-box;
-  width: 240px;
+  width: 15rem;
   height: 100%;
   padding: var(--space-5) var(--space-4);
   border-inline-end: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text);
 
-  &--collapsed { align-items: center; width: 64px; padding-inline: var(--space-2); }
+  &--collapsed { align-items: center; width: 4rem; padding-inline: var(--space-2); }
 }
 
 .cu-sidebar__title {

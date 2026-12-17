@@ -43,3 +43,19 @@ it('lets an app set a shade itself', () => {
   document.head.append(brand);
   expect(color('--color-primary-dark')).toBe('rgb(1, 2, 3)');
 });
+
+it("grows with the reader's font size", async () => {
+  const { mount } = await import('@vue/test-utils');
+  const { Button } = await import('../src');
+  const wrapper = mount(Button, { attachTo: document.body, slots: { default: 'Save' } });
+  const height = () => wrapper.element.getBoundingClientRect().height;
+
+  const normal = height();
+  document.documentElement.style.fontSize = '20px';
+  try {
+    expect(height()).toBeCloseTo(normal * 1.25, 0);
+  } finally {
+    document.documentElement.style.fontSize = '';
+    wrapper.unmount();
+  }
+});

@@ -56,20 +56,20 @@ const { control, errorId, invalid } = useField(props);
 }
 
 .cu-checkbox {
-  --box: 18px;
+  --box: 1.125rem;
 
   position: relative;
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-2);
-  min-height: 24px;
+  min-height: 1.5rem;
   cursor: pointer;
   font-size: var(--font-size-sm);
-  line-height: max(20px, var(--box));
+  line-height: max(1.25rem, var(--box));
   color: var(--color-text);
 
-  &--sm { --box: 16px; font-size: var(--font-size-xs); }
-  &--lg { --box: 22px; font-size: var(--font-size-md); }
+  &--sm { --box: 1rem; font-size: var(--font-size-xs); }
+  &--lg { --box: 1.375rem; font-size: var(--font-size-md); }
 
   // Invisible, but on top of the box, so touch readers and tests find it there.
   input {

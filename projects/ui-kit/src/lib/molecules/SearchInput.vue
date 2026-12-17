@@ -57,7 +57,7 @@ defineExpose({ focus: () => input.value?.focus() });
 
 <style lang="scss">
 .cu-search {
-  max-width: 320px;
+  max-width: 20rem;
 
   .cu-control { border-radius: var(--radius-pill); }
 }

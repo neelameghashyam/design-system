@@ -69,7 +69,7 @@ function duration({ duration, variant }: Toast) {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  width: min(380px, 100vw);
+  width: min(23.75rem, 100vw);
   max-height: 100vh;
   margin: 0;
   padding: var(--space-4);
@@ -89,7 +89,7 @@ function duration({ duration, variant }: Toast) {
   &--top-start,
   &--bottom-start { inset-inline-start: 0; }
   &--top-center,
-  &--bottom-center { left: 50%; transform: translateX(-50%); }
+  &--bottom-center { left: 50%; transform: translateX(-50%); } // physical on purpose: centred either way
   &--top-end,
   &--bottom-end { inset-inline-end: 0; }
 }
@@ -124,5 +124,5 @@ function duration({ duration, variant }: Toast) {
 .cu-toast__description { color: var(--color-text-muted); }
 .cu-toast__action { margin-top: var(--space-1); }
 
-@keyframes cu-toast-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes cu-toast-in { from { opacity: 0; transform: translateY(0.5rem); } }
 </style>

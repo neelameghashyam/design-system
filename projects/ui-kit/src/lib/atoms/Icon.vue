@@ -45,9 +45,9 @@ withDefaults(
 .cu-icon {
   flex-shrink: 0;
 
-  &--sm { width: 14px; height: 14px; }
-  &--md { width: 18px; height: 18px; }
-  &--lg { width: 24px; height: 24px; }
+  &--sm { width: 0.875rem; height: 0.875rem; }
+  &--md { width: 1.125rem; height: 1.125rem; }
+  &--lg { width: 1.5rem; height: 1.5rem; }
 }
 
 // Arrows that mean "back" or "forward" follow the reading direction.

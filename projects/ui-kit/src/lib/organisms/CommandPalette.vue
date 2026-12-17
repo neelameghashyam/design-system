@@ -208,15 +208,15 @@ function select(item: CommandItem) {
 .cu-command-overlay {
   align-items: flex-start;
   justify-content: center;
-  padding: min(15vh, 120px) var(--space-4) var(--space-4);
+  padding: min(15vh, 7.5rem) var(--space-4) var(--space-4);
 }
 
 .cu-command {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 560px;
-  max-height: min(440px, 100%);
+  max-width: 35rem;
+  max-height: min(27.5rem, 100%);
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-bg);
@@ -235,7 +235,7 @@ function select(item: CommandItem) {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 52px;
+  min-height: 3.25rem;
   padding: 0 var(--space-4);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text-muted);

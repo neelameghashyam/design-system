@@ -172,8 +172,8 @@ function update(next: unknown) {
 .cu-calendar__grid { border-collapse: collapse; }
 
 .cu-calendar__weekday {
-  width: 36px;
-  height: 28px;
+  width: 2.25rem;
+  height: 1.75rem;
   padding: 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
@@ -186,8 +186,8 @@ function update(next: unknown) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-md);
   outline: none;
   cursor: pointer;
