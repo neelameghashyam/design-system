@@ -58,8 +58,8 @@ When a pull request changes how something looks on purpose:
 
 1. Push the branch.
 2. In GitHub, open **Actions → Update screenshots → Run workflow** and pick the branch.
-   It takes new screenshots and commits them to the branch.
-3. Look at the changed images in the pull request, then re-run CI on it.
+   It takes new screenshots, commits them to the branch and starts CI on that commit.
+3. Look at the changed images in the pull request, and wait for CI to pass.
 
 When CI fails on screenshots you didn't mean to change, download the
 `screenshot-differences` artifact from the failed run: it shows each difference.

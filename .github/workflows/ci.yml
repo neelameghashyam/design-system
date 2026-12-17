@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by "Update screenshots", whose commit doesn't start CI by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read
