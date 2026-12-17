@@ -2,6 +2,7 @@ import vue from '@vitejs/plugin-vue';
 import { playwright } from '@vitest/browser-playwright';
 import { resolve } from 'path';
 import { defineConfig } from 'vitest/config';
+import type { BrowserCommand } from 'vitest/node';
 
 const BROWSER_TESTS = '**/*.browser.spec.ts';
 
@@ -12,6 +13,11 @@ const SLOW_MACHINE = 60_000;
  * Browsers for the browser tests: `BROWSERS=chromium,firefox,webkit`. CI runs all
  * three. Locally Chromium is the default, because it is the quickest.
  */
+/** Lets a test switch on high-contrast mode, reduced motion or a colour scheme. */
+const emulateMedia: BrowserCommand<[Parameters<import('playwright').Page['emulateMedia']>[0]]> = async ({ page }, media) => {
+  await page.emulateMedia(media);
+};
+
 const BROWSERS = (process.env.BROWSERS ?? 'chromium').split(',').map((name) => ({
   browser: name.trim() as 'chromium' | 'firefox' | 'webkit',
 }));
@@ -53,6 +59,7 @@ export default defineConfig({
             headless: true,
             provider: playwright(),
             instances: BROWSERS,
+            commands: { emulateMedia },
             viewport: { width: 900, height: 600 },
             screenshotFailures: false,
           },

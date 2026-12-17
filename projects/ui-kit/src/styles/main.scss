@@ -3,6 +3,7 @@
 @use './menu';
 @use './disclosure';
 @use './nav';
+@use './forced-colors';
 
 // Base styles apply to the library's own elements only, never to the host page.
 // `:where` keeps specificity at zero so any component rule overrides them.

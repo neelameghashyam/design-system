@@ -1,0 +1,52 @@
+// Windows high-contrast mode, and other forced colours.
+//
+// The system replaces colours and removes shadows. That would hide the focus ring,
+// which is a shadow, and every state shown by colour alone: highlighted menu items,
+// selected rows, switch tracks, progress bars. Here the tokens become system
+// colours, and the shapes that carry meaning keep them.
+@media (forced-colors: active) {
+  :root,
+  [data-theme] {
+    --color-primary: Highlight;
+    --color-primary-dark: Highlight;
+    --color-on-solid: HighlightText;
+    --color-border: GrayText;
+    --color-border-strong: CanvasText;
+    --color-switch-thumb: Canvas;
+    --color-focus-ring: Highlight;
+  }
+
+  // Their colour is the information, so the system must not replace it.
+  .cu-switch__track,
+  .cu-checkbox__box,
+  .cu-radio__indicator,
+  .cu-progress__bar,
+  .cu-slider__input,
+  .cu-spinner {
+    forced-color-adjust: none;
+  }
+
+  .cu-switch__track,
+  .cu-progress__track {
+    border: 1px solid CanvasText;
+  }
+
+  .cu-progress__bar {
+    background: Highlight !important;
+  }
+
+  // Highlighted and selected items use the system's selection colours.
+  :where([class*='cu-']):is(
+      [data-highlighted],
+      [data-selected],
+      [data-state='on'],
+      [aria-current='page']:not(.cu-breadcrumb__current),
+      .cu-tabs__trigger[data-state='active'],
+      .cu-table__row--selected,
+      .cu-stepper__button--current
+    ) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+}
