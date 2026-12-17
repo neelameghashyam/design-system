@@ -2,6 +2,7 @@ import vue from '@vitejs/plugin-vue';
 import { playwright } from '@vitest/browser-playwright';
 import { resolve } from 'path';
 import { defineConfig } from 'vitest/config';
+import { cssLayer } from '../../tools/css-layer.mjs';
 import type { BrowserCommand } from 'vitest/node';
 
 const BROWSER_TESTS = '**/*.browser.spec.ts';
@@ -25,7 +26,7 @@ const BROWSERS = (process.env.BROWSERS ?? 'chromium').split(',').map((name) => (
 export default defineConfig({
   root: __dirname,
   plugins: [vue()],
-  css: { preprocessorOptions: { scss: { api: 'modern-compiler' } } },
+  css: { postcss: { plugins: [cssLayer()] }, preprocessorOptions: { scss: { api: 'modern-compiler' } } },
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),

@@ -59,3 +59,22 @@ it("grows with the reader's font size", async () => {
     wrapper.unmount();
   }
 });
+
+it("lets an app's own CSS win without !important", async () => {
+  const { mount } = await import('@vue/test-utils');
+  const { Button } = await import('../src');
+  const wrapper = mount(Button, { attachTo: document.body, slots: { default: 'Save' } });
+  const background = () => getComputedStyle(wrapper.element).backgroundColor;
+  const kit = background();
+
+  // Less specific than the kit's own `.cu-button--primary`, and it still wins.
+  brand.textContent = 'button { background-color: rgb(1, 2, 3); }';
+  document.head.append(brand);
+  try {
+    expect(kit).not.toBe('rgb(1, 2, 3)');
+    // After the colour transition.
+    await expect.poll(background).toBe('rgb(1, 2, 3)');
+  } finally {
+    wrapper.unmount();
+  }
+});

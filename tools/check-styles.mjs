@@ -8,8 +8,9 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../projects/ui-kit/src/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const root = fileURLToPath(new URL('../projects/ui-kit/src/', import.meta.url));
 // Only these files define colours.
 const COLOUR_FILES = ['styles/_tokens.scss', 'styles/_forced-colors.scss'];
 // Hairlines, shadows and media queries stay in px.

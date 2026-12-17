@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'path';
+import { cssLayer } from '../../tools/css-layer.mjs';
 
 export default defineConfig({
   plugins: [vue()],
   css: {
+    postcss: { plugins: [cssLayer()] },
     preprocessorOptions: {
       scss: { api: 'modern-compiler' },
     },

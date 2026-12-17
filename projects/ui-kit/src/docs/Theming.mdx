@@ -83,7 +83,39 @@ body {
 }
 ```
 
-## Layers
+## Overriding a component
+
+All of the kit's CSS is in the CSS layer `ui-kit`. CSS outside any layer always wins over
+a layer, so your own rules override the kit however specific they are, without
+`!important`:
+
+```css
+.cu-button {
+  border-radius: 0;
+}
+```
+
+That includes styles for whole elements, such as `h3 { margin-top: 2rem }` or a CSS
+reset, which would also reach inside the components. Put those in a layer of their own,
+declared before the kit's, so the kit wins over them:
+
+```css
+/* First in your main stylesheet, before any other CSS. */
+@layer reset, base, ui-kit;
+
+@layer reset {
+  /* your reset */
+}
+
+@layer base {
+  h3 { margin-top: 2rem; }
+}
+```
+
+Tailwind CSS 4 already puts its reset in a layer. With Tailwind 3, wrap `@tailwind base`
+in `@layer base { … }`.
+
+## Stacking order
 
 Dialogs, menus, messages and tooltips use `--z-modal`, `--z-dropdown`, `--z-toast` and
 `--z-tooltip`. Change them when they have to sit above or below something of your own.

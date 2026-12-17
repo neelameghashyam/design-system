@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
+import { cssLayer } from '../../tools/css-layer.mjs';
 
 export default defineConfig({
   plugins: [
@@ -14,6 +15,7 @@ export default defineConfig({
     }),
   ],
   css: {
+    postcss: { plugins: [cssLayer()] },
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler',
