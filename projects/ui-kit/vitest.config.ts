@@ -19,6 +19,11 @@ const emulateMedia: BrowserCommand<[Parameters<import('playwright').Page['emulat
   await page.emulateMedia(media);
 };
 
+/** Moves the mouse, which stays where the last test left it. */
+const movePointer: BrowserCommand<[number, number]> = async ({ page }, x, y) => {
+  await page.mouse.move(x, y);
+};
+
 const BROWSERS = (process.env.BROWSERS ?? 'chromium').split(',').map((name) => ({
   browser: name.trim() as 'chromium' | 'firefox' | 'webkit',
 }));
@@ -71,7 +76,7 @@ export default defineConfig({
             headless: true,
             provider: playwright(),
             instances: BROWSERS,
-            commands: { emulateMedia },
+            commands: { emulateMedia, movePointer },
             viewport: { width: 900, height: 600 },
             screenshotFailures: false,
           },

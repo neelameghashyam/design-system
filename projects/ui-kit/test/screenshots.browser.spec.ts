@@ -9,7 +9,7 @@
 import { composeStories, setProjectAnnotations } from '@storybook/vue3-vite';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { page, server } from 'vitest/browser';
+import { commands, page, server } from 'vitest/browser';
 import type { Component } from 'vue';
 import * as preview from '../.storybook/preview';
 
@@ -26,12 +26,14 @@ afterEach(() => {
 });
 enableAutoUnmount(afterEach);
 
-// Still pictures: no motion, no blinking caret, and the same day every time.
+// Still pictures: no motion, no blinking caret, and the same day every time. The
+// mouse stays where earlier tests left it, so nothing may show a hover state.
 const still = document.createElement('style');
 still.textContent = `*, *::before, *::after {
   transition: none !important;
   animation: none !important;
   caret-color: transparent !important;
+  pointer-events: none !important;
 }`;
 
 beforeAll(async () => {
@@ -58,6 +60,8 @@ describe.skipIf(!supported)('screenshots', () => {
           it(name, async () => {
             mount(story as Component, { attachTo: document.body });
             document.documentElement.dataset.theme = theme;
+            // Makes the browser look again at what is under the mouse: nothing.
+            await commands.movePointer(0, 0);
             await document.fonts.ready;
             await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             await expect(page).toMatchScreenshot(`${fileName(module.default.title)}/${fileName(name)}-${theme}`);
