@@ -328,6 +328,8 @@ watch(
 .cu-data-table__pages { display: flex; justify-content: flex-end; margin-top: var(--space-3); }
 
 .cu-table-wrap {
+  // Holds text hidden for screen readers too, which would otherwise widen the page.
+  position: relative;
   overflow: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
