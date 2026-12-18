@@ -3,6 +3,13 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0.0, a new minor
 version can contain breaking changes, which are listed first.
 
+## Unreleased
+
+### Fixed
+
+- A horizontal Stepper inside a flex or grid layout could still make the page scroll
+  sideways, instead of showing only the current step's title.
+
 ## 0.6.0
 
 Adds Rating. Nothing was removed or changed, so upgrading needs no changes.

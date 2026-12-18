@@ -55,6 +55,8 @@ describe('playground on a phone', () => {
     mount(App, { attachTo: document.body, global: { plugins: [router, createCoreUi()] } });
     await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expectAccessible();
-    expect(overflow()).toEqual([]);
+    // Components that fit themselves to the width, such as Stepper, hear about it from a
+    // ResizeObserver, a frame later. Wait for them; an overflow that stays still fails.
+    await expect.poll(overflow).toEqual([]);
   });
 });

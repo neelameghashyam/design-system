@@ -109,4 +109,12 @@ describe('Stepper', () => {
     await expect.poll(() => list.classList.contains('cu-stepper--compact')).toBe(false);
     expect(width('Payment')).toBeGreaterThan(1);
   });
+
+  it.each(['grid', 'flex'])('also turns compact as an item of a %s layout', async (display) => {
+    const items = [{ title: 'Account details' }, { title: 'Choose a plan' }, { title: 'Payment' }];
+    render(components, `<div style="display: ${display}; width: 16rem"><Stepper :items="items" /></div>`, { items });
+    const list = document.querySelector('.cu-stepper')!;
+    await expect.poll(() => list.classList.contains('cu-stepper--compact')).toBe(true);
+    expect(list.getBoundingClientRect().width).toBeLessThanOrEqual(16 * 16);
+  });
 });
