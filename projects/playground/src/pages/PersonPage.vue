@@ -23,7 +23,7 @@ watch(
   <PageLayout
     narrow
     :title="person?.name ?? 'Person'"
-    :breadcrumb="[{ label: 'Home', to: '/' }, { label: 'People', to: '/people' }, { label: person?.name ?? '…' }]"
+    :breadcrumb="[{ label: 'Examples', to: '/examples' }, { label: 'People', to: '/people' }, { label: person?.name ?? '…' }]"
   >
     <Skeleton v-if="loading" shape="rect" />
     <EmptyState v-else-if="!person" title="Nobody has this number" description="They may have been removed.">
