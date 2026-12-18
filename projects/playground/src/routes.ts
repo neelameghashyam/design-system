@@ -1,26 +1,20 @@
 import type { RouteRecordRaw, RouterScrollBehavior } from 'vue-router';
-import AtomsPage from './pages/AtomsPage.vue';
-import ExamplesPage from './pages/ExamplesPage.vue';
-import FormPage from './pages/FormPage.vue';
-import MoleculesPage from './pages/MoleculesPage.vue';
-import OrganismsPage from './pages/OrganismsPage.vue';
 import OverviewPage from './pages/OverviewPage.vue';
-import PeoplePage from './pages/PeoplePage.vue';
-import PersonPage from './pages/PersonPage.vue';
-import SignInPage from './pages/SignInPage.vue';
-import TemplatesPage from './pages/TemplatesPage.vue';
 
+// Each tab loads when it is first opened, so the first visit downloads only the overview.
 export const routes: RouteRecordRaw[] = [
   { path: '/', component: OverviewPage },
-  { path: '/atoms', component: AtomsPage },
-  { path: '/molecules', component: MoleculesPage },
-  { path: '/organisms', component: OrganismsPage },
-  { path: '/templates', component: TemplatesPage },
-  { path: '/examples', component: ExamplesPage },
-  { path: '/people', component: PeoplePage },
-  { path: '/people/:id', component: PersonPage, props: true },
-  { path: '/form', component: FormPage },
-  { path: '/sign-in', component: SignInPage, meta: { bare: true } },
+  { path: '/atoms', component: () => import('./pages/AtomsPage.vue') },
+  { path: '/molecules', component: () => import('./pages/MoleculesPage.vue') },
+  { path: '/organisms', component: () => import('./pages/OrganismsPage.vue') },
+  { path: '/templates', component: () => import('./pages/TemplatesPage.vue') },
+  { path: '/examples', component: () => import('./pages/ExamplesPage.vue') },
+  { path: '/people', component: () => import('./pages/PeoplePage.vue') },
+  { path: '/people/:id', component: () => import('./pages/PersonPage.vue'), props: true },
+  { path: '/form', component: () => import('./pages/FormPage.vue') },
+  { path: '/sign-in', component: () => import('./pages/SignInPage.vue'), meta: { bare: true } },
+  // An address the playground doesn't have, such as an old link, opens the overview.
+  { path: '/:unknown(.*)*', redirect: '/' },
 ];
 
 /** Back returns to where you were. A link to a component lands below the sticky header. */

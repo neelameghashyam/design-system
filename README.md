@@ -5,6 +5,7 @@ component docs and a **Playground** app for testing components together in real
 pages. It is published as `@neelameghashyam/ui-kit` on **GitHub Packages**.
 
 - **Components and guides:** [the live Storybook](https://neelameghashyam.github.io/design-system/)
+- **Every component together, in a tab per layer:** [the live playground](https://neelameghashyam.github.io/design-system/playground/)
 - **What changed in each version:** [the changelog](projects/ui-kit/CHANGELOG.md)
 - **How to work on it:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -30,7 +31,7 @@ design-system/
 │   └── playground/       # every component live, in a tab per layer, plus example pages
 ├── tools/
 │   └── generate.mjs      # scaffolds new components (see below)
-└── .github/workflows/    # CI, releases, screenshots and the Storybook site
+└── .github/workflows/    # CI, releases, screenshots and the Storybook and playground site
 ```
 
 ## Getting started
@@ -158,11 +159,16 @@ body {
 `class` and `style` go on the component's outer element. Everything else (`id`,
 `name`, `maxlength`, `aria-*`, listeners) goes on the native control.
 
-## Publishing Storybook
+## Publishing Storybook and the playground
 
-`.github/workflows/storybook.yml` builds Storybook and deploys it to GitHub
-Pages on every push to `main`, so your team has a live, browsable component
-catalog without hosting anything yourselves: https://neelameghashyam.github.io/design-system/
+`.github/workflows/storybook.yml` builds Storybook and the playground and deploys
+them to GitHub Pages on every push to `main`, so your team has a live, browsable
+component catalog without hosting anything yourselves:
+
+- Storybook: https://neelameghashyam.github.io/design-system/
+- Playground: https://neelameghashyam.github.io/design-system/playground/
+
+`npm run build:playground` builds the playground for that address into `dist/playground`.
 
 ## Design tokens
 

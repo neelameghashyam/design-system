@@ -1,4 +1,4 @@
-name: Deploy Storybook to GitHub Pages
+name: Deploy Storybook and the playground to GitHub Pages
 
 on:
   push:
@@ -33,6 +33,14 @@ jobs:
 
       - name: Build Storybook
         run: npm run build:storybook
+
+      # The playground is served from /playground/. GitHub Pages answers an address it has no
+      # file for with 404.html, so that is the playground too: it then opens the page asked for.
+      - name: Build the playground
+        run: |
+          npm run build:playground
+          cp -r dist/playground dist/storybook/playground
+          cp dist/playground/index.html dist/storybook/404.html
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
