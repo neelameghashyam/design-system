@@ -1,7 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { page, server, userEvent } from 'vitest/browser';
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createRouter, createWebHashHistory, type Router } from 'vue-router';
 import App from '../../playground/src/App.vue';
 import { routes } from '../../playground/src/routes';
 import { createCoreUi } from '../src';
@@ -13,15 +13,22 @@ const button = (name: string | RegExp) => page.getByRole('button', { name });
 const field = (name: string) => page.getByRole('textbox', { name });
 const names = () => [...document.querySelectorAll('tbody tr td:nth-child(2)')].map((cell) => cell.textContent?.trim());
 
+let router: Router | undefined;
+
 async function open(path: string) {
-  const router = createRouter({ history: createWebHashHistory(), routes });
-  await router.push(path);
-  mount(App, { attachTo: document.body, global: { plugins: [router, createCoreUi()] } });
-  return router;
+  const created = createRouter({ history: createWebHashHistory(), routes });
+  router = created;
+  await created.push(path);
+  mount(App, { attachTo: document.body, global: { plugins: [created, createCoreUi()] } });
+  return created;
 }
 
 beforeEach(() => page.viewport(1200, 900));
+// The router stops listening first, or it would react to the reset as if someone had
+// gone back, which WebKit reports with no state, and the router fails on that.
 afterEach(() => {
+  router?.options.history.destroy();
+  router = undefined;
   location.hash = '';
 });
 
