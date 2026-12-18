@@ -2,13 +2,16 @@
 
 A Vue 3 component library, built as a monorepo with a **Storybook** for isolated
 component docs and a **Playground** app for testing components together in real
-pages. Structured so it can be published as a private npm package via
-**GitHub Packages**.
+pages. It is published as `@neelameghashyam/ui-kit` on **GitHub Packages**.
+
+- **Components and guides:** [the live Storybook](https://neelameghashyam.github.io/design-system/)
+- **What changed in each version:** [the changelog](projects/ui-kit/CHANGELOG.md)
+- **How to work on it:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Structure
 
 ```
-core-ds/
+design-system/
 ├── projects/
 │   ├── ui-kit/           # the publishable component library
 │   │   ├── .storybook/   # Storybook config
@@ -74,7 +77,7 @@ npm run check
 Instead of hand-writing boilerplate every time, use the generator:
 
 ```bash
-npm run generate atoms Rating
+npm run generate atoms ColorSwatch
 npm run generate molecules ColorPicker
 npm run generate organisms PricingTable
 npm run generate templates SettingsLayout
@@ -84,17 +87,30 @@ This creates `Component.vue`, `Component.stories.ts` and `Component.spec.ts` in 
 right layer folder and adds the export to that layer's `index.ts`. Then:
 1. Fill in the template/props/styles in the `.vue` file
 2. Add real story variants in the `.stories.ts` file
-3. Test its behaviour in the `.spec.ts` file
+3. Test its behaviour in the `.spec.ts` file, and keyboard use in `test/*.browser.spec.ts`
 4. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
    to see it alongside other components
+5. Add it to the component list in `projects/ui-kit/README.md`, and describe it under
+   `## Unreleased` at the top of `projects/ui-kit/CHANGELOG.md` (add that heading if it
+   isn't there)
+6. Run `npm run api:update` to record the new public API, and `npm run check`
+7. Push and open a pull request. Its stories have no approved screenshots yet: run
+   **Actions → Update screenshots** on the branch, which commits them and starts CI
+   again. See [CONTRIBUTING.md](CONTRIBUTING.md#screenshots)
 
 ## Releasing
 
-Releases are automatic. In a pull request, raise the version in
-`projects/ui-kit/package.json` and describe the release in
-`projects/ui-kit/CHANGELOG.md`. When it is merged, `.github/workflows/release.yml` runs
-every check in three browsers, publishes the package to GitHub Packages, tags the merge
-commit and writes the GitHub release from the changelog. Don't tag by hand.
+Releases are automatic. Changes merged since the last release are listed under
+`## Unreleased` in `projects/ui-kit/CHANGELOG.md`. To release them, in a pull request:
+
+```bash
+npm version 0.7.0 --workspace projects/ui-kit --no-git-tag-version
+```
+
+and rename `## Unreleased` in the changelog to `## 0.7.0`. When it is merged,
+`.github/workflows/release.yml` runs every check in three browsers, publishes the package
+to GitHub Packages, tags the merge commit and writes the GitHub release from the
+changelog. Merging without a new version publishes nothing. Don't tag by hand.
 
 [CONTRIBUTING.md](CONTRIBUTING.md#versions-and-releases) explains which version to choose.
 
@@ -104,6 +120,13 @@ In the consuming project, add a `.npmrc`:
 ```
 @neelameghashyam:registry=https://npm.pkg.github.com
 ```
+GitHub Packages also needs you to be logged in with a token that has the
+`read:packages` scope, used as the password of:
+
+```bash
+npm login --scope=@neelameghashyam --auth-type=legacy --registry=https://npm.pkg.github.com
+```
+
 Then:
 ```bash
 npm install @neelameghashyam/ui-kit
@@ -135,11 +158,11 @@ body {
 `class` and `style` go on the component's outer element. Everything else (`id`,
 `name`, `maxlength`, `aria-*`, listeners) goes on the native control.
 
-## Publishing Storybook 
+## Publishing Storybook
 
 `.github/workflows/storybook.yml` builds Storybook and deploys it to GitHub
 Pages on every push to `main`, so your team has a live, browsable component
-catalog without hosting anything yourselves.
+catalog without hosting anything yourselves: https://neelameghashyam.github.io/design-system/
 
 ## Design tokens
 
