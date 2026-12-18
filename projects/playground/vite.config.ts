@@ -18,4 +18,8 @@ export default defineConfig({
   },
 },
   root: import.meta.dirname,
+  build: {
+    outDir: resolve(import.meta.dirname, '../../dist/playground'),
+    emptyOutDir: true,
+  },
 });

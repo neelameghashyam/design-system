@@ -6,7 +6,8 @@ import { createCoreUi } from '@neelameghashyam/ui-kit';
 import '@neelameghashyam/ui-kit/styles';
 
 const router = createRouter({
-  history: createWebHistory(),
+  // The path the playground is served under: "/" locally, its folder on GitHub Pages.
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior,
 });

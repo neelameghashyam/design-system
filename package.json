@@ -8,6 +8,7 @@
     "storybook": "storybook dev -p 6006 -c projects/ui-kit/.storybook",
     "build": "vite build --config projects/ui-kit/vite.config.ts",
     "build:storybook": "storybook build -c projects/ui-kit/.storybook -o dist/storybook",
+    "build:playground": "vite build --config projects/playground/vite.config.ts --base /design-system/playground/",
     "test": "vitest run --config projects/ui-kit/vitest.config.ts",
     "test:unit": "npm test -- --project unit",
     "test:browser": "npm test -- --project browser",
