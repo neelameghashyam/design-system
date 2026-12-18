@@ -27,7 +27,7 @@ design-system/
 │   │       ├── styles/          # design tokens (_tokens.scss) + base styles
 │   │       ├── plugin.ts        # Vue plugin: app.use(createCoreUi())
 │   │       └── index.ts         # public API — what gets exported to consumers
-│   └── playground/       # a sample app built with ui-kit, with a mock server
+│   └── playground/       # every component live, in a tab per layer, plus example pages
 ├── tools/
 │   └── generate.mjs      # scaffolds new components (see below)
 └── .github/workflows/    # CI, releases, screenshots and the Storybook site
@@ -43,7 +43,7 @@ npm ci
 # Storybook — isolated component docs, live reload
 npm run storybook          # → http://localhost:6006
 
-# Playground — a real app importing the library, for testing components together
+# Playground — every component live, a tab per layer, plus whole example pages
 npm run dev                # → http://localhost:5173
 
 # Build the publishable library (dist/)
@@ -88,8 +88,8 @@ right layer folder and adds the export to that layer's `index.ts`. Then:
 1. Fill in the template/props/styles in the `.vue` file
 2. Add real story variants in the `.stories.ts` file
 3. Test its behaviour in the `.spec.ts` file, and keyboard use in `test/*.browser.spec.ts`
-4. Add a page/section to `projects/playground/src/pages/*Page.vue` if you want
-   to see it alongside other components
+4. Add it to `projects/playground/src/catalog.ts`, and give it a demo in the slot of the
+   same name in its layer's page, `projects/playground/src/pages/<Layer>Page.vue`
 5. Add it to the component list in `projects/ui-kit/README.md`, and describe it under
    `## Unreleased` at the top of `projects/ui-kit/CHANGELOG.md` (add that heading if it
    isn't there)

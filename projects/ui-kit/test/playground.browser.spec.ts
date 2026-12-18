@@ -104,13 +104,40 @@ it('skips the navigation with the first Tab', async () => {
   await expect.element(page.getByRole('main')).toHaveFocus();
 });
 
-it('moves the sidebar into a menu on small screens', async () => {
-  await page.viewport(400, 800);
+const tab = (name: string | RegExp) => page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name });
+
+it('marks the current section, also on the pages it covers', async () => {
+  await open('/people/1');
+  await expect.element(tab('Examples')).toHaveAttribute('aria-current', 'page');
+  await expect.element(tab(/^Atoms/)).not.toHaveAttribute('aria-current');
+});
+
+it('keeps every section a tab away on small screens', async () => {
+  await page.viewport(375, 700);
   const router = await open('/');
-  await button('Menu').click();
-  await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'People' }).click();
-  await expect.poll(() => router.currentRoute.value.path).toBe('/people');
-  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+  await tab(/^Templates/).click();
+  await expect.poll(() => router.currentRoute.value.path).toBe('/templates');
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+});
+
+it('filters the components of a layer', async () => {
+  await open('/atoms');
+  const cards = () => [...document.querySelectorAll('.showcase h2')].map((title) => title.textContent);
+  expect(cards()).toHaveLength(22);
+  await page.getByRole('textbox', { name: 'Filter atoms' }).fill('stars');
+  await expect.poll(cards).toEqual(['Rating']);
+  await expect.element(page.getByRole('status')).toHaveTextContent('1 of 22 shown');
+  await page.getByRole('textbox', { name: 'Filter atoms' }).fill('nothing like this');
+  await expect.element(page.getByText('No atoms match “nothing like this”')).toBeVisible();
+});
+
+it('finds a component from the search, and goes to its card', async () => {
+  const router = await open('/');
+  await button('Search components').click();
+  await userEvent.keyboard('Toaster');
+  await userEvent.keyboard('{Enter}');
+  await expect.poll(() => router.currentRoute.value.fullPath).toBe('/organisms#toaster');
+  await expect.element(page.getByRole('heading', { level: 2, name: 'Toaster' })).toBeVisible();
 });
 
 it.each(routes.map(({ path }) => path.replace(':id', '1')))('%s is accessible', async (path) => {
@@ -118,4 +145,13 @@ it.each(routes.map(({ path }) => path.replace(':id', '1')))('%s is accessible', 
   await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expectAccessible();
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+});
+
+it.each(['/atoms', '/molecules', '/organisms', '/templates'])('%s has a demo for every component', async (path) => {
+  await open(path);
+  await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const empty = [...document.querySelectorAll('.showcase')]
+    .filter((card) => !card.querySelector('.showcase__demo')?.children.length)
+    .map((card) => card.id);
+  expect(empty).toEqual([]);
 });

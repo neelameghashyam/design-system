@@ -68,11 +68,17 @@ function fit() {
   }
 }
 
-onMounted(() => {
+// The steps too: their text can grow while the list keeps its size, such as when a font
+// arrives, and then they no longer fit.
+function observe() {
   if (!list.value || typeof ResizeObserver === 'undefined') return;
-  observer = new ResizeObserver(fit);
+  observer ??= new ResizeObserver(fit);
+  observer.disconnect();
   observer.observe(list.value);
-});
+  for (const step of list.value.querySelectorAll('.cu-stepper__button')) observer.observe(step);
+}
+
+onMounted(observe);
 onBeforeUnmount(() => observer?.disconnect());
 
 // Other steps need measuring in full.
@@ -81,6 +87,7 @@ watch(
   async () => {
     compact.value = false;
     await nextTick();
+    observe();
     fit();
   },
   { deep: true }
@@ -133,6 +140,9 @@ watch(
 
   &--vertical { flex-direction: column; }
 }
+
+// May be narrower than its steps, in a flex or grid layout too, so it can turn compact.
+.cu-stepper--horizontal { min-width: 0; }
 
 .cu-stepper__step {
   display: flex;
