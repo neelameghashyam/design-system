@@ -3,7 +3,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import type { Component } from 'vue';
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createMemoryHistory, createRouter } from 'vue-router';
 import App from '../../playground/src/App.vue';
 import { routes } from '../../playground/src/routes';
 import * as preview from '../.storybook/preview';
@@ -20,7 +20,6 @@ beforeAll(() => page.viewport(PHONE.width, PHONE.height));
 // Hooks after a test run last-registered first: this one runs after Vue has unmounted.
 afterEach(() => {
   document.body.innerHTML = '';
-  location.hash = '';
 });
 enableAutoUnmount(afterEach);
 
@@ -50,7 +49,8 @@ describe('stories on a phone', () => {
 
 describe('playground on a phone', () => {
   it.each(routes.map(({ path }) => path.replace(':id', '1')))('%s fits and is accessible', async (path) => {
-    const router = createRouter({ history: createWebHashHistory(), routes });
+    // In memory, so the address bar, and the routers of earlier tests, play no part.
+    const router = createRouter({ history: createMemoryHistory(), routes });
     await router.push(path);
     mount(App, { attachTo: document.body, global: { plugins: [router, createCoreUi()] } });
     await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible();

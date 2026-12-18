@@ -59,7 +59,7 @@ const email = ref('');
   Header, NavigationMenu, Sidebar, Timeline, Toaster, Tree
 - **Templates:** AuthLayout, DashboardLayout, PageLayout
 
-Storybook shows each of them with its props, and has guides for theming and forms.
+[Storybook](https://neelameghashyam.github.io/design-system/) shows each of them with its props, and has guides for theming and forms.
 
 ### Form
 
