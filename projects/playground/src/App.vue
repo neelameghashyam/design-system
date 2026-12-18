@@ -99,8 +99,6 @@ watchEffect(() => {
             <Kbd :keys="['mod', 'K']" size="sm" class="app__search-keys" aria-hidden="true" />
           </Button>
           <Switch v-model="dark" label="Dark" size="sm" />
-          <Link :href="STORYBOOK" external class="app__external">Storybook</Link>
-          <Link :href="REPOSITORY" external class="app__external">GitHub</Link>
         </template>
       </Header>
       <nav class="app__tabs" aria-label="Sections">
@@ -174,8 +172,6 @@ body {
   font-size: var(--font-size-sm);
 }
 .app__version { margin-inline-start: var(--space-2); }
-.app__external { color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.app__external:hover { color: var(--color-text); }
 .app__search { min-width: 14rem; justify-content: flex-start; color: var(--color-text-muted); }
 .app__search-keys { margin-inline-start: auto; }
 
@@ -215,7 +211,6 @@ body {
 @media (max-width: 768px) {
   .app__search { min-width: 0; }
   .app__search-keys,
-  .app__external,
   .app__version { display: none; }
   /* Still names the button, which shows only its icon here. */
   .app__search-text {
